@@ -6,7 +6,19 @@ readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 authors = [{ name = "Mark Losey" }]
-dependencies = ["fastapi", "httpx2", "itsdangerous", "jinja2", "ouncemcp", "python-multipart", "uvicorn[standard]"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+keywords = ["pairwise", "prioritization", "ranking"]
+dependencies = ["fastapi>=0.165.0", "httpx2>=2.16.2", "itsdangerous>=2.2.0", "jinja2>=3.1.6", "ouncemcp>=1.0.0rc3", "python-multipart>=0.0.34", "uvicorn[standard]>=0.54.0"]
+
+[project.urls]
+Repository = "https://github.com/markalosey/prioritree"
+Issues = "https://github.com/markalosey/prioritree/issues"
+Homepage = "https://github.com/markalosey/prioritree"
 
 [build-system]
 requires = ["hatchling"]
@@ -29,6 +41,23 @@ packages = ["src/prioritree"]
 [tool.hatch.build.targets.wheel.force-include]
 "web/templates" = "prioritree/templates"
 "web/static" = "prioritree/static"
+
+# RULING (metadata-brief §1.3a + publish-design §1.3a, G-METADATA-BRIEF approved
+# 2026-11-28): the sdist is CURATED, never the defaults — the include set EXPLICIT:
+# src/ (the package) + web/templates + web/static (the wheel's force-include
+# repo-path sources — the sdist builds a correct wheel BY CONSTRUCTION) + README.md
+# + LICENSE; pyproject.toml rides by hatchling's own law. NEVER .plans/ (the record
+# home) and NEVER .envrc: under hatchling's defaults the whole non-gitignored tree
+# ships — the internal governance record made public at the artifact; the consumer
+# asked for the package, not the record.
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/",
+    "web/templates",
+    "web/static",
+    "README.md",
+    "LICENSE",
+]
 
 [tool.ruff]
 target-version = "py313"
@@ -200,7 +229,9 @@ select = ["ALL"]
 # law), so every finding rules here, the S311 entry's own pattern extended. The fork-free
 # cargo — hikari's verbatim emission bytes: the header [CPY001], the shebang [EXE001],
 # hikari's docstring conventions [D401/D403/D103], hikari's annotation style
-# [PYI041/TC003/PIE808], the numeric constants [PLR2004]. The trace-line output IS prints —
+# [PYI041/TC003/PIE808], the numeric constants [PLR2004]. The regen cargo's annotation
+# form [TC006] — hikari's emission, the fork-free law; FR-MEM-0046 the record.
+# The trace-line output IS prints —
 # the provenance schema's own form [T201]. The 30-case argparse dispatch — the registry's
 # shape [PLR0911/PLR0915]. The seeded seam [S311, standing — the shuffle op seeds its ONE
 # random.Random(seed) instance, the ruled reproducibility seam (the seed IS the input: the
@@ -210,7 +241,7 @@ select = ["ALL"]
 # tier]. The entry — never an in-engine noqa — keeps the verbatim-copy bytes fork-free (the
 # engine a byte-identical copy across the trees). The ignores ARE the rulings, named —
 # never blanket, no code unnamed.
-".opencode/scripts/calculate.py" = ["CPY001", "EXE001", "D401", "D403", "D103", "T201", "PYI041", "PLR2004", "PLR0911", "PLR0915", "PIE808", "TC003", "S311"]
+".opencode/scripts/calculate.py" = ["CPY001", "EXE001", "D401", "D403", "D103", "T201", "PYI041", "PLR2004", "PLR0911", "PLR0915", "PIE808", "TC003", "TC006", "S311"]
 
 # RULING (Q-CALC-EXPANSION, ruled 2026-11-25; the KAT is prioritree's test file — the
 # fork-free law is the ENGINE's, never the KAT's): S603 — the KAT's fixed-argv subprocess

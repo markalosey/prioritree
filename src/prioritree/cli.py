@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import sys
 import traceback
+from importlib.metadata import version
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, cast
 
@@ -54,6 +55,7 @@ STATE: Final[str] = "state"
 TALLY: Final[str] = "tally"
 
 # The flag spellings.
+FLAG_VERSION: Final[str] = "--version"
 FLAG_OPERATOR_ID: Final[str] = "--operator-id"
 FLAG_QUESTION: Final[str] = "--question"
 FLAG_QUORUM: Final[str] = "--quorum"
@@ -167,6 +169,12 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="prioritree",
         description="Command the run at the command line: register, next, vote, state, tally.",
+    )
+    parser.add_argument(
+        FLAG_VERSION,
+        action="version",
+        version=version("prioritree"),
+        help="print the installed version and exit",
     )
     parent = argparse.ArgumentParser(add_help=False)
     parent.add_argument(

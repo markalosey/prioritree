@@ -10,16 +10,16 @@ The comparator class is both human AND LLM — both vote through the same vote i
 >
 > — the collaborator's Q-purpose ruling, 2026-11-19 (verbatim)
 
-License: MIT — the [LICENSE](LICENSE) file at the repo root (Copyright (c) 2026 Mark Losey).
+License: MIT — the [LICENSE](https://github.com/markalosey/prioritree/blob/main/LICENSE) file at the repo root (Copyright (c) 2026 Mark Losey).
 
-[HUMAN.md](HUMAN.md) — the only human-written thing in this repository; everything else is generated.
+[HUMAN.md](https://github.com/markalosey/prioritree/blob/main/HUMAN.md) — the only human-written thing in this repository; everything else is generated.
 
 ## Quickstart
 
 The first comparison, end-to-end, from a fresh clone. Requirements: Python 3.13+ and uv. Run every command from the repo root (see [Discipline](#discipline)):
 
 ```console
-$ git clone git@github.com:markalosey/prioritree.git
+$ git clone https://github.com/markalosey/prioritree.git   # keyless — the SSH form: git@github.com:markalosey/prioritree.git
 $ cd prioritree
 $ make dev
 $ make test
@@ -322,7 +322,7 @@ Reading the lines:
 **The clone — the source and the floor.** The web tier's templates and static files ride the repo (`web/`), the homes resolve at the root, and the tool lane below serves the same pages from the installed package. Requirements: Python 3.13+ and uv. The full honest sequence:
 
 ```console
-$ git clone git@github.com:markalosey/prioritree.git
+$ git clone https://github.com/markalosey/prioritree.git   # keyless — the SSH form: git@github.com:markalosey/prioritree.git
 $ cd prioritree
 $ make dev
 $ make test
@@ -335,7 +335,7 @@ $ open http://127.0.0.1:8000/
 
 **`uv tool install .` — the tool lane.** Installs the `prioritree` console script and its seven dependencies — the five CLI ops run from any directory. State is per-project by design: the store mints at `.prioritree/runs` under your CWD; `--home` redirects. The web tier rides this lane too: the wheel ships the templates and static files as package data, and the web homes resolve them from the installed package. Serve the web with the tool env's uvicorn — `$(uv tool dir)/prioritree/bin/uvicorn prioritree.service:app` (any directory; the store mints where you stood). The MCP rides the same install: `$(uv tool dir)/prioritree/bin/python -m prioritree.mcp_server` for stdio, or the same command with `--serve` (port 8100 — co-runnable with the web's 8000).
 
-**Not on PyPI.** `uv tool install prioritree` and `pip install prioritree` do not resolve — Priori-tree is not published. The publish is deferred: the license, the packaging, and CI have landed; the publish itself remains the outward lane's ruled act.
+**On PyPI — the index lane.** `pip install prioritree` and `uv tool install prioritree` resolve from PyPI. The three lanes whole: the clone at https (the source and the floor), `uv tool install .` (the tool from source), `pip install prioritree` (the index from PyPI).
 
 ## Status
 
@@ -343,4 +343,4 @@ Born 2026-11-19 (the setup). The core library built 2026-11-20; the CLI built 20
 
 ## License
 
-MIT — the [LICENSE](LICENSE) file at the repo root (Copyright (c) 2026 Mark Losey); `pyproject.toml` carries `license = "MIT"`.
+MIT — the [LICENSE](https://github.com/markalosey/prioritree/blob/main/LICENSE) file at the repo root (Copyright (c) 2026 Mark Losey); `pyproject.toml` carries `license = "MIT"`.
