@@ -78,7 +78,104 @@
         "id": "build",
         "purpose": "THE PUBLISH BUILD — the units the cycle's outcome earns (named not pinned: the metadata unit [the pyproject's packaging fields, the version's source of truth], the artifact unit [the build config: the wheel's contents verified against the packaging cure], the channel unit [the publish's channel: the trusted publishing form via the CI at $0 OR the manual publish — the design's ruling; THE COLLABORATOR'S HANDS at the account, the configuration, the trigger], the release unit [the git tag, the GitHub release], the verification unit [the index install walked cold: pip install from PyPI at a fresh venv, the CLI green at the installed form — MOHO'S WALK the verification's own act]), the two-lane brief -> spec -> build per unit where the weight demands, one file per dispatch (R8's file-unit law — the transport law), each landing per its approved spec (the exact-task law), kensho's independent verification per build gate, the floor standing at every step, the free-tier bar at every cost, the immutable version's law honored (the first publish the only publish of its number)",
         "entry_condition": "G-PUBLISH-DESIGN is green — the cycle's outcome rules the unit set; each unit's own brief gate green before its dispatch; the build-add auto-stamp the pair's sole creator (FR-MEM-0034's law); the human hands named at their units (the collaborator's acts fired at their moments, never assumed by the seats)",
-        "increments": []
+        "increments": [
+          {
+            "id": "build/metadata",
+            "owner": "jikko",
+            "gate": "G-METADATA",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/flip",
+            "owner": "jikko",
+            "gate": "G-FLIP",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/channel",
+            "owner": "jikko",
+            "gate": "G-CHANNEL",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/release",
+            "owner": "jikko",
+            "gate": "G-RELEASE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "tag-mint",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "trigger-and-verify",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "walk-from-index",
+                "member": "moho",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "close",
@@ -118,6 +215,69 @@
             ]
           }
         ]
+      },
+      {
+        "id": "pipeline",
+        "purpose": "THE PER-UNIT PIPELINE (engine-stamped, amendment 19): each build unit's discover → understand → synthesize before its build — discover/understand ride ungated packets; the synthesis is the gated increment here closing its own G-<UNIT>-BRIEF; THE PRECEDENCE: no build unit's dispatch fires until its brief gate is green",
+        "entry_condition": "the route is composed through the engine's post-amendment-19 machinery — each unit's pipeline precedes its build; no build dispatch fires until its unit's brief gate is green",
+        "increments": [
+          {
+            "id": "synthesize/metadata",
+            "owner": "togo",
+            "gate": "G-METADATA-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/flip",
+            "owner": "togo",
+            "gate": "G-FLIP-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/channel",
+            "owner": "togo",
+            "gate": "G-CHANNEL-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/release",
+            "owner": "togo",
+            "gate": "G-RELEASE-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
       }
     ],
     "gates": {
@@ -150,6 +310,66 @@
         "conditions": [
           "hansei's retro landed (the friction ledger the intake, the lessons named); the effort's records landed (the CONTINUATION entry — the publish's state carried whole [the published page's truth, the install story verified at the index], the next era named at the collaborator's call, the banked shapes carried)",
           "the done call at the collaborator's ruling — the route's status set done at the ruling, Q-publish resolved at the record (the package published, the install story true, the outward lane's act closed)"
+        ]
+      },
+      "G-METADATA": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the metadata unit lands per the approved spec (the exact-task law): the pyproject's fields whole (the https urls [Repository/Issues], the classifiers at the honest 3-Alpha set + Python 3.13 + OS-Independent, the keywords at the honest few, the name's ONE form carried at every identity surface [the __init__ outlier aligned], the email the collaborator's own choice if supplied), the sdist's curated config ([tool.hatch.build.targets.sdist] with the ruled include set — never .plans/, never .envrc), the ouncemcp bound >=1.0.0rc3 explicit, the seven seeds at honest lower bounds, the --version region (the CLI's --version read from the metadata — no second home)",
+          "the floor green (the suite standing at its count; ruff zero; pyright 0/0); the artifact verified (the wheel + the sdist built fresh at the unit's own build act: the sdist's contents verified against the ruled set [.plans/ absent, .envrc absent, src + web assets + README + LICENSE present], the wheel's contents standing); kensho's independent verification green (validate/metadata)",
+          "the provenance's chain whole at the metadata (the WHO + the WHERE: the author + the urls at the same page); the human hands named (the username's supply — the email the collaborator's own choice at the record's edge)"
+        ]
+      },
+      "G-FLIP": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the flip unit lands per the approved spec: the README's 'Not on PyPI' re-rule (the index lane born: pip install prioritree now resolves), the https clone lane added (the keyless stranger served), the relative links' absolute forms (the dead links at the rendered page cured), ci.yml's stale 203-suite byte cured — the flip BEFORE the build that bakes it (the ordering law)",
+          "the floor green (the suite standing; ruff zero; pyright 0/0); the baked artifact's freshness verified (the README at the built wheel/sdist the current generation, the flip-paragraph absent); kensho's independent verification green (validate/flip)",
+          "the install story told honest at both lanes (the index lane born; the clone lane's https form; no lie at either)"
+        ]
+      },
+      "G-CHANNEL": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the channel unit lands per the approved spec: the publish.yml at hyoka's nine cures (the tag-only trigger v*, the protected environment named, the job-scoped id-token in its own file, needs: floor, the fresh in-run build, the tag==field assert, the pinned action) — the frozen form; the workflow's registration-order law named (the pending-publisher registration BEFORE the workflow lands — the collaborator's act, the runbook carried)",
+          "the workflow verified at the local instruments (the YAML's validity; the floor green — the workflow never touching the standing CI; kensho's independent verification green [validate/channel]); the runbook whole (the collaborator's acts named in order: the registration, the username's supply, the 2FA, the tag's trigger, the approval click)",
+          "the free-tier bar held ($0; the job at the free runner); the OIDC's trust whole (the job-scoped grant; the floor's job untouched)"
+        ]
+      },
+      "G-RELEASE": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the release + verification unit lands per the approved spec: the tag v0.1.0 minted from the field (the machine assert tag==field at the workflow), the publish fired at the collaborator's trigger, the artifacts published to PyPI under the collaborator's own account (the pending publisher's first-claim — the squat window closed at the act)",
+          "the verification from the index: MOHO'S COLD INSTALL WALK (pip install prioritree at a fresh venv — the CLI green at the installed form, the --version read, the metadata's chain verified [the author + the urls at the installed form]), the published page read cold as the collaborator's own (the identity whole: the name -> the urls -> the account), kensho's independent verification green (the published artifact's hash verified against the built artifact)",
+          "the immutable law honored (0.1.0 permanent — the act's irreversibility named at the record); the human hands' acts all fired (the registration, the username, the 2FA, the trigger, the approval, the release)"
+        ]
+      },
+      "G-METADATA-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit metadata LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/metadata) + mechanism analysis (understand/metadata) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-FLIP-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit flip LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/flip) + mechanism analysis (understand/flip) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-CHANNEL-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit channel LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/channel) + mechanism analysis (understand/channel) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-RELEASE-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit release LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/release) + mechanism analysis (understand/release) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
         ]
       }
     },
@@ -293,6 +513,70 @@
         "what": "THE COLLABORATOR'S CONTEXT NOTE (2026-11-28, verbatim: \"I have pypi account.... Kepric calculate is currently research the best practice out there currently.\"): (1) the PyPI account CONFIRMED (standing on the record at the account ruling — the package under the collaborator's own account); (2) THE SIBLING TREE'S ACTIVITY NAMED: the kepric calculate effort is currently researching the best practices out there — context for this effort's ground: the calculate expansion's own delivery rode in from hikari mid-flight at the polish effort, and the channel stands open — any best-practice findings relevant to the publish (the tooling forms, the packaging practices, the metadata conventions) may ride in the same way; the publish's design gate weighs them at their evidence when and if they arrive, the same claims lane held",
         "ruled_at": "2026-11-28",
         "why": "the collaborator's note is informational context about the sibling tree's parallel research — recorded so the design gate knows the channel stands open; the publish's own research legs already fired and their findings remain the primary ground, any cross-tree contributions held at the same claims lane"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the metadata unit lands per the approved spec (the exact-task law): the pyproject's fields whole (the https urls [Repository/Issues], the classifiers at the honest 3-Alpha set + Python 3.13 + OS-Independent, the keywords at the honest few, the name's ONE form carried at every identity surface [the __init__ outlier aligned], the email the collaborator's own choice if supplied), the sdist's curated config ([tool.hatch.build.targets.sdist] with the ruled include set — never .plans/, never .envrc), the ouncemcp bound >=1.0.0rc3 explicit, the seven seeds at honest lower bounds, the --version region (the CLI's --version read from the metadata — no second home)\\\", \\\"the floor green (the suite standing at its count; ruff zero; pyright 0/0); the artifact verified (the wheel + the sdist built fresh at the unit's own build act: the sdist's contents verified against the ruled set [.plans/ absent, .envrc absent, src + web assets + README + LICENSE present], the wheel's contents standing); kensho's independent verification green (validate/metadata)\\\", \\\"the provenance's chain whole at the metadata (the WHO + the WHERE: the author + the urls at the same page); the human hands named (the username's supply — the email the collaborator's own choice at the record's edge)\\\"]\", \"gate\": \"G-METADATA\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:04:08Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the flip unit lands per the approved spec: the README's 'Not on PyPI' re-rule (the index lane born: pip install prioritree now resolves), the https clone lane added (the keyless stranger served), the relative links' absolute forms (the dead links at the rendered page cured), ci.yml's stale 203-suite byte cured — the flip BEFORE the build that bakes it (the ordering law)\\\", \\\"the floor green (the suite standing; ruff zero; pyright 0/0); the baked artifact's freshness verified (the README at the built wheel/sdist the current generation, the flip-paragraph absent); kensho's independent verification green (validate/flip)\\\", \\\"the install story told honest at both lanes (the index lane born; the clone lane's https form; no lie at either)\\\"]\", \"gate\": \"G-FLIP\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:04:20Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the channel unit lands per the approved spec: the publish.yml at hyoka's nine cures (the tag-only trigger v*, the protected environment named, the job-scoped id-token in its own file, needs: floor, the fresh in-run build, the tag==field assert, the pinned action) — the frozen form; the workflow's registration-order law named (the pending-publisher registration BEFORE the workflow lands — the collaborator's act, the runbook carried)\\\", \\\"the workflow verified at the local instruments (the YAML's validity; the floor green — the workflow never touching the standing CI; kensho's independent verification green [validate/channel]); the runbook whole (the collaborator's acts named in order: the registration, the username's supply, the 2FA, the tag's trigger, the approval click)\\\", \\\"the free-tier bar held ($0; the job at the free runner); the OIDC's trust whole (the job-scoped grant; the floor's job untouched)\\\"]\", \"gate\": \"G-CHANNEL\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:04:33Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the release + verification unit lands per the approved spec: the tag v0.1.0 minted from the field (the machine assert tag==field at the workflow), the publish fired at the collaborator's trigger, the artifacts published to PyPI under the collaborator's own account (the pending publisher's first-claim — the squat window closed at the act)\\\", \\\"the verification from the index: MOHO'S COLD INSTALL WALK (pip install prioritree at a fresh venv — the CLI green at the installed form, the --version read, the metadata's chain verified [the author + the urls at the installed form]), the published page read cold as the collaborator's own (the identity whole: the name -> the urls -> the account), kensho's independent verification green (the published artifact's hash verified against the built artifact)\\\", \\\"the immutable law honored (0.1.0 permanent — the act's irreversibility named at the record); the human hands' acts all fired (the registration, the username, the 2FA, the trigger, the approval, the release)\\\"]\", \"gate\": \"G-RELEASE\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:04:47Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-METADATA\", \"increment\": \"build/metadata\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-METADATA-BRIEF\", \"packets\": [\"discover/metadata\", \"understand/metadata\"], \"synthesize_increment\": \"synthesize/metadata\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:05:00Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-FLIP\", \"increment\": \"build/flip\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-FLIP-BRIEF\", \"packets\": [\"discover/flip\", \"understand/flip\"], \"synthesize_increment\": \"synthesize/flip\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:05:18Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-CHANNEL\", \"increment\": \"build/channel\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-CHANNEL-BRIEF\", \"packets\": [\"discover/channel\", \"understand/channel\"], \"synthesize_increment\": \"synthesize/channel\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:05:29Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-RELEASE\", \"increment\": \"build/release\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-RELEASE-BRIEF\", \"packets\": [\"discover/release\", \"understand/release\"], \"synthesize_increment\": \"synthesize/release\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"tag-mint\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"trigger-and-verify\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"walk-from-index\\\", \\\"member\\\": \\\"moho\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T18:05:41Z",
+        "op": "add-increment"
       }
     ]
   },
