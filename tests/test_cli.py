@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Mark Losey. All rights reserved.
-"""The command-face unit's tests — the ten arcs (command-face-brief §5).
+"""The command-face unit's tests — the eleven arcs (command-face-brief §5, version-pin-brief §1).
 
 The UNIT form: command(argv_list) called IN-PROCESS, --home tmp_path homes
 ONLY (the default STORE_HOME never touched), NO subprocess (the e2e fixed-argv
@@ -12,12 +12,17 @@ prefix + distinctive field; (4) the unexpected at 2 — the traceback verbatim;
 AFTER-subcommand placement; (7) --seed — the pass-through's byte-identical
 pair lines; (8) the ack — the loud dedup at 0; (9) --swap — next presents
 the pair in the swapped order; (10) --presentation-order — the vote's
-swapped presentation mapped onto the canonical pair.
+swapped presentation mapped onto the canonical pair; (11) --version — the
+flag's emission the installed metadata's value, importlib.metadata the sole
+source, never a literal.
 
 Provenance: command-face-brief §5, packet synthesize/command-face, route
-prioritree-cli, 2026-11-21 session. The S101/PLR2004 tests ruling stands.
+prioritree-cli, 2026-11-21 session; arc (11) — version-pin-brief §1, packet
+synthesize/version-pin, route prioritree-maintenance, 2026-11-28 session.
+The S101/PLR2004 tests ruling stands.
 """
 
+from importlib.metadata import version
 from pathlib import Path
 from typing import NoReturn
 
@@ -269,3 +274,11 @@ def test_vote_swapped_flag_maps_canonical(tmp_path: Path, capsys: pytest.Capture
     out = capsys.readouterr().out
     assert out.startswith("rank\tb\nrank\ta\nrank\tc\n")
     assert "counts\tb\t4\t0\t0" in out
+
+
+def test_version_emits_installed_metadata_value(capsys: pytest.CaptureFixture[str]) -> None:
+    """--version → SystemExit 0, stdout == the installed metadata's value — importlib.metadata the sole source."""
+    with pytest.raises(SystemExit) as info:
+        command(["--version"])
+    assert info.value.code == 0
+    assert capsys.readouterr().out == f"{version('prioritree')}\n"

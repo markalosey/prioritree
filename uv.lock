@@ -1043,7 +1043,7 @@ requires-dist = [
     { name = "httpx2", specifier = ">=2.16.2" },
     { name = "itsdangerous", specifier = ">=2.2.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
-    { name = "ouncemcp", specifier = ">=1.0.0rc3" },
+    { name = "ouncemcp", specifier = "==1.0.0rc3" },
     { name = "python-multipart", specifier = ">=0.0.34" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
 ]

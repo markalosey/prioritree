@@ -1,0 +1,385 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "prioritree-maintenance",
+    "title": "Prioritree Maintenance — the cadence lane's first effort: the package public (0.1.0 live at the index, every future fix a public release act), the watch's first state recorded (the index's ouncemcp resolution vs the tested rc3 floor; the transitive chain's first audit), the acknowledged divergence diagnosed at the bytes (thrice-observed at RUN-0009/0010/0011, the cause a hypothesis — the connected server's build versus the tree's bytes), the --version pin landed (the one-test arc owed, one-release-scale if deferred), 0.1.1 fired through the live runbook iff the diagnosis earns it — the free-tier law the bar at every cost; the full junro, all seats participating",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "prioritree",
+    "inputs": [],
+    "composition_factors": {
+      "complexity": "small"
+    },
+    "members": {
+      "route_author": "keikaku",
+      "build": "jikko",
+      "verify": "kensho",
+      "assess": "hyoka",
+      "dispatch": "shinko"
+    },
+    "structure": [
+      {
+        "id": "compose",
+        "purpose": "THE COMPOSE STAGE (the route's composition at keikaku's hands — the decomposition over Q-maintenance's ground: the stages, the increments, the gates, the steps, the owners — the CI effort's scaled-down form, days-scale, the forms scaled down without flattening; the composition's evidence lands at the store's evidence home under Q-maintenance, the route minted per it at shinko's hands)",
+        "entry_condition": "Q-maintenance open with the convening ruling recorded — the maintenance era convened, the store born",
+        "increments": [
+          {
+            "id": "compose/route",
+            "owner": "keikaku",
+            "gate": "G-COMPOSITION",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "compose",
+                "executor": "semantic",
+                "member": "keikaku",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "purpose": "THE MAINTENANCE RESEARCH STAGE (the watch's first state + the divergence's diagnosis at the bytes — the premise law's own stage): FIVE parallel ungated legs — tansa's watch census (the tree's declared bounds at the current bytes: pyproject:16's seven seeds with the ouncemcp>=1.0.0rc3 bound explicit, uvicorn[standard]>=0.54.0 the binary tier's parent, the lock's actual pins, the tested rc3 chain named); rikai's index read (the claims lane at the index's own JSON: what ouncemcp resolves today vs the tested rc3 floor — the web grant's read; a stranger's fresh install may resolve differently; the transitive chain's first audit pass, the binary tier unaudited until now); shindan's state diagnosis (the connected server's build identified at its own surface — the standing hypothesis carried whole never assumed; the tree's threading re-pinned at the seams: votes.py:663-667, run_store.py:861-872, service_store.py:184-193, mcp_server.py:600+616); moho's repro at the live lane (the lifecycle tool's restart — make restart / make mcp-restart, the connected server rebound at the tree's current bytes — + a dedup-proven re-send at the tools lane, the original handle + the unchanged count the dedup's own proof; RUN-0009/0010/0011's class, this time DIAGNOSED: the before/after at the restart the evidence); keisan's maintenance arithmetic (the $0 ledger at the free-tier bar; the version's numbers — 0.1.0 immutable, 0.1.1's scale iff earned; the watch's deltas priced); togo's gated synthesis closing G-MAINTENANCE-RESEARCH",
+        "entry_condition": "G-COMPOSITION is green — the research fires first, its findings assumed by none of this composition",
+        "increments": [
+          {
+            "id": "synthesize/maintenance-research",
+            "owner": "togo",
+            "gate": "G-MAINTENANCE-RESEARCH",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "purpose": "THE MAINTENANCE DESIGN LANE (the diagnosis's verdict priced into the unit map — the evaluation + the recommendation scaled to one lane, the forms down without flattening): TWO parallel ungated legs — hyoka's adversarial pass (the diagnosis attacked: the repro's proof at the dedup's own evidence; a confound that survives the repro blocks the design, never rides silently; the null a finding never a failure — no release on a null; the unit candidates attacked — the pin's arc, the release's conditionality, the fifth-refusal out-ruling attacked for its reason) + suisen's recommendation (the maintenance design whole over the diagnosis's outcome: the unit set recommended — the pin unit owed, the conditional release unit with its earn rule stated honestly, the fifth-refusal catch carried OUT with its price; the alternatives named with their prices) — the divergences reconciled at togo's gated synthesis closing G-MAINTENANCE-DESIGN, never averaged away",
+        "entry_condition": "G-MAINTENANCE-RESEARCH is green — the diagnosis's verdict the design's ground",
+        "increments": [
+          {
+            "id": "synthesize/maintenance-design",
+            "owner": "togo",
+            "gate": "G-MAINTENANCE-DESIGN",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "purpose": "THE MAINTENANCE BUILD (the earned units, one file per dispatch — the transport law; each landing per its approved spec; kensho's independent verification per build gate; the floor standing at every step; the free-tier law at every cost; the zero-ignore bar): the units named NOT pinned — the LIKELY SET: the VERSION-PIN unit (fires UNCONDITIONAL — the one-test arc owed: one arc in tests/test_cli.py asserting the --version flag's emission against the installed metadata's value [cli.py:173-178, importlib.metadata the one home, never a literal that breaks at 0.1.1]; the floor 490 → 491, the cli module's header re-derived 10 → 11 per the honest-cure law; tree-only bytes — the sdist's curated set carries no tests, the pin alone earns no release) and the CONDITIONAL RELEASE unit (fires IFF THE DIAGNOSIS EARNS IT — the null a finding, no release on a null: through PUBLISHING.md's live runbook — the version field 0.1.0 → 0.1.1 at pyproject:3, the tag minted from the field, the tag==field assert at publish.yml's machine lane, the artifacts at the index under the collaborator's own account, the verification from the index; THE COLLABORATOR'S TWO HUMAN LEGS NAMED HONESTLY: the rendered-page read-back at the browser + the release approval click; the immutable law honored — 0.1.0 permanent, 0.1.1 the only forward cure); the fifth-refusal catch NOT a unit (ruled out at the composition — banked onward at its named home)",
+        "entry_condition": "G-MAINTENANCE-DESIGN is green; each unit's own G-<UNIT>-BRIEF green before its dispatch (the precedence law); the build-add auto-stamp the pair's sole creator (each build-add auto-stamps synthesize/<unit> + G-<UNIT>-BRIEF, the per-unit syntheses riding the design stage's tail)",
+        "increments": [
+          {
+            "id": "build/version-pin",
+            "owner": "jikko",
+            "gate": "G-VERSION-PIN",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "close",
+        "purpose": "THE EFFORT'S BOOKEND (the standing form): hansei's retro (the friction ledger the intake, the lessons named), the effort's records (the CONTINUATION entry — the maintenance state carried whole: the watch's first state recorded, the divergence diagnosed + its disposition named [cured at the restart, cured at the tree's bytes, or carried with its evidence], the pin landed, the release fired or honestly nulled; THE WHERE TAIL'S REWRITE RIDING THE CLOSE per the one-tail convention — the maintenance-lane naming retired at the landing, the banked shapes' dispositions updated [the fifth-refusal catch standing banked onward with its reason; the rendered page's read-back disposition named], the next era named at the collaborator's call), the done call at the collaborator's ruling",
+        "entry_condition": "the route's build gates closed green (the units landed or honestly nulled — the conditional release's null a recorded finding) and the collaborator has called the close",
+        "increments": [
+          {
+            "id": "close/retro",
+            "owner": "shinko",
+            "gate": "G-CLOSE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "retro",
+                "executor": "semantic",
+                "member": "hansei",
+                "verification": "assessment"
+              },
+              {
+                "id": "records-synthesis",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "assessment"
+              },
+              {
+                "id": "records-landing",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "id": "done-call",
+                "executor": "semantic",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "purpose": "THE PER-UNIT PIPELINE (engine-stamped, amendment 19): each build unit's discover → understand → synthesize before its build — discover/understand ride ungated packets; the synthesis is the gated increment here closing its own G-<UNIT>-BRIEF; THE PRECEDENCE: no build unit's dispatch fires until its brief gate is green",
+        "entry_condition": "the route is composed through the engine's post-amendment-19 machinery — each unit's pipeline precedes its build; no build dispatch fires until its unit's brief gate is green",
+        "increments": [
+          {
+            "id": "synthesize/version-pin",
+            "owner": "togo",
+            "gate": "G-VERSION-PIN-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-COMPOSITION": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE COMPOSITION LANDED: keikaku's decomposition over the maintenance ground (the convening ruling's shape — the diagnosis first, the --version pin, the conditional 0.1.1 unit; the CI effort's scaled-down form, days-scale, the forms scaled down without flattening) — the route's stages/increments/gates minted per it, the effort's dispatches cite it",
+          "THE COLLABORATOR'S APPROVAL: the composition judged ready at the gate — the effort's dispatches fire only after"
+        ]
+      },
+      "G-MAINTENANCE-RESEARCH": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the watch's first state recorded whole: the tree's declared bounds at the bytes (pyproject:16's seven seeds, the ouncemcp>=1.0.0rc3 bound, the lock's pins) + the index's resolutions today at the claims lane (the ouncemcp resolution vs the tested rc3 floor — the web grant's read of the index's JSON; the transitive chain's first audit pass: what uvicorn[standard] et al. resolve today vs the lock, the binary tier's first audit) — the stranger's fresh install named honestly",
+          "the divergence diagnosed at the bytes: the repro's evidence whole (the lifecycle tool's restart + the dedup-proven re-send at the tools lane — the before/after at the restart, the original handle + the unchanged count the dedup's own proof), the connected server's build vs the tree's bytes RULED ON EVIDENCE NEVER THE MEMORY, the tree's threading re-pinned at its seams; a confound that survives the repro blocks the gate, never rides silently; THE NULL A FINDING, NEVER A FAILURE",
+          "every seat's input visible (tansa's census, rikai's index read, shindan's state diagnosis, moho's repro, keisan's arithmetic — the full-team record); the collaborator rules the research whole — no design packet fires before it is green"
+        ]
+      },
+      "G-MAINTENANCE-DESIGN": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the unit map ruled on the diagnosis's full record: the version-pin unit (the one-test arc owed — the flag's emission guarded by the floor, the metadata's value the sole source), the CONDITIONAL 0.1.1 release unit (fires IFF the diagnosis earns it — the null a finding, no release on a null; through PUBLISHING.md's runbook; the collaborator's two human legs named: the rendered-page read-back at the browser + the release approval click), the fifth-refusal catch's OUT-ruling carried with its reason (the scope ruling at the composition — the release's conditionality protected; the collaborator's own want the trigger for its fix-lane convening)",
+          "the constraints held: the free-tier law ($0 at every cost), the premise law (the design on the repro's bytes), the transport law (one file-unit per dispatch), the zero-ignore bar, the immutable version's law (0.1.0 permanent)",
+          "no build dispatch fires before it is green — the build set earned by the cycle's outcome (named not pinned); the collaborator's ruling the gate's own act"
+        ]
+      },
+      "G-CLOSE": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "hansei's retro landed (the friction ledger the intake, the lessons named); the effort's records landed (the CONTINUATION entry — the maintenance state carried whole; the WHERE tail's rewrite riding the close per the one-tail convention: the maintenance-lane naming retired, the banked shapes' dispositions updated, the next era named at the collaborator's call)",
+          "the done call at the collaborator's ruling — the route's status set done at the ruling, Q-maintenance resolved at the record (the watch's first state recorded, the divergence diagnosed and dispositioned, the pin landed, the release fired or honestly nulled)"
+        ]
+      },
+      "G-VERSION-PIN": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the arc landed per its approved brief: one arc in tests/test_cli.py asserting --version's emission against the installed metadata's value via importlib.metadata (never a literal; the same home both sides; the real parser path; absent metadata fails LOUD — a skip-guard forbidden), appended as the eleventh arc, the header re-derived 10 to 11 with its taxonomy",
+          "the five-surface fence cured at the same fence: tests/test_cli.py:2's header, .github/workflows/ci.yml:26, .github/workflows/publish.yml:18, README.md:61 and README.md:342 — every floor citation reading 491, none stale",
+          "the floor green at 491 passed (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/version-pin)"
+        ]
+      },
+      "G-VERSION-PIN-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit version-pin LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/version-pin) + mechanism analysis (understand/version-pin) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "add-question {\"question\": \"Q-maintenance\", \"text\": \"What is prioritree's maintenance form — the cadence's first act at its lowest stakes: the dependency-watch's first recorded state (the index's ouncemcp resolution vs the tested rc3 floor — a stranger's fresh install may resolve differently from the tested chain; the transitive binary tier's first audit pass: what uvicorn[standard] et al. resolve today vs the lock), the acknowledged divergence diagnosed at the bytes (thrice-observed at RUN-0009/0010/0011 — a dedup-proven re-send read acknowledged: false at the live tools lane while the tree's bytes thread True at every layer, test-pinned through the web route; the cause a hypothesis: the connected server's build versus the tree's bytes — the premise law demands the diagnosis before any cure is designed), the --version pin landed (the flag's emission guarded by the floor — the one-test arc owed, one-release-scale if deferred to 0.1.1), and 0.1.1 fired through the live runbook (PUBLISHING.md's six human acts + the publish.yml machine lane) iff and only iff the diagnosis earns it — the free-tier law the bar at every cost; the polish residuals carried (the rendered page owed to the browser — the collaborator's own read-back act at the close); designed through the full-team cycle, built to be publicly right?\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:25:25Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-maintenance\", \"ruling\": \"THE CONVENING (the collaborator's ruling, 2026-11-28: the era-boundary question put to the loop — \\\"recommendations and reasoning on what's next for this project\\\" — the loop's recommendation served (the census grounded at the tree, the recommend seat's ranked set over it), the collaborator's pick: \\\"Proceed — maintenance lane\\\"): THE MAINTENANCE ERA OPENS AT THE PUBLISH CLOSE'S OBLIGATION — the package public under the collaborator's own account, prioritree 0.1.0 live at the index, every future fix a public release act (the reserved name wants its next release; the WHERE tail's first-named lane, the record's own ranking honored). THE EFFORT'S SHAPE (the loop's recommendation, the collaborator's pick): the cadence exercised at its lowest stakes — the dependency-watch's first recorded state (the index's ouncemcp resolution vs the tested rc3 floor; the transitive chain's first audit pass), the acknowledged divergence diagnosed at the bytes (RUN-0009/0010/0011's live-lane false vs the tree's threaded true — the premise law: THE DESIGN RULES ON THE BYTES, NEVER THE MEMORY; the diagnosis before any cure), the --version pin landed (the one-test arc owed — one-release-scale if deferred to 0.1.1), and 0.1.1 fired through the live runbook IFF THE DIAGNOSIS EARNS IT (the null a finding, never a failure — the probe's law; no release fires on a null). THE HYGIENE RIDDEN UNDERNEATH (fired at the convening, same-turn): FR-MEM-0046 triaged earned-later; the transit-payload-limit mode ratified into the ledger's set; Q-auth-widening resolved-by-successor at the birth store; the CONTINUATION tail's cancelled scrub-line reconciled (Q-plans-provenance's cancellation carried stale through five closes, cured). THE FREE-TIER LAW CARRIES (the standing bar at every cost). THE FULL-TEAM CYCLE FIRST (the standing governance form — the composition at keikaku's hands as the route's author, the research over the ground, the design at the gate, the build only after). THE FIFTH-REFUSAL CATCH'S SCOPE RULED AT THE COMPOSITION (the polish record's banked behavior half — the CLI's typed-catch, real behavior: the exit code changes).\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:25:35Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"THE COMPOSITION LANDED: keikaku's decomposition over the maintenance ground (the convening ruling's shape — the diagnosis first, the --version pin, the conditional 0.1.1 unit; the CI effort's scaled-down form, days-scale, the forms scaled down without flattening) — the route's stages/increments/gates minted per it, the effort's dispatches cite it\\\", \\\"THE COLLABORATOR'S APPROVAL: the composition judged ready at the gate — the effort's dispatches fire only after\\\"]\", \"gate\": \"G-COMPOSITION\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:25:41Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"Q-maintenance open with the convening ruling recorded — the maintenance era convened, the store born\", \"purpose\": \"THE COMPOSE STAGE (the route's composition at keikaku's hands — the decomposition over Q-maintenance's ground: the stages, the increments, the gates, the steps, the owners — the CI effort's scaled-down form, days-scale, the forms scaled down without flattening; the composition's evidence lands at the store's evidence home under Q-maintenance, the route minted per it at shinko's hands)\", \"stage\": \"compose\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:25:47Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-COMPOSITION\", \"increment\": \"compose/route\", \"owner\": \"keikaku\", \"stage\": \"compose\", \"steps\": \"[{\\\"id\\\": \\\"compose\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"keikaku\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:25:52Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the watch's first state recorded whole: the tree's declared bounds at the bytes (pyproject:16's seven seeds, the ouncemcp>=1.0.0rc3 bound, the lock's pins) + the index's resolutions today at the claims lane (the ouncemcp resolution vs the tested rc3 floor — the web grant's read of the index's JSON; the transitive chain's first audit pass: what uvicorn[standard] et al. resolve today vs the lock, the binary tier's first audit) — the stranger's fresh install named honestly\\\", \\\"the divergence diagnosed at the bytes: the repro's evidence whole (the lifecycle tool's restart + the dedup-proven re-send at the tools lane — the before/after at the restart, the original handle + the unchanged count the dedup's own proof), the connected server's build vs the tree's bytes RULED ON EVIDENCE NEVER THE MEMORY, the tree's threading re-pinned at its seams; a confound that survives the repro blocks the gate, never rides silently; THE NULL A FINDING, NEVER A FAILURE\\\", \\\"every seat's input visible (tansa's census, rikai's index read, shindan's state diagnosis, moho's repro, keisan's arithmetic — the full-team record); the collaborator rules the research whole — no design packet fires before it is green\\\"]\", \"gate\": \"G-MAINTENANCE-RESEARCH\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:38:56Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the unit map ruled on the diagnosis's full record: the version-pin unit (the one-test arc owed — the flag's emission guarded by the floor, the metadata's value the sole source), the CONDITIONAL 0.1.1 release unit (fires IFF the diagnosis earns it — the null a finding, no release on a null; through PUBLISHING.md's runbook; the collaborator's two human legs named: the rendered-page read-back at the browser + the release approval click), the fifth-refusal catch's OUT-ruling carried with its reason (the scope ruling at the composition — the release's conditionality protected; the collaborator's own want the trigger for its fix-lane convening)\\\", \\\"the constraints held: the free-tier law ($0 at every cost), the premise law (the design on the repro's bytes), the transport law (one file-unit per dispatch), the zero-ignore bar, the immutable version's law (0.1.0 permanent)\\\", \\\"no build dispatch fires before it is green — the build set earned by the cycle's outcome (named not pinned); the collaborator's ruling the gate's own act\\\"]\", \"gate\": \"G-MAINTENANCE-DESIGN\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:00Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"hansei's retro landed (the friction ledger the intake, the lessons named); the effort's records landed (the CONTINUATION entry — the maintenance state carried whole; the WHERE tail's rewrite riding the close per the one-tail convention: the maintenance-lane naming retired, the banked shapes' dispositions updated, the next era named at the collaborator's call)\\\", \\\"the done call at the collaborator's ruling — the route's status set done at the ruling, Q-maintenance resolved at the record (the watch's first state recorded, the divergence diagnosed and dispositioned, the pin landed, the release fired or honestly nulled)\\\"]\", \"gate\": \"G-CLOSE\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:05Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-COMPOSITION is green — the research fires first, its findings assumed by none of this composition\", \"purpose\": \"THE MAINTENANCE RESEARCH STAGE (the watch's first state + the divergence's diagnosis at the bytes — the premise law's own stage): FIVE parallel ungated legs — tansa's watch census (the tree's declared bounds at the current bytes: pyproject:16's seven seeds with the ouncemcp>=1.0.0rc3 bound explicit, uvicorn[standard]>=0.54.0 the binary tier's parent, the lock's actual pins, the tested rc3 chain named); rikai's index read (the claims lane at the index's own JSON: what ouncemcp resolves today vs the tested rc3 floor — the web grant's read; a stranger's fresh install may resolve differently; the transitive chain's first audit pass, the binary tier unaudited until now); shindan's state diagnosis (the connected server's build identified at its own surface — the standing hypothesis carried whole never assumed; the tree's threading re-pinned at the seams: votes.py:663-667, run_store.py:861-872, service_store.py:184-193, mcp_server.py:600+616); moho's repro at the live lane (the lifecycle tool's restart — make restart / make mcp-restart, the connected server rebound at the tree's current bytes — + a dedup-proven re-send at the tools lane, the original handle + the unchanged count the dedup's own proof; RUN-0009/0010/0011's class, this time DIAGNOSED: the before/after at the restart the evidence); keisan's maintenance arithmetic (the $0 ledger at the free-tier bar; the version's numbers — 0.1.0 immutable, 0.1.1's scale iff earned; the watch's deltas priced); togo's gated synthesis closing G-MAINTENANCE-RESEARCH\", \"stage\": \"research\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:11Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-MAINTENANCE-RESEARCH is green — the diagnosis's verdict the design's ground\", \"purpose\": \"THE MAINTENANCE DESIGN LANE (the diagnosis's verdict priced into the unit map — the evaluation + the recommendation scaled to one lane, the forms down without flattening): TWO parallel ungated legs — hyoka's adversarial pass (the diagnosis attacked: the repro's proof at the dedup's own evidence; a confound that survives the repro blocks the design, never rides silently; the null a finding never a failure — no release on a null; the unit candidates attacked — the pin's arc, the release's conditionality, the fifth-refusal out-ruling attacked for its reason) + suisen's recommendation (the maintenance design whole over the diagnosis's outcome: the unit set recommended — the pin unit owed, the conditional release unit with its earn rule stated honestly, the fifth-refusal catch carried OUT with its price; the alternatives named with their prices) — the divergences reconciled at togo's gated synthesis closing G-MAINTENANCE-DESIGN, never averaged away\", \"stage\": \"design\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:16Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-MAINTENANCE-DESIGN is green; each unit's own G-<UNIT>-BRIEF green before its dispatch (the precedence law); the build-add auto-stamp the pair's sole creator (each build-add auto-stamps synthesize/<unit> + G-<UNIT>-BRIEF, the per-unit syntheses riding the design stage's tail)\", \"purpose\": \"THE MAINTENANCE BUILD (the earned units, one file per dispatch — the transport law; each landing per its approved spec; kensho's independent verification per build gate; the floor standing at every step; the free-tier law at every cost; the zero-ignore bar): the units named NOT pinned — the LIKELY SET: the VERSION-PIN unit (fires UNCONDITIONAL — the one-test arc owed: one arc in tests/test_cli.py asserting the --version flag's emission against the installed metadata's value [cli.py:173-178, importlib.metadata the one home, never a literal that breaks at 0.1.1]; the floor 490 → 491, the cli module's header re-derived 10 → 11 per the honest-cure law; tree-only bytes — the sdist's curated set carries no tests, the pin alone earns no release) and the CONDITIONAL RELEASE unit (fires IFF THE DIAGNOSIS EARNS IT — the null a finding, no release on a null: through PUBLISHING.md's live runbook — the version field 0.1.0 → 0.1.1 at pyproject:3, the tag minted from the field, the tag==field assert at publish.yml's machine lane, the artifacts at the index under the collaborator's own account, the verification from the index; THE COLLABORATOR'S TWO HUMAN LEGS NAMED HONESTLY: the rendered-page read-back at the browser + the release approval click; the immutable law honored — 0.1.0 permanent, 0.1.1 the only forward cure); the fifth-refusal catch NOT a unit (ruled out at the composition — banked onward at its named home)\", \"stage\": \"build\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:22Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the route's build gates closed green (the units landed or honestly nulled — the conditional release's null a recorded finding) and the collaborator has called the close\", \"purpose\": \"THE EFFORT'S BOOKEND (the standing form): hansei's retro (the friction ledger the intake, the lessons named), the effort's records (the CONTINUATION entry — the maintenance state carried whole: the watch's first state recorded, the divergence diagnosed + its disposition named [cured at the restart, cured at the tree's bytes, or carried with its evidence], the pin landed, the release fired or honestly nulled; THE WHERE TAIL'S REWRITE RIDING THE CLOSE per the one-tail convention — the maintenance-lane naming retired at the landing, the banked shapes' dispositions updated [the fifth-refusal catch standing banked onward with its reason; the rendered page's read-back disposition named], the next era named at the collaborator's call), the done call at the collaborator's ruling\", \"stage\": \"close\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:26Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-MAINTENANCE-RESEARCH\", \"increment\": \"synthesize/maintenance-research\", \"owner\": \"togo\", \"stage\": \"research\", \"steps\": \"[{\\\"id\\\": \\\"synthesize\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:31Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-MAINTENANCE-DESIGN\", \"increment\": \"synthesize/maintenance-design\", \"owner\": \"togo\", \"stage\": \"design\", \"steps\": \"[{\\\"id\\\": \\\"synthesize\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:35Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-CLOSE\", \"increment\": \"close/retro\", \"owner\": \"shinko\", \"stage\": \"close\", \"steps\": \"[{\\\"id\\\": \\\"retro\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"hansei\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"records-synthesis\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"records-landing\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"done-call\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T20:39:39Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T21:17:02Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the arc landed per its approved brief: one arc in tests/test_cli.py asserting --version's emission against the installed metadata's value via importlib.metadata (never a literal; the same home both sides; the real parser path; absent metadata fails LOUD — a skip-guard forbidden), appended as the eleventh arc, the header re-derived 10 to 11 with its taxonomy\\\", \\\"the five-surface fence cured at the same fence: tests/test_cli.py:2's header, .github/workflows/ci.yml:26, .github/workflows/publish.yml:18, README.md:61 and README.md:342 — every floor citation reading 491, none stale\\\", \\\"the floor green at 491 passed (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/version-pin)\\\"]\", \"gate\": \"G-VERSION-PIN\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T22:49:27Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-VERSION-PIN\", \"increment\": \"build/version-pin\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-VERSION-PIN-BRIEF\", \"packets\": [\"discover/version-pin\", \"understand/version-pin\"], \"synthesize_increment\": \"synthesize/version-pin\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-28",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-28T22:49:34Z",
+        "op": "add-increment"
+      }
+    ]
+  },
+  "open_questions": [
+    {
+      "id": "Q-maintenance",
+      "question": "What is prioritree's maintenance form — the cadence's first act at its lowest stakes: the dependency-watch's first recorded state (the index's ouncemcp resolution vs the tested rc3 floor — a stranger's fresh install may resolve differently from the tested chain; the transitive binary tier's first audit pass: what uvicorn[standard] et al. resolve today vs the lock), the acknowledged divergence diagnosed at the bytes (thrice-observed at RUN-0009/0010/0011 — a dedup-proven re-send read acknowledged: false at the live tools lane while the tree's bytes thread True at every layer, test-pinned through the web route; the cause a hypothesis: the connected server's build versus the tree's bytes — the premise law demands the diagnosis before any cure is designed), the --version pin landed (the flag's emission guarded by the floor — the one-test arc owed, one-release-scale if deferred to 0.1.1), and 0.1.1 fired through the live runbook (PUBLISHING.md's six human acts + the publish.yml machine lane) iff and only iff the diagnosis earns it — the free-tier law the bar at every cost; the polish residuals carried (the rendered page owed to the browser — the collaborator's own read-back act at the close); designed through the full-team cycle, built to be publicly right?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "THE CONVENING (the collaborator's ruling, 2026-11-28: the era-boundary question put to the loop — \"recommendations and reasoning on what's next for this project\" — the loop's recommendation served (the census grounded at the tree, the recommend seat's ranked set over it), the collaborator's pick: \"Proceed — maintenance lane\"): THE MAINTENANCE ERA OPENS AT THE PUBLISH CLOSE'S OBLIGATION — the package public under the collaborator's own account, prioritree 0.1.0 live at the index, every future fix a public release act (the reserved name wants its next release; the WHERE tail's first-named lane, the record's own ranking honored). THE EFFORT'S SHAPE (the loop's recommendation, the collaborator's pick): the cadence exercised at its lowest stakes — the dependency-watch's first recorded state (the index's ouncemcp resolution vs the tested rc3 floor; the transitive chain's first audit pass), the acknowledged divergence diagnosed at the bytes (RUN-0009/0010/0011's live-lane false vs the tree's threaded true — the premise law: THE DESIGN RULES ON THE BYTES, NEVER THE MEMORY; the diagnosis before any cure), the --version pin landed (the one-test arc owed — one-release-scale if deferred to 0.1.1), and 0.1.1 fired through the live runbook IFF THE DIAGNOSIS EARNS IT (the null a finding, never a failure — the probe's law; no release fires on a null). THE HYGIENE RIDDEN UNDERNEATH (fired at the convening, same-turn): FR-MEM-0046 triaged earned-later; the transit-payload-limit mode ratified into the ledger's set; Q-auth-widening resolved-by-successor at the birth store; the CONTINUATION tail's cancelled scrub-line reconciled (Q-plans-provenance's cancellation carried stale through five closes, cured). THE FREE-TIER LAW CARRIES (the standing bar at every cost). THE FULL-TEAM CYCLE FIRST (the standing governance form — the composition at keikaku's hands as the route's author, the research over the ground, the design at the gate, the build only after). THE FIFTH-REFUSAL CATCH'S SCOPE RULED AT THE COMPOSITION (the polish record's banked behavior half — the CLI's typed-catch, real behavior: the exit code changes).",
+          "ruled_at": "2026-11-28",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}

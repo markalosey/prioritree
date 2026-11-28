@@ -15,7 +15,7 @@ jobs:
           enable-cache: auto
       - name: lint — ruff zero-findings
         run: make lint
-      - name: test — pytest, the 490-suite
+      - name: test — pytest, the 491-suite
         run: make test
       - name: typecheck — pyright 0/0/0
         run: make typecheck

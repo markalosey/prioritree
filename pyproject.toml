@@ -13,7 +13,9 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 keywords = ["pairwise", "prioritization", "ranking"]
-dependencies = ["fastapi>=0.165.0", "httpx2>=2.16.2", "itsdangerous>=2.2.0", "jinja2>=3.1.6", "ouncemcp>=1.0.0rc3", "python-multipart>=0.0.34", "uvicorn[standard]>=0.54.0"]
+# The family pin-hygiene lane (Q-OUNCEMCP Q-4, ruled 2026-11-28): the exact pin / bounded range at the family's ouncemcp/fastmcp substrate; the lockfile hashes hold the reproducibility;
+# the external-security-review watch rides before any 1.0 bump; upgrades DELIBERATE (the three-way drift class measured live: fastmcp 3.4.4/4.2.4/4.2.6 under identical rc3 bytes)
+dependencies = ["fastapi>=0.165.0", "httpx2>=2.16.2", "itsdangerous>=2.2.0", "jinja2>=3.1.6", "ouncemcp==1.0.0rc3", "python-multipart>=0.0.34", "uvicorn[standard]>=0.54.0"]
 
 [project.urls]
 Repository = "https://github.com/markalosey/prioritree"
