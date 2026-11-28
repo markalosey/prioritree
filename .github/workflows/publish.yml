@@ -1,0 +1,47 @@
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  floor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: auto
+      - name: lint — ruff zero-findings
+        run: make lint
+      - name: test — pytest, the 490-suite
+        run: make test
+      - name: typecheck — pyright 0/0/0
+        run: make typecheck
+
+  publish:
+    needs: floor
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v10.3.3
+      - name: assert — the tag matches the version field
+        run: |
+          version="$(grep -m1 '^version = ' pyproject.toml | sed 's/^version = "\(.*\)"$/\1/')"
+          tag="${GITHUB_REF_NAME#v}"
+          echo "tag: ${GITHUB_REF_NAME} | pyproject version: ${version}"
+          if [ "${version}" != "${tag}" ]; then
+            echo "refused: the tag ${GITHUB_REF_NAME} does not match pyproject's version field (${version}) — the tag is minted from the field, never typed" >&2
+            exit 1
+          fi
+      - name: build — fresh at the publish moment
+        run: uv build
+      - name: upload — the pinned pypa action, attestations on
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
