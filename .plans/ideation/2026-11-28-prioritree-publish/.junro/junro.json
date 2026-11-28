@@ -577,6 +577,11 @@
         "actor": "shinko",
         "timestamp": "2026-11-28T18:05:41Z",
         "op": "add-increment"
+      },
+      {
+        "what": "THE RUNBOOK'S ACTS LANDED (the collaborator, 2026-11-28, verbatim: \"pypi registration complete. github environment created with markalosey as reviewer. tag pushed. actions in process.\" + \"markalosey is the username in both pypi and github\"): (1) THE PENDING-PUBLISHER REGISTRATION COMPLETE (the PyPI account's publishing page: prioritree / markalosey / publish.yml / pypi — the name's claim armed); (2) THE GITHUB ENVIRONMENT pypi CREATED (markalosey the required reviewer — the approval click's home); (3) THE TAG v0.1.0 PUSHED (the trigger fired — the Actions run in process at this writing); (4) THE USERNAME SUPPLIED: markalosey — THE IDENTITY CHAIN'S MAINTAINER LINK (the same name at both platforms: the account at pypi.org/user/markalosey/ and the repository's owner — the chain name -> urls -> account WHOLE at one name); the 2FA standing at the account (the registration's own precondition). THE INDEX'S STATE at the release's first check: the package NOT YET at the index (the simple index 404, the project page 404 — the upload mid-flight at the Actions run or the approval pending; the verification's law held: the walk fires only at the landed package, never at the in-process claim)",
+        "ruled_at": "2026-11-28",
+        "why": "the runbook's human acts are the collaborator's own — each landed act recorded the moment it's reported, the state honest at each check; the username the chain's last link, supplied at the collaborator's hand (the identity chain whole: the name prioritree -> the urls github.com/markalosey/prioritree -> the account pypi.org/user/markalosey/ — ONE name at every link, the record's own design)"
       }
     ]
   },
