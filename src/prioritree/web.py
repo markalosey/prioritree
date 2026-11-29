@@ -70,6 +70,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from prioritree.key_verify import AUTH_HEADER_DEFAULT
+from prioritree.refusal_record import record_refusal
 from prioritree.scheduler import schedule_pairs
 from prioritree.service import ESCALATION
 from prioritree.service import app as service_app
@@ -221,12 +222,13 @@ class CsrfRefusedError(Exception):
     G-SERVING-TIER-INTEGRATION-BRIEF.
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the refusal with its three named fields."""
         self.expected = expected
         self.found = found
         self.next_action = next_action
         super().__init__(f"refused — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 def _mint_csrf(payload: str) -> str:

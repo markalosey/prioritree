@@ -23,6 +23,8 @@ import hashlib
 import hmac
 from typing import TYPE_CHECKING, Final
 
+from prioritree.refusal_record import record_refusal
+
 if TYPE_CHECKING:
     from prioritree.key_store import KeyRecord, KeyStore
 
@@ -57,7 +59,7 @@ class KeyVerifyError(Exception):
     the SAME 401).
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the 401's three named fields plus the rendered message.
 
         Purpose: carry expected/found/next_action and render all three in
@@ -73,6 +75,7 @@ class KeyVerifyError(Exception):
         self.next_action = next_action
         _prefix = "refused"
         super().__init__(f"{_prefix} — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 class KeyScopeError(Exception):
@@ -95,7 +98,7 @@ class KeyScopeError(Exception):
     401 the first half, the 403 the second).
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the 403's three named fields plus the rendered message.
 
         Purpose: carry expected/found/next_action and render all three in
@@ -111,6 +114,7 @@ class KeyScopeError(Exception):
         self.next_action = next_action
         _prefix = "refused"
         super().__init__(f"{_prefix} — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 def _refuse_unknown_key() -> KeyVerifyError:

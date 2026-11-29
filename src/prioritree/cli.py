@@ -9,14 +9,15 @@ added, no op re-derived; the key tools group (prioritree key mint — the auth
 foundation's issuance verb over the KEY store) is no run op (Q-cli-shape; the
 frozen door cited). The I/O contract (Q-cli-io): argv in, stdout out, exit
 0/1/2 — 0 success AND DONE (ExhaustedQueue caught BY TYPE, its full three-field
-message on stdout), 1 the refusal lineage (the four typed refusals, str(e)
+message on stdout), 1 the refusal lineage (the five typed refusals, str(e)
 verbatim on stderr), 2 the argv+unexpected channel (argparse's SystemExit
 propagates untouched; the traceback rides verbatim). The door's FIFTH typed
-refusal — SupersedeRefusedError, the supersedes author mismatch — rides this
-tier's exit-2 unexpected lane (the service maps it 403, the mcp door
-PermissionDenied; the channel named honestly, never hidden). The tier fence held by
+refusal — SupersedeRefusedError, the supersedes author mismatch — rides the
+same tuple clause at 1 (the five-family catch; the service maps it 403,
+the mcp door PermissionDenied — every tier teaching, never the crash
+channel). The tier fence held by
 construction: value-type imports only — Persist, StoreRefusedError, STORE_HOME,
-OperatorDeclaration, the three refusals, ExhaustedQueue, KEYS_HOME, KeyStore,
+OperatorDeclaration, the four refusals, ExhaustedQueue, KEYS_HOME, KeyStore,
 KeyStoreRefusedError — no Registry()/Session() at this tier, no door
 composition, no value re-derived (the CLI polices only its OWN argv syntax;
 the door polices values). The report language: marker-first, tab-separated —
@@ -39,7 +40,7 @@ from prioritree.run_store import STORE_HOME, Persist, StoreRefusedError
 from prioritree.session import ExhaustedQueue
 from prioritree.store_lock import Lock
 from prioritree.tally import TallyRefusedError
-from prioritree.votes import PRESENTATION_CANONICAL, VotesRefusedError
+from prioritree.votes import PRESENTATION_CANONICAL, SupersedeRefusedError, VotesRefusedError
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -491,7 +492,8 @@ def command(argv: Sequence[str] | None = None) -> int:
     in order: (1) ExhaustedQueue BY TYPE → print(str(done)) to STDOUT → 0
     (the full three-field message — DONE is success, scripts read stdout);
     (2) the typed refusals (StoreRefusedError, VotesRefusedError,
-    TallyRefusedError, KeyStoreRefusedError) in ONE tuple clause BY TYPE →
+    TallyRefusedError, KeyStoreRefusedError, SupersedeRefusedError) in ONE
+    tuple clause BY TYPE →
     str(e) verbatim on stderr → 1 (the pass-through); (3) except Exception
     → the traceback verbatim on stderr → 2 (the unexpected is unanticipated
     by definition — the traceback is the only honest rendering); SystemExit
@@ -507,7 +509,9 @@ def command(argv: Sequence[str] | None = None) -> int:
     Provenance: the act's first word (the naming law), command-face-brief
     §1 (the entry), §3 (the exit-code mapping), Q-cli-shape, Q-cli-io,
     G-COMMAND-FACE; the exact-task spec synthesize/keyinfrastructurespec
-    §3 (the key region's dispatch + the tuple clause's widening).
+    §3 (the key region's dispatch + the tuple clause's widening); the fifth's
+    catch — fifth-refusal-brief §1, packet synthesize/fifth-refusal, route
+    prioritree-error-teaching, 2026-11-29 session.
     """
     parser = _build_parser()
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
@@ -527,7 +531,13 @@ def command(argv: Sequence[str] | None = None) -> int:
     except ExhaustedQueue as done:
         _report(str(done))
         return EXIT_OK
-    except (StoreRefusedError, VotesRefusedError, TallyRefusedError, KeyStoreRefusedError) as refusal:
+    except (
+        StoreRefusedError,
+        VotesRefusedError,
+        TallyRefusedError,
+        KeyStoreRefusedError,
+        SupersedeRefusedError,
+    ) as refusal:
         _report_error(str(refusal))
         return EXIT_REFUSED
     except Exception:

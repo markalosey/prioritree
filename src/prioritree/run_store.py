@@ -35,6 +35,7 @@ import json
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, cast
 
+from prioritree.refusal_record import record_refusal
 from prioritree.registry import OperatorDeclaration, Registry
 from prioritree.session import Session
 from prioritree.votes import (
@@ -91,7 +92,7 @@ class StoreRefusedError(Exception):
     refusal type); Q-cli-persistence (the seam's ruled shape).
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the refusal with its three named fields.
 
         Purpose: carry expected/found/next_action plus the rendered message.
@@ -106,6 +107,7 @@ class StoreRefusedError(Exception):
         self.next_action = next_action
         _prefix = "refused"
         super().__init__(f"{_prefix} — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 def _repair_path(run_file: Path) -> str:

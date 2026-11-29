@@ -36,6 +36,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import cast
 
+from prioritree.refusal_record import record_refusal
 from prioritree.registry import WEAK_ORDER_TRIPLE, Registry, RegistryRefusedError, RunManifest
 from prioritree.scheduler import Pair, schedule_pairs
 
@@ -157,7 +158,7 @@ class VotesRefusedError(Exception):
     next-action grammar (op 3's refusal list, votes-brief §3).
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the refusal with its three named fields.
 
         Purpose: carry expected/found/next_action plus the rendered message.
@@ -170,6 +171,7 @@ class VotesRefusedError(Exception):
         self.found = found
         self.next_action = next_action
         super().__init__(f"refused — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 class SupersedeRefusedError(Exception):
@@ -188,7 +190,7 @@ class SupersedeRefusedError(Exception):
     G-SERVING-TIER-INTEGRATION-BRIEF.
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the refusal with its three named fields.
 
         Purpose: carry expected/found/next_action plus the rendered message
@@ -203,6 +205,7 @@ class SupersedeRefusedError(Exception):
         self.found = found
         self.next_action = next_action
         super().__init__(f"refused — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 def _require_text(value: object, field_name: str) -> str:

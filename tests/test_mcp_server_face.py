@@ -24,12 +24,15 @@ the typed validation form) and at the CORE (a corrupted body past
 validation fed to the handler, the raised ThreePart the payload). (3) The
 SAFE HALT: the under-cap refusal's fields pass through verbatim with the
 wire's 300-char clip governing the visible bytes (the grown render
-clipped, the heads asserted), and the K=10 capped render probed twice --
+clipped, the heads asserted), and the K=10 capped render probed THRICE --
 the raised payload (legs 1-2 whole, the elision named in found AND
-next_action, the first ten shown, the eleventh capped) and the wire (the
+next_action, the first ten shown, the eleventh capped), the wire (the
 same render clipped at Limits.max_error_chars=300, the step-4 finding
 made visible, the total's head and the ellipsis asserted -- the two-cap
-reality: the found's 10-cap, the wire's 300-clip). (4) The idempotency
+reality: the found's 10-cap, the wire's 300-clip), and the pure
+uncorroborated over-cap (the widened trigger's own case: zero
+shortfalls, fifteen missing-class pairs -- both legs capped, the
+uncorroborated elision named twice). (4) The idempotency
 replay arcs: the guard replays per
 principal -- under the armed door a fresh principal is a fresh comparator,
 so the re-send rides the SAME principal with the body's id fabricated (the
@@ -68,6 +71,7 @@ from ouncemcp.testing import as_caller, make_token
 
 from prioritree import mcp_server
 from prioritree.mcp_server import CastInput, TallyInput
+from prioritree.scheduler import schedule_pairs
 from prioritree.service_store import Serialize
 from prioritree.store_lock import Lock
 
@@ -468,6 +472,29 @@ def test_halt_capped_render_wire(caller: str) -> None:
     assert "components: (a), (b), (c), (d), (e), (f)" in text
     assert "under-quorum pairs: 15" in text
     assert text.endswith("…")
+
+
+def test_halt_uncorroborated_leg_capped(caller: str) -> None:
+    """The pure uncorroborated over-cap => the trigger widened, both legs capped, the elision named twice.
+
+    Fifteen at-quorum pairs all missing human (n=6, k=1, one llm vote per
+    canonical pair): zero shortfalls -- the widened trigger's own case --
+    the re-derived render caps the uncorroborated enumeration in found AND
+    next_action (count == 2), the first ten shown ((c, d) the tenth), the
+    eleventh ((c, e)) capped out; the other legs absent (the pure case).
+    """
+    _register(caller, ["a", "b", "c", "d", "e", "f"])
+    for pair in schedule_pairs(["a", "b", "c", "d", "e", "f"]):
+        _cast(caller, [pair.item_a, pair.item_b], "prefer-a", "x", comparator_class="llm")
+    with pytest.raises(InvalidInput) as raised:
+        mcp_server.tally(TallyInput(run_id=_RUN_ID))
+    payload = str(raised.value)
+    assert payload.count("15 uncorroborated pairs total; first 10 shown") == 2
+    assert "(c, d) missing human" in payload
+    assert "(c, e) missing human" not in payload
+    assert "zero-coverage items" not in payload
+    assert "under-quorum pairs" not in payload
+    assert "cast the corroborating votes" in payload
 
 
 def test_cast_resend_acknowledged(caller: str) -> None:

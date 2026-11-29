@@ -1,5 +1,7 @@
 # Copyright (C) 2026 Mark Losey. All rights reserved.
-"""The command-face unit's tests — the eleven arcs (command-face-brief §5, version-pin-brief §1).
+"""The command-face unit's tests — the twelve arcs.
+
+(command-face-brief §5, version-pin-brief §1, fifth-refusal-brief §3.)
 
 The UNIT form: command(argv_list) called IN-PROCESS, --home tmp_path homes
 ONLY (the default STORE_HOME never touched), NO subprocess (the e2e fixed-argv
@@ -14,11 +16,15 @@ pair lines; (8) the ack — the loud dedup at 0; (9) --swap — next presents
 the pair in the swapped order; (10) --presentation-order — the vote's
 swapped presentation mapped onto the canonical pair; (11) --version — the
 flag's emission the installed metadata's value, importlib.metadata the sole
-source, never a literal.
+source, never a literal; (12) the supersede refusal — the foreign correction
+caught at 1, the three-part form on stderr (the fifth family in the tuple
+clause — the fall-through's death pin).
 
 Provenance: command-face-brief §5, packet synthesize/command-face, route
 prioritree-cli, 2026-11-21 session; arc (11) — version-pin-brief §1, packet
-synthesize/version-pin, route prioritree-maintenance, 2026-11-28 session.
+synthesize/version-pin, route prioritree-maintenance, 2026-11-28 session;
+arc (12) — fifth-refusal-brief §3, packet synthesize/fifth-refusal, route
+prioritree-error-teaching, 2026-11-29 session.
 The S101/PLR2004 tests ruling stands.
 """
 
@@ -35,6 +41,7 @@ from prioritree.cli import command
 _OPERATOR_ID = "operator-1"
 _QUESTION = "which comes first?"
 _COMPARATOR_ID = "comparator-1"
+_COMPARATOR_ID_FOREIGN = "comparator-2"
 _HUMAN = "human"
 _LLM = "llm"
 _HOME_FLAG = "--home"
@@ -282,3 +289,27 @@ def test_version_emits_installed_metadata_value(capsys: pytest.CaptureFixture[st
         command(["--version"])
     assert info.value.code == 0
     assert capsys.readouterr().out == f"{version('prioritree')}\n"
+
+
+def test_supersede_refusal_renders_teaching_form(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """A foreign supersedes cast refuses at 1 — the three-part form on stderr, the fall-through dead."""
+    _register(tmp_path, _ITEMS_ABC)
+    _cast(tmp_path, "a", "b", _PREFER_A)
+    capsys.readouterr()
+    argv = [
+        "vote",
+        _RUN_ONE,
+        "a",
+        "b",
+        _PREFER_A,
+        _COMPARATOR_ID_FOREIGN,
+        _HUMAN,
+        "--supersedes",
+        _VOTE_ONE,
+        _HOME_FLAG,
+        str(tmp_path),
+    ]
+    assert command(argv) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("refused —")
+    assert "own vote" in err

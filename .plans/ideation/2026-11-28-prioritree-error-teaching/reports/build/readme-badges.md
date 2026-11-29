@@ -1,0 +1,39 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — build/readme-badges
+
+**Route:** prioritree-error-teaching (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-29T06:26:02Z |
+| 2 | report | jikko | 2026-11-29T06:29:34Z |
+## Reported by jikko — 2026-11-29T06:29:34Z
+
+THE README-BADGES BUILD'S COMPLETION REPORT — jikko (実行), packet build/readme-badges, route prioritree-error-teaching, 2026-11-29 session. The brief landed whole at the SPLIT ruled at the gate: the badge band at the README's top (the CI, Publish, CodeQL, PyPI, and quality families, one line, space-joined) + the dedicated codeql.yml (the codeql job moved whole) + ci.yml slimmed to the floor job alone + the :342 CI story amended to name the two workflows — ONE PATCH, THREE FILES, ONE PURPOSE, applied clean on the first call (zero findings riding it). THE FLOOR WHOLE AT THE FINAL BYTES: "508 passed", ruff "All checks passed!", pyright "0 errors, 0 warnings, 0 informations" — unchanged, the badge block no test surface.
+
+THE PATCH'S FILES LIST (3 files, 4 hunks, applied clean — no cure patch owed this sitting):
+1. README.md — (a) the badge band inserted as the new line 3 (after the title's blank), ONE blank line after it, the first paragraph at its current bytes (line 5); (b) the :342 CI story amended (now :344 after the +2 shift).
+2. .github/workflows/codeql.yml — NEW (22 lines): the codeql job MOVED WHOLE from ci.yml.
+3. .github/workflows/ci.yml — the codeql job's block REMOVED whole (43 → 29 lines, the floor job alone).
+
+THE BAND'S READ-BACK (README.md:3, the whole line quoted, every URL byte-true to the brief's §1 forms + the split's CodeQL line): `[![CI](https://github.com/markalosey/prioritree/actions/workflows/ci.yml/badge.svg)](https://github.com/markalosey/prioritree/actions/workflows/ci.yml) [![Publish](https://github.com/markalosey/prioritree/actions/workflows/publish.yml/badge.svg)](https://github.com/markalosey/prioritree/actions/workflows/publish.yml) [![CodeQL](https://github.com/markalosey/prioritree/actions/workflows/codeql.yml/badge.svg)](https://github.com/markalosey/prioritree/actions/workflows/codeql.yml) [![PyPI](https://img.shields.io/pypi/v/prioritree)](https://pypi.org/project/prioritree/) [![Python](https://img.shields.io/pypi/pyversions/prioritree)](https://pypi.org/project/prioritree/) [![License: MIT](https://img.shields.io/github/license/markalosey/prioritree)](https://github.com/markalosey/prioritree/blob/main/LICENSE) [![Downloads](https://img.shields.io/pypi/dm/prioritree)](https://pypi.org/project/prioritree/) ![pyright](https://img.shields.io/badge/pyright-0%2F0%2F0-green) ![ruff](https://img.shields.io/badge/ruff-zero%20findings-green)` — the CI family first, the CodeQL badge after the Publish badge (the split's ruled placement per the brief §2(b)), the PyPI family (the version badge reading the index, the pyversions, the license, the downloads), the quality family (the two static image-only badges, no link targets, the count-free standing-bar claims); THE FLOOR-COUNT BADGE REFUSED BY NAME (no "508 tests green" badge — the drift class the honest-cure law refuses; the dynamic CI badge carries the floor's fate).
+
+THE CODEQL.YML'S WHOLE FORM (22 lines, the job moved whole — the same versions, the same config cite, the job's own permissions riding at the job level exactly as ci.yml carried them): `name: CodeQL` / blank / `on:` / `  push:` / `    branches: [main]` / `  schedule:` / `    - cron: '0 3 * * 1'` (ci.yml's cron form carried) / blank / `jobs:` / `  codeql:` / `    runs-on: ubuntu-latest` / `    permissions:` / `      contents: read` / `      security-events: write` / `    steps:` / `      - uses: actions/checkout@v6` / `      - uses: github/codeql-action/init@v4` / `        with:` / `          languages: python` / `          build-mode: none` / `          config-file: ./.github/codeql/codeql-config.yml` / `      - uses: github/codeql-action/analyze@v4` — the steps byte-identical to ci.yml's former :36-43.
+
+THE CI.YML'S SLIMMED FORM (29 lines, the codeql job's block gone whole): `name: CI` / the triggers UNCHANGED (`push: branches: [main]` + `schedule: - cron: '0 3 * * 1'`) / the concurrency block standing / the workflow-level permissions standing (`contents: read`) / the floor job ALONE (checkout@v6 → setup-uv@v10.3.3 → lint → `test — pytest, the 508-suite` → typecheck). The floor's badge now the floor's alone — a scanner hiccup never reddens it, and the security signal never muddied by a floor failure.
+
+THE :342 AMENDMENT'S READ-BACK (README.md:344, the Status line's CI story — the two workflows named): `... CI is live (2026-11-23): the CI workflow (.github/workflows/ci.yml) runs the quality floor — ruff, pytest, pyright — at every push to main and weekly; CodeQL scans under the tree's own config (.github/codeql/codeql-config.yml) at its own workflow (.github/workflows/codeql.yml); the loop's lands ride direct pushes to main ...` — the brief §2(b)'s exact AFTER form byte-landed; the line's other numbers untouched (the dates, the cell counts, the floor clause `The quality floor: 508 tests green, pyright clean, ruff clean.` standing).
+
+THE FLOOR (the three verdicts, verbatim, SEQUENTIAL one instrument per call — the ladder's discipline held): the suite "508 passed in 43.84s" — the count verbatim "508 passed" (unchanged; the badge block touches no test surface, the run the standing no-breakage proof); ruff "All checks passed!" — zero findings; pyright "0 errors, 0 warnings, 0 informations" — 0/0/0.
+
+THE BOUNDS HELD, NAMED: the fence's count surfaces UNTOUCHED at 508 (ci.yml:26 still "the 508-suite"; README's floor clauses still "508 tests green" — the badge block adds lines above, never touches the citing surfaces); the version field UNTOUCHED (pyproject:3 stands "0.1.0"; 0.2.0 at the close — the release that carries the badges to the index); NO release fired; zero ignore comments. THE ORDERING LAW CARRIED AT THE RECORD: the settings act (the collaborator's, fired per the dispatch's ruling) precedes the badges' first public render — the unit's bytes land at the tree now, the public render (the index page) riding the 0.2.0 ship per the close's own ordering.
+
+THE HONEST ARC: the cleanest build at this seat — the single patch call landed whole (3 files, 4 hunks, zero refusals, zero findings, zero cures); the hunk arithmetic computed at the body's true lines before the call (the top insertion -4/+6; the :342 amendment -5/+5 at the +2-shifted post; the create -0/+22; the slimming -18/+4). No detours to name; no deviations from the brief's forms — the band byte-true to §1 with the CodeQL line at §2(b)'s ruled placement, the job's steps moved verbatim, the amendment byte-landed.
+
+GAPS FOUND: none — no findings at the apply, none at any instrument, no test failures.
+
+WHAT WAS NOT DONE (the honest bounds): the version field never edited (read at this effort's prior sittings, untouched by this patch's set); no release fired; the settings act itself the collaborator's own (already fired per the dispatch, never a tree byte); kensho's independent read NOT done — this seat never verifies its own work; G-README-BADGES' kensho leg stands open at the gate.
+
+PROVENANCE: the brief read first (reports/synthesize/readme-badges.md whole — the line set, the codeql question's two options, the placement, the ordering law); the target bytes read at the current form before the patch (README.md:1-14 the placement ground + the :342 CI story; ci.yml whole — the codeql job's bytes :31-43 to move verbatim); the patch applied (3 files, 4 hunks, clean); the floor run SEQUENTIALLY (508 passed / All checks passed! / 0-0-0); the band + the codeql.yml whole + the slimmed ci.yml + the amended Status line read back at the bytes. The disk is the truth.

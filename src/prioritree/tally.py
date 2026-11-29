@@ -27,6 +27,7 @@ from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from prioritree.policy import missing_classes
+from prioritree.refusal_record import record_refusal
 from prioritree.scheduler import schedule_pairs
 from prioritree.votes import COMPARATOR_CLASSES
 
@@ -135,7 +136,7 @@ class TallyRefusedError(Exception):
     refusal), §4 (the SAFE-HALT bytes); R12/op 5 (the safe halt).
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the refusal with its three named fields.
 
         Purpose: carry expected/found/next_action plus the rendered message.
@@ -148,6 +149,7 @@ class TallyRefusedError(Exception):
         self.found = found
         self.next_action = next_action
         super().__init__(f"refused — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 @dataclass(frozen=True)

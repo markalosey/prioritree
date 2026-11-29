@@ -31,6 +31,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, cast
 
+from prioritree.refusal_record import record_refusal
 from prioritree.votes import COMPARATOR_CLASSES
 
 if TYPE_CHECKING:
@@ -78,7 +79,7 @@ class KeyStoreRefusedError(Exception):
     synthesize/keyinfrastructurespec §1 (KeyStoreRefusedError).
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the refusal with its three named fields.
 
         Purpose: carry expected/found/next_action plus the rendered message.
@@ -93,6 +94,7 @@ class KeyStoreRefusedError(Exception):
         self.next_action = next_action
         _prefix = "refused"
         super().__init__(f"{_prefix} — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,40 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — validate/readme-badges
+
+**Route:** prioritree-error-teaching (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-29T06:30:23Z |
+| 2 | report | kensho | 2026-11-29T06:32:58Z |
+## Reported by kensho — 2026-11-29T06:32:58Z
+
+G-README-BADGES — THE KENSHO LEG (packet validate/readme-badges, actor kensho, 2026-11-29): the independent verify AT THE TREE's bytes + the independent re-run — never at jikko's report. Every check below read at the tree this session.
+
+(1) THE BAND AT THE BYTES — README.md:3, the whole line quoted (nine badges, one line, space-joined):
+`[![CI](https://github.com/markalosey/prioritree/actions/workflows/ci.yml/badge.svg)](https://github.com/markalosey/prioritree/actions/workflows/ci.yml) [![Publish](https://github.com/markalosey/prioritree/actions/workflows/publish.yml/badge.svg)](https://github.com/markalosey/prioritree/actions/workflows/publish.yml) [![CodeQL](https://github.com/markalosey/prioritree/actions/workflows/codeql.yml/badge.svg)](https://github.com/markalosey/prioritree/actions/workflows/codeql.yml) [![PyPI](https://img.shields.io/pypi/v/prioritree)](https://pypi.org/project/prioritree/) [![Python](https://img.shields.io/pypi/pyversions/prioritree)](https://pypi.org/project/prioritree/) [![License: MIT](https://img.shields.io/github/license/markalosey/prioritree)](https://github.com/markalosey/prioritree/blob/main/LICENSE) [![Downloads](https://img.shields.io/pypi/dm/prioritree)](https://pypi.org/project/prioritree/) ![pyright](https://img.shields.io/badge/pyright-0%2F0%2F0-green) ![ruff](https://img.shields.io/badge/ruff-zero%20findings-green)`
+EVERY URL VERIFIED: (a) the three workflow badge URLs' file names against the directory listing read this session — .github/workflows carries EXACTLY ci.yml, codeql.yml, publish.yml (3 entries), every badge.svg path's file real: ci.yml (read whole), publish.yml (read), codeql.yml (read whole, NEW); (b) the shields.io forms byte-true to the dispatch's named precedent mappings: pypi/v/prioritree, pypi/pyversions/prioritree, github/license/markalosey/prioritree, pypi/dm/prioritree — all four present byte-exact; the ouncemcp package's own README not reachable at kensho's instruments (an installed dependency, no vendored copy in the tree — the shields grep finds only README.md:3 + the store's reports), the forms verified against the dispatch's named forms; (c) the quality family image-only (pyright-0%2F0%2F0-green, ruff-zero%20findings-green — no link targets, the count-free standing-bar claims); (d) NO floor-count badge (no "508 tests green" badge — the dynamic CI badge carries the floor's fate; the static-count drift class refused, per the build report's named ruling). THE PLACEMENT: :1 the title `# Priori-tree`, :2 blank, :3 the band, :4 blank, :5 the first paragraph intact at its bytes ("Priori-tree is a generalized prioritization system: …").
+
+THE :344 AMENDMENT — the Status paragraph (grown +2 lines to :344 by the band's insertion), the CI story's clause verbatim: "CI is live (2026-11-23): the CI workflow (.github/workflows/ci.yml) runs the quality floor — ruff, pytest, pyright — at every push to main and weekly; CodeQL scans under the tree's own config (.github/codeql/codeql-config.yml) at its own workflow (.github/workflows/codeql.yml); the loop's lands ride direct pushes to main and the workflow runs green at each push — the PR form has no grammar here; the git hook stays the local backstop. The quality floor: 508 tests green, pyright clean, ruff clean." — the grown form names the CodeQL workflow's own file ("at its own workflow (.github/workflows/codeql.yml)"), the clause verified against kensho's own prior reads (the pre-amendment form carried "CodeQL scans under the tree's own config (.github/codeql/codeql-config.yml); the loop's lands ride…" — the amendment's insertion byte-verified).
+
+(2) THE SPLIT AT THE BYTES:
+- .github/workflows/codeql.yml WHOLE (22 lines), verbatim: name: CodeQL; on: push branches [main] + schedule cron '0 3 * * 1'; jobs.codeql: runs-on ubuntu-latest; permissions contents: read + security-events: write; steps: actions/checkout@v6 → github/codeql-action/init@v4 with languages: python, build-mode: none, config-file: ./.github/codeql/codeql-config.yml → github/codeql-action/analyze@v4. THE STEPS VERBATIM against the form ci.yml carried before — the record's evidence at kensho's own hands (the codeql job block read at the version-pin and idiom legs, old ci.yml:31-43): the job moved WHOLE, byte-identical (name/permissions/steps/config), plus its own triggers (the push+weekly pair the old ci.yml carried at its top, now the dedicated workflow's own).
+- .github/workflows/ci.yml WHOLE (29 lines): name: CI; the triggers standing (push branches [main] + the weekly cron); concurrency (group "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true); permissions contents: read; jobs.floor ALONE — the codeql block GONE. The arithmetic honest: 43 → 29 lines (the removed block + its blank line = 14).
+- THE YAML VALID: both files well-formed at the whole reads (the standard structure, the same forms the pre-split ci.yml carried and ran green); the LIVE run at the next push the standing proof (the suite/ruff/pyright parse no workflows — named honestly).
+
+(3) THE FLOOR RE-RUN — at kensho's own hands, SEQUENTIALLY, one instrument per call, instrument outputs verbatim:
+- pytest (the whole suite, first): "508 passed in 42.57s" — unchanged (the badge block no test surface), the expected count, no hang.
+- ruff (second): "uv run ruff check src/ tests/" → "All checks passed!" — zero findings.
+- pyright (third): "uv run pyright" → "0 errors, 0 warnings, 0 informations".
+
+(4) THE BOUNDS:
+- pyproject.toml:3 read: version = "0.1.0" — the version field untouched.
+- The fence's count surfaces untouched at 508, their line numbers honestly shifted +2 by the band's insertion: .github/workflows/ci.yml:26 "      - name: test — pytest, the 508-suite"; .github/workflows/publish.yml:18 "      - name: test — pytest, the 508-suite"; README.md:63 (the dispatch's :61-area, now :63 after the band's +2) "The quality floor: 508 tests green, pyright clean, ruff clean."; README.md:344 (the :342-area, now :344) the same clause at the Status tail — every count surface at 508, no drift.
+- Zero-ignore grep over all *.py in the tree: NO matches — the zero-ignore bar stands.
+- The three-file patch (README.md, codeql.yml, ci.yml) each carrying its expected bytes at the reads; working-tree enumeration beyond them not reachable at kensho's instruments (the no-shell law), stated honestly; the 508/0/0 floor corroborates no stray breakage.
+
+(5) THE ORDERING LAW'S STATE NAMED: the settings act fired per the collaborator's confirmation at the gate (the new codeql.yml workflow's first-run approval) — the next push's CodeQL run the FIRST GREEN WITNESS, the SARIF processing green the closing proof (FR-MEM-0049's triage at that evidence). The runtime witness arrives at the next push — not verifiable at this sitting's bytes, named honestly; the bytes' half (the split, the band, the amendment) verified whole here.
+
+(6) THE VERDICT: GREEN — every check green, no finding named. The nine-badge band landed at :3 with every URL byte-true (the workflow file names real at the directory listing, the shields.io forms exact, the placement right, the first paragraph intact); the split landed whole (codeql.yml the job moved byte-verbatim from ci.yml's removed block, ci.yml slimmed to the floor job alone at the standing triggers, the arithmetic honest at 43→29); the :344 amendment names the CodeQL workflow's own file; the floor re-ran green at independent hands (508 passed / ruff zero / pyright 0-0-0, sequentially, no hang); the bounds hold (0.1.0 untouched, the count surfaces at 508 with their +2 shift named, zero ignores); the ordering law's state named with its runtime witness honestly deferred to the next push. The G-README-BADGES evidence's kensho leg closed.

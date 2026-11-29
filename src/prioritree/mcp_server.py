@@ -312,21 +312,26 @@ def _refuse(refusal: StoreRefusedError | VotesRefusedError) -> InvalidInput | No
     return InvalidInput(message)
 
 
-def _shown(entries: Sequence[str]) -> str:
-    """Show the shortfall entries at the cap -- the whole list under ten, the elision named over.
+def _shown(entries: Sequence[str], *, noun: str = "under-quorum pairs") -> str:
+    """Show the entries at the cap -- the whole list under ten, the elision named over.
 
     Purpose: F8's elision -- at most ten entries rendered: over ten, the
     total named and the first ten shown (the K cap the render's bound,
-    "N under-quorum pairs total; first 10 shown"); the whole enumeration
-    otherwise (the core's own form, byte-matched at the bound).
+    "N {noun} total; first 10 shown"); the whole enumeration otherwise
+    (the core's own form, byte-matched at the bound). The noun names the
+    leg: the under-quorum default the family's standing form, the
+    uncorroborated calls at the corroboration legs.
     Refuses when: never -- a pure rendering over the injected entries.
     Re-run: deterministic -- the same entries render the same text.
     Touches: nothing.
-    Provenance: F8 (the K=10 cap), the spec Section 2(f), G-MCPSERVERSPEC-BRIEF.
+    Provenance: F8 (the K=10 cap), the spec Section 2(f),
+    G-MCPSERVERSPEC-BRIEF; the noun's generalization -- halt-completion
+    brief §1, packet synthesize/halt-completion, route
+    prioritree-error-teaching, 2026-11-29.
     """
     if len(entries) <= _HALT_CAP:
         return ", ".join(entries)
-    return f"{len(entries)} under-quorum pairs total; first {_HALT_CAP} shown: {', '.join(entries[:_HALT_CAP])}"
+    return f"{len(entries)} {noun} total; first {_HALT_CAP} shown: {', '.join(entries[:_HALT_CAP])}"
 
 
 def _components(ids: Sequence[str], counted_pairs: Sequence[Pair]) -> tuple[tuple[str, ...], ...]:
@@ -372,7 +377,7 @@ def _found_sections(
     missing_class_pairs: Sequence[tuple[Pair, tuple[str, ...]]],
     quorum: int,
 ) -> str:
-    """Render the halt's found -- the core's section grammar mirrored, leg 3 at the cap.
+    """Render the halt's found -- the core's section grammar mirrored, legs 3-4 at the cap.
 
     Purpose: the core's _found_sections grammar re-carried at this tier
     (tally.py:344) -- leg 1's zero-coverage ids, leg 2's components,
@@ -395,10 +400,11 @@ def _found_sections(
         shown = _shown([f"({pair.item_a}, {pair.item_b}) {count} of {quorum}" for pair, count in shortfalls])
         sections.append(f"under-quorum pairs: {shown}")
     if missing_class_pairs:
-        rendered = ", ".join(
-            f"({pair.item_a}, {pair.item_b}) missing {', '.join(classes)}" for pair, classes in missing_class_pairs
+        shown = _shown(
+            [f"({pair.item_a}, {pair.item_b}) missing {', '.join(classes)}" for pair, classes in missing_class_pairs],
+            noun="uncorroborated pairs",
         )
-        sections.append(f"uncorroborated pairs: {rendered}")
+        sections.append(f"uncorroborated pairs: {shown}")
     return "; ".join(sections)
 
 
@@ -414,7 +420,7 @@ def _next_action_sections(
     tier (tally.py:381) -- the spanning-tree bridges when the graph is
     disconnected ("connectivity needs NEW comparisons"), each shortfall's
     missing count ("quorum needs MORE VOTES on existing pairs"), never
-    conflated; the shortfall enumeration capped at ten (F8); the em-dash
+    conflated; both enumerations capped at ten (F8); the em-dash
     rendered "--" per the ASCII law.
     Refuses when: never -- a pure rendering over the re-derived data.
     Re-run: deterministic -- the same data renders the same text.
@@ -437,11 +443,13 @@ def _next_action_sections(
         )
         sections.append(f"cast the missing votes: {shown} -- quorum needs MORE VOTES on existing pairs")
     if missing_class_pairs:
-        rendered = ", ".join(
-            f"({pair.item_a}, {pair.item_b}) needs {', '.join(classes)}" for pair, classes in missing_class_pairs
+        shown = _shown(
+            [f"({pair.item_a}, {pair.item_b}) needs {', '.join(classes)}" for pair, classes in missing_class_pairs],
+            noun="uncorroborated pairs",
         )
-        floor_head = f"cast the corroborating votes: {rendered}"
-        sections.append(f"{floor_head} -- corroboration needs votes from BOTH CLASSES on existing pairs")
+        sections.append(
+            f"cast the corroborating votes: {shown} -- corroboration needs votes from BOTH CLASSES on existing pairs",
+        )
     return "; ".join(sections)
 
 
@@ -449,7 +457,7 @@ def _capped_halt(refusal: TallyRefusedError, run_id: str) -> InvalidInput:
     """Shape the SAFE HALT's refusal at the ten-pair cap -- the error value returned.
 
     Purpose: the K=10 cap at the halt's render (F8) -- the under-quorum
-    enumeration (leg 3 in found AND next_action, both O(n^2)) rendered
+    AND uncorroborated enumerations (found AND next_action) rendered
     CAPPED, legs 1-2 whole; the refusal's strings reparsed NEVER (the core's
     private render members never called -- the fence): the legs re-derived
     from the run's own ground (a fresh manifest+census read through the
@@ -458,9 +466,10 @@ def _capped_halt(refusal: TallyRefusedError, run_id: str) -> InvalidInput:
     R9 exclusion law over the census's vote log), the refusal's expected
     carried whole, the found/next_action constructed in the core's section
     grammar; the shaper touches only the render, never the error's own
-    values. At ten or fewer shortfalls the refusal's own fields pass
-    through VERBATIM (the cap never fires). The CLI and service keep their
-    verbatim renders -- the cap lands at this render point alone.
+    values. At ten or fewer shortfalls AND ten or fewer uncorroborated
+    pairs the refusal's own fields pass through VERBATIM (the caps never
+    fire). The CLI and service keep their verbatim renders -- the cap lands
+    at this render point alone.
     Refuses when: never its own refusal -- a store refusal at the fresh
     read rides through BY TYPE to the caller's channel.
     Re-run: deterministic given the store state -- the fresh read
@@ -493,7 +502,7 @@ def _capped_halt(refusal: TallyRefusedError, run_id: str) -> InvalidInput:
         for pair in pairs
         if missing_classes(pair_class_counts[pair])
     ]
-    if len(shortfalls) <= _HALT_CAP:
+    if len(shortfalls) <= _HALT_CAP and len(missing_class_pairs) <= _HALT_CAP:
         return InvalidInput(_render_three_part(refusal.expected, refusal.found, refusal.next_action))
     zero_coverage = sorted(item_id for item_id in ids if item_id not in touched)
     components = _components(ids, [pair for pair in pairs if pair_counts[pair] >= 1])

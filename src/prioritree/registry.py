@@ -14,6 +14,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import cast
 
+from prioritree.refusal_record import record_refusal
+
 # The declared default verdict set (R4): the weak-order triple — a module-level
 # frozenset constant (content-in-configuration: the vocabulary is data, never
 # inline logic).
@@ -100,7 +102,7 @@ class RegistryRefusedError(Exception):
     PART 3 §3.2 op 1).
     """
 
-    def __init__(self, expected: str, found: str, next_action: str) -> None:
+    def __init__(self, *, expected: str, found: str, next_action: str) -> None:
         """Initialize the refusal with its three named fields.
 
         Purpose: carry expected/found/next_action plus the rendered message.
@@ -113,6 +115,7 @@ class RegistryRefusedError(Exception):
         self.found = found
         self.next_action = next_action
         super().__init__(f"refused — expected: {expected} | found: {found} | next: {next_action}")
+        record_refusal(self)
 
 
 def _require_text(value: object, field_name: str) -> str:

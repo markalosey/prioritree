@@ -23,21 +23,7 @@ jobs:
           enable-cache: auto
       - name: lint — ruff zero-findings
         run: make lint
-      - name: test — pytest, the 491-suite
+      - name: test — pytest, the 508-suite
         run: make test
       - name: typecheck — pyright 0/0/0
         run: make typecheck
-
-  codeql:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
-    steps:
-      - uses: actions/checkout@v6
-      - uses: github/codeql-action/init@v4
-        with:
-          languages: python
-          build-mode: none
-          config-file: ./.github/codeql/codeql-config.yml
-      - uses: github/codeql-action/analyze@v4

@@ -1,0 +1,679 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "prioritree-error-teaching",
+    "title": "Prioritree Error-Teaching — the backlog question closed whole: the three-part refusal's FULL PROTOCOL per the collaborator's article (the durable refusal record, the keyword-only constructor idiom, the aggregate refusal form, the fourth rendering surface) — the refusal grammar the product's most distinctive teaching surface, completed at the public package; \"grep for refuse( and you have audited the entire failure vocabulary\" the audit guarantee; the free-tier law the bar at every cost; the full junro, all seats participating",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "prioritree",
+    "inputs": [],
+    "composition_factors": {
+      "complexity": "small"
+    },
+    "members": {
+      "route_author": "keikaku",
+      "build": "jikko",
+      "verify": "kensho",
+      "assess": "hyoka",
+      "dispatch": "shinko"
+    },
+    "structure": [
+      {
+        "id": "compose",
+        "purpose": "THE COMPOSE STAGE (the route's composition at keikaku's hands — the decomposition over Q-error-teaching's ground: the stages, the increments, the gates, the steps, the owners — the CI precedent's scaled-down form, the forms scaled down without flattening; the composition's report lands at the store's reports home, the route minted per it at shinko's hands)",
+        "entry_condition": "Q-error-teaching open with the convening ruling recorded — the backlog question convened at its own effort, the store born",
+        "increments": [
+          {
+            "id": "compose/route",
+            "owner": "keikaku",
+            "gate": "G-COMPOSITION",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "compose",
+                "executor": "semantic",
+                "member": "keikaku",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "purpose": "THE DISCOVERY-FIRST RESEARCH LEG: the current refusal classes census (every class + every three-part render site line-pinned across the twelve tiers: registry, votes, tally, run_store, session, service, web, cli, mcp_server, key_store, key_verify, policy), the article's FULL PROTOCOL read against the bytes (the premise law — the half-ruled spec, never the remembered shape), the gaps named exactly (the durable record's absence at .prioritree/'s runtime home, the constructor idiom's current form, the aggregate form's absence, the rendering surfaces' count) — FIVE parallel ungated legs: tansa's census, rikai's protocol read (the article the cited spec), shindan's gaps diagnosis, moho's stranger walk (the refusal met as the first stranger — the teaching grammar's lived form), keisan's arithmetic; togo's gated synthesis closing G-ERROR-RESEARCH",
+        "entry_condition": "G-COMPOSITION is green — the discovery fires first, its findings assumed by none of this composition",
+        "increments": [
+          {
+            "id": "synthesize/error-research",
+            "owner": "togo",
+            "gate": "G-ERROR-RESEARCH",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "purpose": "THE DESIGN LANE: hyoka's adversarial pass (the discovery attacked — the census's completeness, the protocol read's faithfulness, the gaps' boundaries; the unit candidates attacked — the idiom's churn cost at every call site, the record's runtime-write discipline at the flock seam, the aggregate's honesty, the fourth surface's reach; THE FIFTH-REFUSAL LEAN attacked — the natural-home argument vs the scope-smuggle risk, the two cure shapes priced) + suisen's recommendation (the unit map rank-ordered over the discovery, the release question's options priced, the alternatives named) — the divergences reconciled at togo's gated synthesis closing G-ERROR-DESIGN, never averaged away: the unit map, THE RELEASE QUESTION (the collaborator's call), THE FIFTH-REFUSAL SCOPE (ruled with the reason), the constraints held",
+        "entry_condition": "G-ERROR-RESEARCH is green — the discovery's record the design's ground",
+        "increments": [
+          {
+            "id": "synthesize/error-design",
+            "owner": "togo",
+            "gate": "G-ERROR-DESIGN",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "purpose": "THE ERROR-TEACHING BUILD (the earned units, one file per dispatch — the transport law; each landing per its approved spec; kensho's independent verification per build gate; the floor standing at every step; the free-tier law at every cost; the zero-ignore bar): the units named NOT pinned — the LIKELY SET: REFUSAL-IDIOM (every constructor keyword-only, every refuse( call site, the machine check at the suite — \"grep for refuse( and you have audited the entire failure vocabulary\" the guard made mechanical; the fifth-refusal cure lands here IF the design rules it in), REFUSAL-RECORD (the durable log at .prioritree/'s mints-at-runtime form, the flock seam's discipline, the fourth rendering surface riding — the record's data served as the product), REFUSAL-AGGREGATE (the named count + the first repair), and RELEASE iff the design gate calls it (0.1.1 through PUBLISHING.md's runbook, the collaborator's two human legs attested — the rendered-page read-back + the approval click; the feature lane's act, never the null's form)",
+        "entry_condition": "G-ERROR-DESIGN is green; each unit's own G-<UNIT>-BRIEF green before its dispatch (the precedence law); the build-add auto-stamp the pair's sole creator (each build-add auto-stamps synthesize/<unit> + G-<UNIT>-BRIEF, the per-unit syntheses riding the design stage's tail)",
+        "increments": [
+          {
+            "id": "build/refusal-idiom",
+            "owner": "jikko",
+            "gate": "G-REFUSAL-IDIOM",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/fifth-refusal",
+            "owner": "jikko",
+            "gate": "G-FIFTH-REFUSAL",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/refusal-record",
+            "owner": "jikko",
+            "gate": "G-REFUSAL-RECORD",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/halt-completion",
+            "owner": "jikko",
+            "gate": "G-HALT-COMPLETION",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "build/readme-badges",
+            "owner": "jikko",
+            "gate": "G-README-BADGES",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "close",
+        "purpose": "THE BOOKEND (the standing form): hansei's retro (the friction ledger the intake, the lessons named), the effort's records (the CONTINUATION entry — the protocol's whole state carried: the idiom, the record, the aggregate, the fourth surface, each landed or honestly dispositioned; the WHERE tail's rewrite per the one-tail convention — the error-teaching naming retired, the banked shapes' dispositions updated, the next era at the collaborator's call), THE SERVICE STORE'S Q-ERROR-TEACH RESOLUTION-BY-SUCCESSOR (the Q-auth-widening precedent — the resolution cites this effort's ruling, never erases), the done call at the collaborator's ruling",
+        "entry_condition": "the route's build gates closed green (the units landed or honestly dispositioned) and the collaborator has called the close",
+        "increments": [
+          {
+            "id": "close/retro",
+            "owner": "shinko",
+            "gate": "G-CLOSE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "retro",
+                "member": "hansei",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "records-synthesis",
+                "member": "togo",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "records-landing",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "done-call",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "purpose": "THE PER-UNIT PIPELINE (engine-stamped, amendment 19): each build unit's discover → understand → synthesize before its build — discover/understand ride ungated packets; the synthesis is the gated increment here closing its own G-<UNIT>-BRIEF; THE PRECEDENCE: no build unit's dispatch fires until its brief gate is green",
+        "entry_condition": "the route is composed through the engine's post-amendment-19 machinery — each unit's pipeline precedes its build; no build dispatch fires until its unit's brief gate is green",
+        "increments": [
+          {
+            "id": "synthesize/refusal-idiom",
+            "owner": "togo",
+            "gate": "G-REFUSAL-IDIOM-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/fifth-refusal",
+            "owner": "togo",
+            "gate": "G-FIFTH-REFUSAL-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/refusal-record",
+            "owner": "togo",
+            "gate": "G-REFUSAL-RECORD-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/halt-completion",
+            "owner": "togo",
+            "gate": "G-HALT-COMPLETION-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/readme-badges",
+            "owner": "togo",
+            "gate": "G-README-BADGES-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-COMPOSITION": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE COMPOSITION LANDED: keikaku's decomposition over the error-teaching ground (the convening ruling's shape — the discovery-first research leg over the current refusal classes, the design lane over the protocol's units, the build, the close; the CI effort's scaled-down form) — the route's stages/increments/gates minted per it, the effort's dispatches cite it",
+          "THE COLLABORATOR'S APPROVAL: the composition judged ready at the gate — the effort's dispatches fire only after"
+        ]
+      },
+      "G-ERROR-RESEARCH": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the census whole: every refusal class + every three-part render site line-pinned across the twelve tiers (registry, votes, tally, run_store, session, service, web, cli, mcp_server, key_store, key_verify, policy), the constructor idiom's current form ruled per class (positional or keyword-only today)",
+          "the article's FULL PROTOCOL read against the bytes — the gaps named exactly (the durable record's absence, the idiom's current form, the aggregate form's absence, the rendering surfaces' count — three landed, the fourth's absence named), gap 1's landed state confirmed at the service face",
+          "every seat's input visible (tansa's census, rikai's protocol read, shindan's gaps diagnosis, moho's stranger walk, keisan's arithmetic — the full-team record); the collaborator rules the research whole — no design packet fires before it is green"
+        ]
+      },
+      "G-ERROR-DESIGN": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the unit map ruled on the discovery's full record: the core idiom (keyword-only constructors, every refuse( call site, the suite the guard, the audit guarantee \"grep for refuse( and you have audited the entire failure vocabulary\" tested as a machine check), the durable record (.prioritree/'s mints-at-runtime form, the flock discipline, the record's data served as the product, compounding with the banked audit surface), the aggregate form (named count + first repair), the fourth rendering surface",
+          "THE RELEASE QUESTION ruled at the collaborator's call: 0.1.1 carrying the protocol to the index or banked — the feature lane's act a new public version, never the null's form; 0.1.0 permanent; the runbook standing if called",
+          "THE FIFTH-REFUSAL SCOPE ruled with the reason (the two cure shapes priced: the typed-catch tuple's growth at cli.py vs the class re-parenting at votes.py — in-scope at this lane or banked onward, the disposition named either way)",
+          "the constraints held: the free-tier law ($0 at every cost), the premise law (the design on the census's bytes), the transport law (one file-unit per dispatch), the serialization law, the zero-ignore bar",
+          "no build dispatch fires before it is green — the build set earned by the design's ruled map (named not pinned)"
+        ]
+      },
+      "G-CLOSE": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "hansei's retro landed (the friction ledger the intake, the lessons named); the effort's records landed (the CONTINUATION entry, the WHERE tail's rewrite per the one-tail convention); THE SERVICE STORE'S Q-ERROR-TEACH RESOLUTION-BY-SUCCESSOR RECORDED (the Q-auth-widening precedent — the resolution cites this effort's ruling, never erases the backlog's history)",
+          "the done call at the collaborator's ruling — the route's status set done at the ruling, Q-error-teaching resolved at the record (the protocol whole: the idiom, the record, the aggregate, the fourth surface — landed or honestly dispositioned)"
+        ]
+      },
+      "G-REFUSAL-IDIOM": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the sentinel landed per its approved brief: the * keyword-only marker at all nine refusal constructors (registry.py, votes.py x2, tally.py, run_store.py, key_store.py, key_verify.py x2, web.py) — zero call-site churn (the 81 sites already keyword), the machine check landed with its vocabulary fence drawn (the DONE signal, the import-time guards, the pydantic ValueError, the internal guard raises — each named in or out), the parametrized sentinel pin (nine rows: each class rejects positional construction with TypeError)",
+          "the fence cured at the same patch: .github/workflows/ci.yml:26, .github/workflows/publish.yml:18, README.md:61 and README.md:342 — every floor citation reading 501, none stale",
+          "the floor green at 501 passed (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/refusal-idiom)"
+        ]
+      },
+      "G-REFUSAL-IDIOM-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit refusal-idiom LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/refusal-idiom) + mechanism analysis (understand/refusal-idiom) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-FIFTH-REFUSAL": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the cure landed per its approved brief: cli.py:530's tuple grown to five (SupersedeRefusedError added), the import landed, the docstring amended (cli.py:12 'the four' to 'the five'; :14-17's exit-2 sentence retired per the honest-cure law), the suite's pin landed (one arc casting the foreign-supersede at the CLI asserting exit 1 + the three-part form — the fall-through's death certificate)",
+          "the fence cured at the same patch: .github/workflows/ci.yml:26, .github/workflows/publish.yml:18, README.md:61 and README.md:342 — every floor citation reading 502, none stale; test_cli.py's header re-derived with its taxonomy",
+          "the floor green at 502 passed (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/fifth-refusal)"
+        ]
+      },
+      "G-FIFTH-REFUSAL-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit fifth-refusal LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/fifth-refusal) + mechanism analysis (understand/fifth-refusal) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-REFUSAL-RECORD": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the record landed per its approved brief: the new module (the write path + the read functions), the nine one-line writes at the construction seam (every mint an event — the article's 'recorded, always'), the conftest redirect (the test-pollution hazard cured — the suite's constructions never touch the real home), the intrinsic five fields (timestamp, class, expected, found, next_action), the three laws held (the never-the-refusal's-own-refusal degrade law — the write's failure swallowed, never masking the teaching form; the concurrency law — the flock discipline; the per-lane oracle law — the target's author, the key identity, the CSRF token NEVER recorded), the read functions riding (the count-by-class + the first-repair pointer — the aggregate's dissolved form)",
+          "the fence cured at the same patch: ci.yml:26, publish.yml:18, README.md:61/:342 — every floor citation at the landed count; the new test file's five-field header; the home .prioritree/refusals.jsonl minting at runtime only (gitignored, never in a clone)",
+          "the floor green at the landed count (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/refusal-record)"
+        ]
+      },
+      "G-REFUSAL-RECORD-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit refusal-record LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/refusal-record) + mechanism analysis (understand/refusal-record) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-HALT-COMPLETION": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the cap landed per its approved brief: the tally halt's uncorroborated leg grown to the count+first-shown form (the O(n-squared) enumeration capped — 'N uncorroborated pairs total; first K shown', the capped leg's own idiom), mcp_server's capped halt the site",
+          "the pin landed: an arc asserting the capped form at a many-pair construction (the count + the first-shown slice, never the unbounded enumeration)",
+          "the fence cured at the same patch (the four count surfaces at the landed count), the floor green at the landed count, ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/halt-completion)"
+        ]
+      },
+      "G-HALT-COMPLETION-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit halt-completion LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/halt-completion) + mechanism analysis (understand/halt-completion) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-README-BADGES": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the badge block landed per its approved brief: the line set ruled (the CI badge in the kepric form, the publish badge, the PyPI family, the quality family — each line exact), the codeql-badge question resolved (the shared ci.yml badge or the dedicated codeql.yml split — the collaborator's ruling at the brief gate), the block placed at the README's top under the title",
+          "THE ORDERING LAW HELD: the settings act (FR-MEM-0049's cure, the collaborator's own) fired BEFORE the badge's first public render — the codeql job green at the next push, the badge green from its first frame (never red from frame one)",
+          "the floor green at 508 (the badge block changes no test surface), ruff zero findings, pyright 0/0/0, kensho's independent read concurring (validate/readme-badges)"
+        ]
+      },
+      "G-README-BADGES-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit readme-badges LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/readme-badges) + mechanism analysis (understand/readme-badges) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "add-question {\"question\": \"Q-error-teaching\", \"text\": \"What is prioritree's refusal protocol whole — the three-part refusal's FULL PROTOCOL per the collaborator's article, the backlog carried since the service era (the service store's Q-error-teaching, BACKLOG 2026-11-21: gap 1 [the 500 crash envelope] landed at the service face; gaps 2-4 standing open): the DURABLE REFUSAL RECORD (every refusal logged at the runtime home — .prioritree/'s mints-at-runtime form, the flock seam's discipline — the record's own data served as the product, compounding with the banked audit surface), the KEYWORD-ONLY CONSTRUCTOR IDIOM (every refusal constructor keyword-only — \\\"grep for refuse( and you have audited the entire failure vocabulary\\\" the audit guarantee, the suite the guard), the AGGREGATE REFUSAL FORM, and the FOURTH RENDERING SURFACE — the teaching grammar completed at the public package, the first stranger's first mistake met by it; the article the half-ruled spec (the discovery over the current refusal classes, never a fresh design space); the release question named honestly (the protocol changes shipped bytes — does 0.1.1 carry it to the index? the collaborator's call at the design, the version's cadence); the free-tier law the bar at every cost; the full junro, all seats participating?\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:15:42Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-error-teaching\", \"ruling\": \"THE CONVENING (the collaborator's ruling, 2026-11-28: \\\"proceed\\\" at the maintenance close — the record's standing candidate named, the era's own sequencing honored: the maintenance lane done whole [the watch standing, the divergence closed, the pin landed, the release honestly nulled] → the error-teaching closure the next convenable lane; the UX shapes wait for the strangers' earn, the watch's pass the cron's own): THE BACKLOG QUESTION CONVENES AT ITS OWN EFFORT — the service store's Q-error-teaching (BACKLOG 2026-11-21, the collaborator's own directive, carried half-answered for eight days) closes here; at this effort's done call the service store's question takes its resolution-by-successor (the Q-auth-widening precedent — the resolution cites, never erases). THE ARTICLE IS THE HALF-RULED SPEC (the three-part refusal's FULL PROTOCOL — expected/found/next-action, self-healing, no codes to memorize): the design leg is a discovery-over-the-current-refusal-classes pass, never a fresh design space; gap 1 (the 500 crash envelope) already landed at the service face — the effort's cargo is gaps 2-4 + the fourth rendering surface. THE AUDIT GUARANTEE THE LOAD-BEARING CLAIM: \\\"grep for refuse( and you have audited the entire failure vocabulary\\\" — the keyword-only idiom the mechanism, the suite the guard. THE RELEASE QUESTION NAMED AT THE CONVENING, NEVER SMUGGLED: the protocol changes shipped bytes (cli.py, the refusal classes ride the wheel) — whether 0.1.1 carries it to the index is the collaborator's call at the design gate, the version's cadence the law (0.1.0 permanent; the maintenance era's five triggers stand NULL — this effort is a FEATURE lane, never a defect cure; its release act if called is a new public version, never the null's form). THE CI VERDICT READ AT THE CONVENING (the maintenance close's owed act): the floor GREEN at both pushes (the 491-suite verified at CI); the CodeQL collision recorded (FR-MEM-0049 — the advanced-config SARIF rejected at the default-setup collision; the scanner blind at the current bytes; the cure named at the collaborator's settings hand — never this effort's cargo, named never silent). THE FIFTH-REFUSAL CATCH CARRIES (the polish record's banked behavior half — the CLI's typed-catch: the effort may rule it in-scope at the design [its natural home, the refusal grammar's own lane] or bank it onward — the design's own call with the reason). THE FREE-TIER LAW CARRIES. THE FULL-TEAM CYCLE FIRST (the standing governance form — the composition at keikaku's hands, the discovery the research leg, the design at the gate, the build only after).\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:15:51Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"THE COMPOSITION LANDED: keikaku's decomposition over the error-teaching ground (the convening ruling's shape — the discovery-first research leg over the current refusal classes, the design lane over the protocol's units, the build, the close; the CI effort's scaled-down form) — the route's stages/increments/gates minted per it, the effort's dispatches cite it\\\", \\\"THE COLLABORATOR'S APPROVAL: the composition judged ready at the gate — the effort's dispatches fire only after\\\"]\", \"gate\": \"G-COMPOSITION\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:15:57Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"Q-error-teaching open with the convening ruling recorded — the backlog question convened at its own effort, the store born\", \"purpose\": \"THE COMPOSE STAGE (the route's composition at keikaku's hands — the decomposition over Q-error-teaching's ground: the stages, the increments, the gates, the steps, the owners — the CI precedent's scaled-down form, the forms scaled down without flattening; the composition's report lands at the store's reports home, the route minted per it at shinko's hands)\", \"stage\": \"compose\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:16:04Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-COMPOSITION\", \"increment\": \"compose/route\", \"owner\": \"keikaku\", \"stage\": \"compose\", \"steps\": \"[{\\\"id\\\": \\\"compose\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"keikaku\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:16:11Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the census whole: every refusal class + every three-part render site line-pinned across the twelve tiers (registry, votes, tally, run_store, session, service, web, cli, mcp_server, key_store, key_verify, policy), the constructor idiom's current form ruled per class (positional or keyword-only today)\\\", \\\"the article's FULL PROTOCOL read against the bytes — the gaps named exactly (the durable record's absence, the idiom's current form, the aggregate form's absence, the rendering surfaces' count — three landed, the fourth's absence named), gap 1's landed state confirmed at the service face\\\", \\\"every seat's input visible (tansa's census, rikai's protocol read, shindan's gaps diagnosis, moho's stranger walk, keisan's arithmetic — the full-team record); the collaborator rules the research whole — no design packet fires before it is green\\\"]\", \"gate\": \"G-ERROR-RESEARCH\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:24:34Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the unit map ruled on the discovery's full record: the core idiom (keyword-only constructors, every refuse( call site, the suite the guard, the audit guarantee \\\\\\\"grep for refuse( and you have audited the entire failure vocabulary\\\\\\\" tested as a machine check), the durable record (.prioritree/'s mints-at-runtime form, the flock discipline, the record's data served as the product, compounding with the banked audit surface), the aggregate form (named count + first repair), the fourth rendering surface\\\", \\\"THE RELEASE QUESTION ruled at the collaborator's call: 0.1.1 carrying the protocol to the index or banked — the feature lane's act a new public version, never the null's form; 0.1.0 permanent; the runbook standing if called\\\", \\\"THE FIFTH-REFUSAL SCOPE ruled with the reason (the two cure shapes priced: the typed-catch tuple's growth at cli.py vs the class re-parenting at votes.py — in-scope at this lane or banked onward, the disposition named either way)\\\", \\\"the constraints held: the free-tier law ($0 at every cost), the premise law (the design on the census's bytes), the transport law (one file-unit per dispatch), the serialization law, the zero-ignore bar\\\", \\\"no build dispatch fires before it is green — the build set earned by the design's ruled map (named not pinned)\\\"]\", \"gate\": \"G-ERROR-DESIGN\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:24:43Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"hansei's retro landed (the friction ledger the intake, the lessons named); the effort's records landed (the CONTINUATION entry, the WHERE tail's rewrite per the one-tail convention); THE SERVICE STORE'S Q-ERROR-TEACH RESOLUTION-BY-SUCCESSOR RECORDED (the Q-auth-widening precedent — the resolution cites this effort's ruling, never erases the backlog's history)\\\", \\\"the done call at the collaborator's ruling — the route's status set done at the ruling, Q-error-teaching resolved at the record (the protocol whole: the idiom, the record, the aggregate, the fourth surface — landed or honestly dispositioned)\\\"]\", \"gate\": \"G-CLOSE\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:24:50Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-COMPOSITION is green — the discovery fires first, its findings assumed by none of this composition\", \"purpose\": \"THE DISCOVERY-FIRST RESEARCH LEG: the current refusal classes census (every class + every three-part render site line-pinned across the twelve tiers: registry, votes, tally, run_store, session, service, web, cli, mcp_server, key_store, key_verify, policy), the article's FULL PROTOCOL read against the bytes (the premise law — the half-ruled spec, never the remembered shape), the gaps named exactly (the durable record's absence at .prioritree/'s runtime home, the constructor idiom's current form, the aggregate form's absence, the rendering surfaces' count) — FIVE parallel ungated legs: tansa's census, rikai's protocol read (the article the cited spec), shindan's gaps diagnosis, moho's stranger walk (the refusal met as the first stranger — the teaching grammar's lived form), keisan's arithmetic; togo's gated synthesis closing G-ERROR-RESEARCH\", \"stage\": \"research\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:24:59Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-ERROR-RESEARCH is green — the discovery's record the design's ground\", \"purpose\": \"THE DESIGN LANE: hyoka's adversarial pass (the discovery attacked — the census's completeness, the protocol read's faithfulness, the gaps' boundaries; the unit candidates attacked — the idiom's churn cost at every call site, the record's runtime-write discipline at the flock seam, the aggregate's honesty, the fourth surface's reach; THE FIFTH-REFUSAL LEAN attacked — the natural-home argument vs the scope-smuggle risk, the two cure shapes priced) + suisen's recommendation (the unit map rank-ordered over the discovery, the release question's options priced, the alternatives named) — the divergences reconciled at togo's gated synthesis closing G-ERROR-DESIGN, never averaged away: the unit map, THE RELEASE QUESTION (the collaborator's call), THE FIFTH-REFUSAL SCOPE (ruled with the reason), the constraints held\", \"stage\": \"design\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:25:10Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-ERROR-DESIGN is green; each unit's own G-<UNIT>-BRIEF green before its dispatch (the precedence law); the build-add auto-stamp the pair's sole creator (each build-add auto-stamps synthesize/<unit> + G-<UNIT>-BRIEF, the per-unit syntheses riding the design stage's tail)\", \"purpose\": \"THE ERROR-TEACHING BUILD (the earned units, one file per dispatch — the transport law; each landing per its approved spec; kensho's independent verification per build gate; the floor standing at every step; the free-tier law at every cost; the zero-ignore bar): the units named NOT pinned — the LIKELY SET: REFUSAL-IDIOM (every constructor keyword-only, every refuse( call site, the machine check at the suite — \\\"grep for refuse( and you have audited the entire failure vocabulary\\\" the guard made mechanical; the fifth-refusal cure lands here IF the design rules it in), REFUSAL-RECORD (the durable log at .prioritree/'s mints-at-runtime form, the flock seam's discipline, the fourth rendering surface riding — the record's data served as the product), REFUSAL-AGGREGATE (the named count + the first repair), and RELEASE iff the design gate calls it (0.1.1 through PUBLISHING.md's runbook, the collaborator's two human legs attested — the rendered-page read-back + the approval click; the feature lane's act, never the null's form)\", \"stage\": \"build\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:25:20Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the route's build gates closed green (the units landed or honestly dispositioned) and the collaborator has called the close\", \"purpose\": \"THE BOOKEND (the standing form): hansei's retro (the friction ledger the intake, the lessons named), the effort's records (the CONTINUATION entry — the protocol's whole state carried: the idiom, the record, the aggregate, the fourth surface, each landed or honestly dispositioned; the WHERE tail's rewrite per the one-tail convention — the error-teaching naming retired, the banked shapes' dispositions updated, the next era at the collaborator's call), THE SERVICE STORE'S Q-ERROR-TEACH RESOLUTION-BY-SUCCESSOR (the Q-auth-widening precedent — the resolution cites this effort's ruling, never erases), the done call at the collaborator's ruling\", \"stage\": \"close\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:25:28Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-ERROR-RESEARCH\", \"increment\": \"synthesize/error-research\", \"owner\": \"togo\", \"stage\": \"research\", \"steps\": \"[{\\\"id\\\": \\\"synthesize\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:25:35Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-ERROR-DESIGN\", \"increment\": \"synthesize/error-design\", \"owner\": \"togo\", \"stage\": \"design\", \"steps\": \"[{\\\"id\\\": \\\"synthesize\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:25:41Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-CLOSE\", \"increment\": \"close/retro\", \"owner\": \"shinko\", \"stage\": \"close\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"retro\\\", \\\"member\\\": \\\"hansei\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"records-synthesis\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"records-landing\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"done-call\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:25:50Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T00:30:02Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "THE CODEQL CURE RULED (the collaborator's ruling at the convening, 2026-11-28/29, on FR-MEM-0049 — the CodeQL collision: the advanced-config SARIF rejected at upload because the repo's default setup is also enabled; the scanner blind at the current bytes while the collision stands): DISABLE THE DEFAULT SETUP — the collaborator's own settings act at GitHub (Settings → Code security → Code scanning → disable Default Setup), keeping the tree's own advanced configuration (.github/codeql/codeql-config.yml — the CI effort's own form); zero tree bytes change; the README's standing claim (\"CodeQL scans under the tree's own config\") restored true at the next run. THE ACT'S SEQUENCE: the settings act at the collaborator's hand (this effort's named human leg, riding with the rendered-page read-back at the close's ledger of owed acts) → the next CodeQL run at the next push the verifier → FR-MEM-0049 closes when the SARIF processes green (the triage at that proof, never before). NAMED NEVER SILENT: the standing alert FR-MEM-0033 (web/static/app.js:23, the DOM-reinterpretation alert) surfaces again at the security tab once the SARIF processes — the alert itself a standing finding at its own home, never this collision's cargo.",
+        "ruled_at": "2026-11-28",
+        "why": "The convening's CI verdict read surfaced the collision (FR-MEM-0049); the cure is the collaborator's ruling — recorded at the effort's store so the ruling rides the record, the settings act named as the owed human leg, the next CodeQL run the standing verifier."
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-error-teaching\", \"ruling\": \"THE DESIGN GATE'S TWO RULINGS (the collaborator, 2026-11-28/29, at G-ERROR-DESIGN — the gate's own conditions 2 and 3): (1) THE RELEASE RULED: 0.2.0 AT THE CLOSE — the feature set a MINOR act by semver's own law, 0.1.1's meaning kept (the maintenance era's defect-cure PATCH number, reserved for its class); the cargo carries trigger-1's shipped-byte fix (the fifth's exit-2 fall-through) — fixes + features, the minor slot either way; THE SETTINGS ACT FIRST (FR-MEM-0049 — the collaborator's GitHub settings click, disabling the default setup, BEFORE the tag: \\\"the new public bytes' first scanned day should be their first public day\\\" — the release's own CodeQL run processing green, the scanner witnessing the release, never blind); the release riding the close after the build's gates + kensho's verify; the four human acts at the runbook (the tag's push, the approval click, the GitHub release, the rendered-page read-back); 0.1.0 permanent. (2) THE FIFTH-REFUSAL RULED IN-SCOPE — its own small unit at this effort: the tuple's growth at cli.py:530 (the re-parenting REFUTED at the bytes — the catch-order regression: the service's :602 before :604, the MCP's :610 before :612 — re-parenting would flip the supersede to 422/InvalidInput at both wire tiers, the specific catches dead code, moho's lived \\\"Not permitted\\\" teaching broken), the docstring amended (cli.py:12 \\\"the four\\\" to \\\"the five\\\"; :14-17's exit-2 sentence retired per the honest-cure law), the suite's pin mandatory (one arc asserting exit 1 + the three-part form — zero tests reference the class today; the arc the fall-through's death certificate). THE BUILD LANE CONVENES: four units in sequence — REFUSAL-IDIOM (the sentinel at nine constructors, zero call-site churn, the machine check, the parametrized pin; the floor 491 to 501) → FIFTH-REFUSAL-CURE (its own dispatch, zero file overlap; to 502) → REFUSAL-RECORD (the construction seam, the conftest redirect, the intrinsic five, the three laws, the read functions riding; to 506-507) → HALT-COMPLETION (the uncorroborated leg grown to the count+first-shown form; to 507-509) — each unit's brief at its own gate, kensho's independent verify, the fence cured per unit.\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T01:23:26Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the sentinel landed per its approved brief: the * keyword-only marker at all nine refusal constructors (registry.py, votes.py x2, tally.py, run_store.py, key_store.py, key_verify.py x2, web.py) — zero call-site churn (the 81 sites already keyword), the machine check landed with its vocabulary fence drawn (the DONE signal, the import-time guards, the pydantic ValueError, the internal guard raises — each named in or out), the parametrized sentinel pin (nine rows: each class rejects positional construction with TypeError)\\\", \\\"the fence cured at the same patch: .github/workflows/ci.yml:26, .github/workflows/publish.yml:18, README.md:61 and README.md:342 — every floor citation reading 501, none stale\\\", \\\"the floor green at 501 passed (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/refusal-idiom)\\\"]\", \"gate\": \"G-REFUSAL-IDIOM\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T01:23:35Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-REFUSAL-IDIOM\", \"increment\": \"build/refusal-idiom\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-REFUSAL-IDIOM-BRIEF\", \"packets\": [\"discover/refusal-idiom\", \"understand/refusal-idiom\"], \"synthesize_increment\": \"synthesize/refusal-idiom\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T01:23:42Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the cure landed per its approved brief: cli.py:530's tuple grown to five (SupersedeRefusedError added), the import landed, the docstring amended (cli.py:12 'the four' to 'the five'; :14-17's exit-2 sentence retired per the honest-cure law), the suite's pin landed (one arc casting the foreign-supersede at the CLI asserting exit 1 + the three-part form — the fall-through's death certificate)\\\", \\\"the fence cured at the same patch: .github/workflows/ci.yml:26, .github/workflows/publish.yml:18, README.md:61 and README.md:342 — every floor citation reading 502, none stale; test_cli.py's header re-derived with its taxonomy\\\", \\\"the floor green at 502 passed (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/fifth-refusal)\\\"]\", \"gate\": \"G-FIFTH-REFUSAL\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T02:01:14Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-FIFTH-REFUSAL\", \"increment\": \"build/fifth-refusal\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-FIFTH-REFUSAL-BRIEF\", \"packets\": [\"discover/fifth-refusal\", \"understand/fifth-refusal\"], \"synthesize_increment\": \"synthesize/fifth-refusal\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T02:01:21Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the record landed per its approved brief: the new module (the write path + the read functions), the nine one-line writes at the construction seam (every mint an event — the article's 'recorded, always'), the conftest redirect (the test-pollution hazard cured — the suite's constructions never touch the real home), the intrinsic five fields (timestamp, class, expected, found, next_action), the three laws held (the never-the-refusal's-own-refusal degrade law — the write's failure swallowed, never masking the teaching form; the concurrency law — the flock discipline; the per-lane oracle law — the target's author, the key identity, the CSRF token NEVER recorded), the read functions riding (the count-by-class + the first-repair pointer — the aggregate's dissolved form)\\\", \\\"the fence cured at the same patch: ci.yml:26, publish.yml:18, README.md:61/:342 — every floor citation at the landed count; the new test file's five-field header; the home .prioritree/refusals.jsonl minting at runtime only (gitignored, never in a clone)\\\", \\\"the floor green at the landed count (make test), ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/refusal-record)\\\"]\", \"gate\": \"G-REFUSAL-RECORD\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T02:40:27Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-REFUSAL-RECORD\", \"increment\": \"build/refusal-record\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-REFUSAL-RECORD-BRIEF\", \"packets\": [\"discover/refusal-record\", \"understand/refusal-record\"], \"synthesize_increment\": \"synthesize/refusal-record\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T02:40:35Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "THE BADGE UNIT ADDED AT THE COLLABORATOR'S DIRECTIVE (2026-11-29, the collaborator's message at the record unit's mid-build: \"we have a ci tag on the top of our README. Is there a codeql passing tag that does the same thing? … any other tags that could go up there … I mean we want those tags\" — the kepric-calculate form cited): THE README'S BADGE BLOCK LANDS AT THE BUILD LANE'S TAIL — a small unit (README.md alone, the badge block at the top, under the title), riding AFTER the halt-completion unit, BEFORE the close — so the 0.2.0 release carries the badges to the index page (the README's top IS the PyPI page's top — the ouncemcp precedent the collaborator saw). THE LINE SET (the badge-read's exact forms, prioritree's own URLs): the CI badge ([![CI](…/prioritree/actions/workflows/ci.yml/badge.svg)] — the kepric form mapped), the Publish badge (publish.yml — the last release's run, green), the PyPI family (the version badge, the pyversions badge, the license badge, the downloads badge — the shields.io forms over pypi.org/project/prioritree), the quality family (the pyright badge, the ruff badge). THE CODEQL BADGE'S TRUTH NAMED: the codeql job RIDES ci.yml (no codeql.yml exists — the badge-read confirmed) — so the CI badge carries BOTH jobs' fate (the floor's green + the codeql's verdict at one badge); a DEDICATED CodeQL badge wants the codeql job split into its own workflow file (.github/workflows/codeql.yml) — the split ruled at the badge unit's brief (the collaborator's call: the split or the shared badge). THE ORDERING LAW HELD (the record's own gift, the badge-read's verdict): THE SETTINGS ACT FIRST — the CI badge would render RED from its first frame at the bytes' current state (the codeql job failing on the SARIF collision, FR-MEM-0049); the collaborator's settings click (disable the default setup — the already-ruled cure) greens the codeql job at the next push, the badge green from its first render — the public-facing byte and the state it claims, one surface. The badge-read's other datum carried: prioritree's README carries ZERO badges today (the whole-file grep: no badge.svg, no shields, no [![ — the kepric form has no prioritree counterpart yet).",
+        "ruled_at": "2026-11-29",
+        "why": "The collaborator's directive at the record unit's mid-build — the badge block wanted, the kepric form cited, the \"we want those tags\" the ruling; the governed form: the addition recorded on the route (the design's ruled map grown by the collaborator's own act), the unit convening at the build lane's tail with its own brief, the ordering law holding the settings act first."
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the cap landed per its approved brief: the tally halt's uncorroborated leg grown to the count+first-shown form (the O(n-squared) enumeration capped — 'N uncorroborated pairs total; first K shown', the capped leg's own idiom), mcp_server's capped halt the site\\\", \\\"the pin landed: an arc asserting the capped form at a many-pair construction (the count + the first-shown slice, never the unbounded enumeration)\\\", \\\"the fence cured at the same patch (the four count surfaces at the landed count), the floor green at the landed count, ruff zero findings, pyright 0/0/0, kensho's independent re-run concurring (validate/halt-completion)\\\"]\", \"gate\": \"G-HALT-COMPLETION\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T05:51:26Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-HALT-COMPLETION\", \"increment\": \"build/halt-completion\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-HALT-COMPLETION-BRIEF\", \"packets\": [\"discover/halt-completion\", \"understand/halt-completion\"], \"synthesize_increment\": \"synthesize/halt-completion\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T05:51:34Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the badge block landed per its approved brief: the line set ruled (the CI badge in the kepric form, the publish badge, the PyPI family, the quality family — each line exact), the codeql-badge question resolved (the shared ci.yml badge or the dedicated codeql.yml split — the collaborator's ruling at the brief gate), the block placed at the README's top under the title\\\", \\\"THE ORDERING LAW HELD: the settings act (FR-MEM-0049's cure, the collaborator's own) fired BEFORE the badge's first public render — the codeql job green at the next push, the badge green from its first frame (never red from frame one)\\\", \\\"the floor green at 508 (the badge block changes no test surface), ruff zero findings, pyright 0/0/0, kensho's independent read concurring (validate/readme-badges)\\\"]\", \"gate\": \"G-README-BADGES\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T06:14:46Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-README-BADGES\", \"increment\": \"build/readme-badges\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-README-BADGES-BRIEF\", \"packets\": [\"discover/readme-badges\", \"understand/readme-badges\"], \"synthesize_increment\": \"synthesize/readme-badges\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T06:14:53Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "THE BADGE UNIT'S TWO RULINGS (the collaborator, 2026-11-29, at G-README-BADGES-BRIEF): (1) THE SPLIT RULED — the dedicated .github/workflows/codeql.yml carries the codeql job moved whole (its own push + weekly triggers — the watch's own lane), ci.yml slimmed to the floor job, the CodeQL badge its own line after Publish: the collaborator's original ask (\"Is there a codeql passing tag that does the same thing?\") answered by the tag itself — two truths, two badges, neither reddening the other. (2) THE SETTINGS ACT FIRED — the collaborator's own confirmation at the gate (\"fired or firing now\"): the repo's Code Scanning DEFAULT SETUP disabled at GitHub (FR-MEM-0049's ruled cure), the tree's own advanced config standing alone — the CodeQL job greens at the next push, the badges render GREEN FROM FRAME ONE (the ordering law held whole); FR-MEM-0049's closing evidence arrives at the next CodeQL run's SARIF processing green — the triage at that proof, never before. The floor-count badge REFUSED BY NAME at the brief (a citing surface never born — the honest-cure law); the downloads badge renders 0 at first (the honest Alpha datum). The badge band lands at README line 3 (the band under the title — and the README's top IS the PyPI page's top: the badges ride to the public index at the 0.2.0 ship).",
+        "ruled_at": "2026-11-29",
+        "why": "The badge unit's gate rulings recorded on the route — the split's shape and the settings act's confirmation both load-bearing for the build's dispatch and the close's release ordering; the collaborator's own acts named at their homes."
+      }
+    ]
+  },
+  "open_questions": [
+    {
+      "id": "Q-error-teaching",
+      "question": "What is prioritree's refusal protocol whole — the three-part refusal's FULL PROTOCOL per the collaborator's article, the backlog carried since the service era (the service store's Q-error-teaching, BACKLOG 2026-11-21: gap 1 [the 500 crash envelope] landed at the service face; gaps 2-4 standing open): the DURABLE REFUSAL RECORD (every refusal logged at the runtime home — .prioritree/'s mints-at-runtime form, the flock seam's discipline — the record's own data served as the product, compounding with the banked audit surface), the KEYWORD-ONLY CONSTRUCTOR IDIOM (every refusal constructor keyword-only — \"grep for refuse( and you have audited the entire failure vocabulary\" the audit guarantee, the suite the guard), the AGGREGATE REFUSAL FORM, and the FOURTH RENDERING SURFACE — the teaching grammar completed at the public package, the first stranger's first mistake met by it; the article the half-ruled spec (the discovery over the current refusal classes, never a fresh design space); the release question named honestly (the protocol changes shipped bytes — does 0.1.1 carry it to the index? the collaborator's call at the design, the version's cadence); the free-tier law the bar at every cost; the full junro, all seats participating?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "THE CONVENING (the collaborator's ruling, 2026-11-28: \"proceed\" at the maintenance close — the record's standing candidate named, the era's own sequencing honored: the maintenance lane done whole [the watch standing, the divergence closed, the pin landed, the release honestly nulled] → the error-teaching closure the next convenable lane; the UX shapes wait for the strangers' earn, the watch's pass the cron's own): THE BACKLOG QUESTION CONVENES AT ITS OWN EFFORT — the service store's Q-error-teaching (BACKLOG 2026-11-21, the collaborator's own directive, carried half-answered for eight days) closes here; at this effort's done call the service store's question takes its resolution-by-successor (the Q-auth-widening precedent — the resolution cites, never erases). THE ARTICLE IS THE HALF-RULED SPEC (the three-part refusal's FULL PROTOCOL — expected/found/next-action, self-healing, no codes to memorize): the design leg is a discovery-over-the-current-refusal-classes pass, never a fresh design space; gap 1 (the 500 crash envelope) already landed at the service face — the effort's cargo is gaps 2-4 + the fourth rendering surface. THE AUDIT GUARANTEE THE LOAD-BEARING CLAIM: \"grep for refuse( and you have audited the entire failure vocabulary\" — the keyword-only idiom the mechanism, the suite the guard. THE RELEASE QUESTION NAMED AT THE CONVENING, NEVER SMUGGLED: the protocol changes shipped bytes (cli.py, the refusal classes ride the wheel) — whether 0.1.1 carries it to the index is the collaborator's call at the design gate, the version's cadence the law (0.1.0 permanent; the maintenance era's five triggers stand NULL — this effort is a FEATURE lane, never a defect cure; its release act if called is a new public version, never the null's form). THE CI VERDICT READ AT THE CONVENING (the maintenance close's owed act): the floor GREEN at both pushes (the 491-suite verified at CI); the CodeQL collision recorded (FR-MEM-0049 — the advanced-config SARIF rejected at the default-setup collision; the scanner blind at the current bytes; the cure named at the collaborator's settings hand — never this effort's cargo, named never silent). THE FIFTH-REFUSAL CATCH CARRIES (the polish record's banked behavior half — the CLI's typed-catch: the effort may rule it in-scope at the design [its natural home, the refusal grammar's own lane] or bank it onward — the design's own call with the reason). THE FREE-TIER LAW CARRIES. THE FULL-TEAM CYCLE FIRST (the standing governance form — the composition at keikaku's hands, the discovery the research leg, the design at the gate, the build only after).",
+          "ruled_at": "2026-11-29",
+          "actor": "shinko"
+        },
+        {
+          "text": "THE DESIGN GATE'S TWO RULINGS (the collaborator, 2026-11-28/29, at G-ERROR-DESIGN — the gate's own conditions 2 and 3): (1) THE RELEASE RULED: 0.2.0 AT THE CLOSE — the feature set a MINOR act by semver's own law, 0.1.1's meaning kept (the maintenance era's defect-cure PATCH number, reserved for its class); the cargo carries trigger-1's shipped-byte fix (the fifth's exit-2 fall-through) — fixes + features, the minor slot either way; THE SETTINGS ACT FIRST (FR-MEM-0049 — the collaborator's GitHub settings click, disabling the default setup, BEFORE the tag: \"the new public bytes' first scanned day should be their first public day\" — the release's own CodeQL run processing green, the scanner witnessing the release, never blind); the release riding the close after the build's gates + kensho's verify; the four human acts at the runbook (the tag's push, the approval click, the GitHub release, the rendered-page read-back); 0.1.0 permanent. (2) THE FIFTH-REFUSAL RULED IN-SCOPE — its own small unit at this effort: the tuple's growth at cli.py:530 (the re-parenting REFUTED at the bytes — the catch-order regression: the service's :602 before :604, the MCP's :610 before :612 — re-parenting would flip the supersede to 422/InvalidInput at both wire tiers, the specific catches dead code, moho's lived \"Not permitted\" teaching broken), the docstring amended (cli.py:12 \"the four\" to \"the five\"; :14-17's exit-2 sentence retired per the honest-cure law), the suite's pin mandatory (one arc asserting exit 1 + the three-part form — zero tests reference the class today; the arc the fall-through's death certificate). THE BUILD LANE CONVENES: four units in sequence — REFUSAL-IDIOM (the sentinel at nine constructors, zero call-site churn, the machine check, the parametrized pin; the floor 491 to 501) → FIFTH-REFUSAL-CURE (its own dispatch, zero file overlap; to 502) → REFUSAL-RECORD (the construction seam, the conftest redirect, the intrinsic five, the three laws, the read functions riding; to 506-507) → HALT-COMPLETION (the uncorroborated leg grown to the count+first-shown form; to 507-509) — each unit's brief at its own gate, kensho's independent verify, the fence cured per unit.",
+          "ruled_at": "2026-11-29",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}
