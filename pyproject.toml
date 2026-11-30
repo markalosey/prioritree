@@ -15,7 +15,16 @@ classifiers = [
 keywords = ["pairwise", "prioritization", "ranking"]
 # The family pin-hygiene lane (Q-OUNCEMCP Q-4, ruled 2026-11-28): the exact pin / bounded range at the family's ouncemcp/fastmcp substrate; the lockfile hashes hold the reproducibility;
 # the external-security-review watch rides before any 1.0 bump; upgrades DELIBERATE (the three-way drift class measured live: fastmcp 3.4.4/4.2.4/4.2.6 under identical rc3 bytes)
-dependencies = ["fastapi>=0.165.0", "httpx2>=2.16.2", "itsdangerous>=2.2.0", "jinja2>=3.1.6", "ouncemcp==1.0.0rc3", "python-multipart>=0.0.34", "uvicorn[standard]>=0.54.0"]
+dependencies = [
+    "fastapi>=0.165.0",
+    "httpx2>=2.16.2",
+    "itsdangerous>=2.2.0",
+    "jinja2>=3.1.6",
+    "kepric-calculate>=0.2.0,<0.3",
+    "ouncemcp==1.0.0rc3",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.54.0",
+]
 
 [project.urls]
 Repository = "https://github.com/markalosey/prioritree"
@@ -243,6 +252,14 @@ select = ["ALL"]
 # tier]. The entry — never an in-engine noqa — keeps the verbatim-copy bytes fork-free (the
 # engine a byte-identical copy across the trees). The ignores ARE the rulings, named —
 # never blanket, no code unnamed.
+# RETIRED (the consumption sitting, hikari → prioritree, 2026-11-30, Q-CONSUMPTION — the
+# dated-records law: the ruling above stands AS WRITTEN, this note the retirement): the cargo
+# arm retired at hikari (the consumption re-point, 2026-11-29/30 — Q-CONSUMPTION at hikari's
+# tree) — no copy ships forward; the module form (uv run python -m kepric_calculate) the
+# family's surface, the bounded pin kepric-calculate>=0.2.0,<0.3 the family form; the local
+# copy (.opencode/scripts/calculate.py) REMOVED at this commit (the deletion the retirement's
+# own act). The row below records the retired cargo's historical rulings — the file gone, the
+# record standing.
 ".opencode/scripts/calculate.py" = ["CPY001", "EXE001", "D401", "D403", "D103", "T201", "PYI041", "PLR2004", "PLR0911", "PLR0915", "PIE808", "TC003", "TC006", "S311"]
 
 # RULING (Q-CALC-EXPANSION, ruled 2026-11-25; the KAT is prioritree's test file — the
@@ -254,7 +271,18 @@ select = ["ALL"]
 # the seed IS the input, the permutation stdlib-reproducible, never a cryptographic
 # surface; the acceptance.py/budget_curve.py S311 precedent re-carried at the fixture
 # tier). The ignores ARE the rulings, named.
-"tests/test_calculate_expansion_kat.py" = ["S603", "S311"]
+# RULING (the consumption sitting, hikari → prioritree, 2026-11-30, Q-CONSUMPTION — the KAT
+# re-synced verbatim from hikari's converged tree at 0.2.0's re-baseline: 513 lines, 101 rows,
+# the module-form _fire [sys.executable, "-m", "kepric_calculate", *argv]): the fork-free law
+# held — the KAT's bytes hikari's, never edited, never an in-file noqa; this tree's ruff
+# select=["ALL"] is stricter than hikari's subset — the re-baselined rows trip 15 style classes
+# hikari's config does not select (CPY001 x1 the missing copyright notice — the class the retired
+# calculate.py row carried for the same hikari-cargo reason; D401 x3 hikari's docstring mood;
+# D403 x10 the op-name capitalizations — hikari's style; COM812 x1 the trailing comma — jikko's
+# Act-3/4 read, the findings verbatim at the consumption/kat-channel packet): the per-file-ignore
+# the KAT's ONLY adaptation surface (hikari's own instruction, Act 3), the named classes added,
+# the ruling recorded. The ignores ARE the rulings, named.
+"tests/test_calculate_expansion_kat.py" = ["S603", "S311", "CPY001", "D401", "D403", "COM812"]
 
 # RULING (the voter-session spec §4, G-VOTERSESSIONSPEC-BRIEF approved 2026-11-26): S603 — the
 # strength-check arc's subprocess.run IS the no-shell law's own form (sys.executable + "-c" +

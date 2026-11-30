@@ -1,18 +1,24 @@
-# Copyright (C) 2026 Mark Losey. All rights reserved.
 """The G-engine's KAT — the calculate-expansion effort's first seed.
 
 The verification seat's composed battery (packet build/engine-verification,
-the G-ENGINE second eyes, kensho, 2026-11-25): the complete engine (30 ops,
-scripts/calculate.py at the tool-ambiguity-reduction worktree) fired LIVE —
+the G-ENGINE second eyes, kensho, 2026-11-25): the complete engine (30 ops)
+fired LIVE —
 every case banked at the known-ask specs' section-2 validation lists (the
 2026-11-24-calculate-expansion store: build/engine-ask-a.md, -b.md, -c.md,
 -d.md, -e.md + engine-exp-residue.md), plus the floor row (ruff + pyright
 zero-and-zero, fired from this battery — the kensho pack carries no lint
 tool).
+RE-BASELINED AT THE CONSUMPTION (Q-CONSUMPTION, ruled 2026-11-29): the
+derived copy retired at the switch — the battery fires the INSTALLED
+kepric-calculate module (python -m kepric_calculate, 0.2.0 from PyPI),
+the engine's canonical home the kepric-calculate tree; the p=0.5
+byte-pins hold unchanged (the provable doubling-equality — the
+qualifying set at p=0.5 is exactly the mirror pair); the +1 pre-gate
+row banks the 0.2.0 door (the n <= 10000 compute-cost ceiling).
 
 THE FORM (the S603 fixed-argv subprocess battery, the U-5 seat-composed
 precedent): every row fires the engine as a subprocess — subprocess.run over
-[sys.executable, the engine path, the op, the --flag=value argv] — and
+[sys.executable, -m kepric_calculate, the op, the --flag=value argv] — and
 asserts stdout BYTES. The positive rows build the expected trace line by
 json.dumps of the expected {"op","args","result"} object, reproducing the
 engine's exact bytes (the compact shape, the raw flag values as sent, the
@@ -20,11 +26,13 @@ int coercion at result — 4, never 4.0); the refusal rows pin the doctrine
 shape (exit 1, stdout byte-empty, REFUSED / Expected / Found / Next-action
 on stderr — never a traceback).
 
-THE HONEST BOUNDARY (FR-MEM-0488): the wrapper channel (the calculate tool
-at the seat) serves main's stale engine — this battery's subprocess fire IS
-the live proof; the wrapper-channel re-fire rides the post-restart
-corollary. The battery channel's sandbox law inherits (the engine is a
-pure query; the lake never touched).
+THE HONEST BOUNDARY (FR-MEM-0488, re-truthed at the consumption): the
+wrapper channel (the calculate tool at the seat) binds at the harness
+restart — the post-land restart serves the installed 0.2.0 module; this
+battery's subprocess fire is the live proof at the module lane; the
+wrapper-channel re-fire rides the post-restart corollary. The battery
+channel's sandbox law inherits (the engine is a pure query; the lake never
+touched).
 
 THE PLATFORM LAW (FR-MEM-0501, the battery's first fire): the
 libm-derived bytes (math.erf's CDF, the inv_cdf refinement, math.lgamma)
@@ -55,16 +63,20 @@ from typing import Any
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = ROOT / ".opencode" / "scripts" / "calculate.py"
 
 
 def _fire(*argv: str) -> subprocess.CompletedProcess[bytes]:
-    """Fire the S603 fixed-argv subprocess — [sys.executable, the engine path, the op, the flags]."""
-    return subprocess.run([sys.executable, str(ENGINE), *argv], capture_output=True, check=False)
+    """The S603 fixed-argv fire — [sys.executable, -m, the module, the op, the flags].
+
+    The consumption re-point (Q-CONSUMPTION, ruled 2026-11-29): the derived
+    copy retired at the switch — the installed kepric-calculate module is
+    the surface (their test_kat.py the model; cwd-independent).
+    """
+    return subprocess.run([sys.executable, "-m", "kepric_calculate", *argv], capture_output=True, check=False)
 
 
 def _assert_trace(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
-    """Assert the positive row — stdout is the trace line, byte-asserted.
+    """The positive row — stdout is the trace line, byte-asserted.
 
     The expected object json.dumps to the exact engine bytes: the compact
     {"op","args","result"} shape, the raw flag values as sent, the int
@@ -77,7 +89,7 @@ def _assert_trace(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
 
 
 def _assert_refused(argv: tuple[str, ...], *signatures: str) -> None:
-    """Assert the refusal row — exit 1, stdout byte-empty, the ThreePart block, never a traceback."""
+    """The refusal row — exit 1, stdout byte-empty, the ThreePart block, never a traceback."""
     proc = _fire(*argv)
     assert proc.returncode == 1, (argv, proc.stdout, proc.stderr)
     assert proc.stdout == b"", (argv, proc.stdout)
@@ -217,6 +229,11 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
         ("binom-test", "--k=1000", "--n=2000", "--p=0.3", "--sided=two"),
         ("overflow float64 at general p", "log-space lane"),
     ),
+    # the 0.2.0 door (their test_kat.py the model; the p=0.5 exact lane's n <= 10000 pre-gate)
+    (
+        ("binom-test", "--k=0", "--n=10001", "--p=0.5", "--sided=one"),
+        ("compute-cost ceiling", "log-combination", "normal-cdf"),
+    ),
     (("binom-test", "--k=12", "--n=22", "--p=0.5", "--sided=bogus"), ("outside the legal vocabulary",)),
     (("binom-test", "--k=12", "--n=22", "--p=1.5", "--sided=two"), ("outside the binomial domain",)),
     (("binom-test", "--k=-1", "--n=22", "--p=0.5", "--sided=two"), ("outside the binomial domain",)),
@@ -241,6 +258,17 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
         ),
     ),
     (("shuffle", "--values=[]", "--seed=1"), ("an empty array",)),
+    # THE EMISSION-CAP CURE (the standing ask, amendment 19; kepric-calculate's
+    # security receipts): the doctrine block at the big-integer boundary, never
+    # a traceback — the pre-gate's door, the belt's OverflowError arm, the band
+    # row, the wall's far side.
+    (("factorial", "--n=2000"), ("past the 4300-digit emission cap", "log-space lane")),
+    (("power", "--a=10", "--b=10000"), ("past the 4300-digit emission cap",)),
+    (("factorial", "--n=9223372036854775808"), ("past the 4300-digit emission cap",)),
+    (("power", "--a=1e10", "--b=400"), ("the representable emission range",)),
+    (("combination", "--n=100000", "--k=50000"), ("past the 4300-digit emission cap", "log-space lane")),
+    (("power", "--a=2", "--b=14285"), ("past the 4300-digit emission cap",)),
+    (("power", "--a=10", "--b=4300"), ("Exceeds the limit (4300 digits)", "log-space lane")),
 ]
 
 
@@ -281,7 +309,7 @@ def test_the_refusal_domains(argv: tuple[str, ...], signatures: tuple[str, ...])
 
 
 def test_wilson_pair_form_and_derivation() -> None:
-    """Wilson 12 22 1.96 — the [lo, hi] pair; the derivation restated, the bytes pinned here."""
+    """wilson 12 22 1.96 — the [lo, hi] pair; the derivation restated, the bytes pinned here."""
     phat = 12 / 22
     z = 1.96
     d = 1 + z * z / 22
@@ -346,7 +374,7 @@ def test_log_factorial_derived() -> None:
 
 
 def test_chisquare_pair_form() -> None:
-    """Chisquare [14,8] vs [11,11] — the [statistic, df] pair (18/11, df 1)."""
+    """chisquare [14,8] vs [11,11] — the [statistic, df] pair (18/11, df 1)."""
     expected_statistic = sum((o - e) ** 2 / e for o, e in zip([14, 8], [11, 11], strict=True))
     _assert_trace(
         ("chisquare", "--observed=[14,8]", "--expected=[11,11]"),
@@ -355,11 +383,11 @@ def test_chisquare_pair_form() -> None:
 
 
 def test_shuffle_permutation_and_determinism() -> None:
-    """Shuffle [1,2,3] seed=42 — the deterministic permutation + the IDENTICAL RE-RUN."""
+    """shuffle [1,2,3] seed=42 — the deterministic permutation + the IDENTICAL RE-RUN."""
     expected_permutation = [1, 2, 3]
     random.Random(42).shuffle(expected_permutation)
     expected_line = json.dumps(
-        {"op": "shuffle", "args": {"values": "[1,2,3]", "seed": "42"}, "result": expected_permutation},
+        {"op": "shuffle", "args": {"values": "[1,2,3]", "seed": "42"}, "result": expected_permutation}
     )
     first = _fire("shuffle", "--values=[1,2,3]", "--seed=42")
     assert first.returncode == 0, first.stderr
@@ -378,7 +406,7 @@ def test_derive_seed_blake2b_form() -> None:
 
 
 def test_the_exp_residue_three_part_refusal_never_a_traceback() -> None:
-    """Exp 1000 — the ruled unrepresentable refusal (FR-MEM-0496's cure), never a traceback."""
+    """exp 1000 — the ruled unrepresentable refusal (FR-MEM-0496's cure), never a traceback."""
     _assert_refused(
         ("exp", "--a=1000"),
         "e^a overflows float64 (the representable range)",
@@ -392,12 +420,14 @@ def test_the_floor_ruff_and_pyright_zero_and_zero() -> None:
     The kensho pack carries no lint tool (FR-MEM-0434's class), so the floor
     rides the same fixed-argv subprocess form: ruff check under the worktree's
     [tool.ruff] config; pyright --outputjson with the filesAnalyzed guard
-    (the 0-files false-clean class, RN-TLDH-05) at the engine and this file.
+    (the 0-files false-clean class, RN-TLDH-05) at this file (battery-only —
+    the engine retired at the switch; the module's interior is the
+    canonical tree's own quality surface).
     """
     battery = Path(__file__).resolve()
     ruff = shutil.which("ruff") or str(Path(sys.executable).parent / "ruff")
     linted = subprocess.run(
-        [ruff, "check", str(ENGINE), str(battery)],
+        [ruff, "check", str(battery)],
         capture_output=True,
         check=False,
         cwd=str(ROOT),
@@ -405,7 +435,7 @@ def test_the_floor_ruff_and_pyright_zero_and_zero() -> None:
     assert linted.returncode == 0, (linted.stdout + linted.stderr).decode("utf-8")
     pyright = shutil.which("pyright") or str(Path(sys.executable).parent / "pyright")
     typed = subprocess.run(
-        [pyright, "--outputjson", ".opencode/scripts/calculate.py", "tests/test_calculate_expansion_kat.py"],
+        [pyright, "--outputjson", "tests/test_calculate_expansion_kat.py"],
         capture_output=True,
         check=False,
         cwd=str(ROOT),
@@ -418,3 +448,66 @@ def test_the_floor_ruff_and_pyright_zero_and_zero() -> None:
     assert summary["errorCount"] == 0, typed.stdout
     assert summary["warningCount"] == 0, typed.stdout
     assert summary["informationCount"] == 0, typed.stdout
+
+
+def test_the_wall_positive_at_cap() -> None:
+    """power 2^14284 — the wall's positive: the maximal legal emission (4300 digits)."""
+    _assert_trace(
+        ("power", "--a=2", "--b=14284"),
+        {"op": "power", "args": {"a": "2", "b": "14284"}, "result": 2**14284},
+    )
+
+
+def test_the_sum_catch() -> None:
+    """sum [5*10^4299 x2] — the emission catch (the values-carried lane's only guard)."""
+    _assert_refused(
+        ("sum", "--values=" + json.dumps([5 * 10**4299, 5 * 10**4299])),
+        "Exceeds the limit (4300 digits)",
+    )
+
+
+def test_the_json_parse_door() -> None:
+    """sum with a 4302-digit literal — the parse door (the cap inside json.loads)."""
+    _assert_refused(
+        ("sum", "--values=[" + "1" + "0" * 4301 + "]"),
+        "value has 4302 digits",
+    )
+
+
+def test_the_scalar_parse_door() -> None:
+    """factorial at a 4301-digit literal — the int(text) door (the interpreter-wide cap)."""
+    _assert_refused(
+        ("factorial", "--n=" + "1" + "0" * 4300),
+        "Exceeds the limit (4300 digits)",
+    )
+
+
+def test_the_safe_depth_nest() -> None:
+    """sum at a 100-deep nest — the element-type refusal, refused-clean on the whole matrix."""
+    _assert_refused(
+        ("sum", "--values=" + "[" * 100 + "1" + "]" * 100),
+        "carries a non-number element",
+    )
+
+
+def test_the_deep_nest_catch() -> None:
+    """sum at a 5000-deep nest — the union assertion (FR-MEM-0501): never a traceback.
+
+    Past the floor versions' C-scanner recursion counter with 5x margin: the
+    Found serves either arm (the element-type refusal where the parse completes
+    on this platform; the nesting-bound doctrine where RecursionError fires) —
+    the union holds at ANY matrix bound, never a pinned depth.
+    """
+    argv = ("sum", "--values=" + "[" * 5000 + "1" + "]" * 5000)
+    proc = _fire(*argv)
+    assert proc.returncode == 1, (argv, proc.stdout, proc.stderr)
+    assert proc.stdout == b"", (argv, proc.stdout)
+    text = proc.stderr.decode("utf-8")
+    assert text.startswith("REFUSED\n"), (argv, text)
+    assert "\nExpected: " in text, (argv, text)
+    assert "\nFound: " in text, (argv, text)
+    assert "\nNext-action: " in text, (argv, text)
+    assert "Traceback" not in text, (argv, text)
+    assert ("carries a non-number element" in text) or (
+        "values parseable within the engine's nesting bound" in text
+    ), text

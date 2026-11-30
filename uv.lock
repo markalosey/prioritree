@@ -776,6 +776,15 @@ wheels = [
 ]
 
 [[package]]
+name = "kepric-calculate"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/9c/646f8370eba44021310b1674dd9cd7353c1e5323703d01aaff7523669624/kepric_calculate-0.2.0.tar.gz", hash = "sha256:1707a06f4965b14ef22e8b2c6f36ad488ebf09ed42c37fe2d0e0bc007c3bead3", size = 50846, upload-time = "2026-11-29T16:02:13.761Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/9a/ada03dc187a02a2c007aa1d6ee3270f21764ddb19a9add993b83c67a9da1/kepric_calculate-0.2.0-py3-none-any.whl", hash = "sha256:1e53cf79353d5cf8311065f146c757e470babe869ee1d2e12e33d95e5965b41c", size = 35448, upload-time = "2026-11-29T16:02:12.742Z" },
+]
+
+[[package]]
 name = "markdown-it-py"
 version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1025,6 +1034,7 @@ dependencies = [
     { name = "httpx2" },
     { name = "itsdangerous" },
     { name = "jinja2" },
+    { name = "kepric-calculate" },
     { name = "ouncemcp" },
     { name = "python-multipart" },
     { name = "uvicorn", extra = ["standard"] },
@@ -1043,6 +1053,7 @@ requires-dist = [
     { name = "httpx2", specifier = ">=2.16.2" },
     { name = "itsdangerous", specifier = ">=2.2.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
+    { name = "kepric-calculate", specifier = ">=0.2.0,<0.3" },
     { name = "ouncemcp", specifier = "==1.0.0rc3" },
     { name = "python-multipart", specifier = ">=0.0.34" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
