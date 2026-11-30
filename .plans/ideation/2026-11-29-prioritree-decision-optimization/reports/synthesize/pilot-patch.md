@@ -1,7 +1,7 @@
 <!-- regen: uv run python scripts/generation/kumi_views.py -->
 # Packet Report — synthesize/pilot-patch
 
-**Route:** prioritree-decision-optimization (executing) | **Events:** 29 | **Reports:** 28
+**Route:** prioritree-decision-optimization (executing) | **Events:** 34 | **Reports:** 33
 
 ## The packet's chain (ledger order)
 
@@ -36,6 +36,11 @@
 | 27 | report | togo | 2026-11-30T17:29:25Z |
 | 28 | report | togo | 2026-11-30T17:39:30Z |
 | 29 | report | togo | 2026-11-30T17:47:01Z |
+| 30 | report | togo | 2026-11-30T19:09:26Z |
+| 31 | report | togo | 2026-11-30T19:14:21Z |
+| 32 | report | togo | 2026-11-30T19:43:48Z |
+| 33 | report | togo | 2026-11-30T19:49:40Z |
+| 34 | report | togo | 2026-11-30T20:00:09Z |
 ## Reported by togo — 2026-11-29T21:01:21Z
 
 THE PILOT-LEG-1 PATCH — THE BLOCKED STATE REPORTED HONESTLY (togo; packet synthesize/pilot-patch; route prioritree-decision-optimization; 2026-11-29). THE GOAL'S STATE: NOT LANDED — the patch file .junro/evidence/Q-decision-optimization/pilot-leg1.patch does not exist on disk, and no two line counts are claimed. THE CAUSE, at this seat's own routing: the dispatch's ask names "your patch tool" and the tree's law names "Patch is the one mutation verb", but THIS SEAT'S (togo/統合) callable surface carries NO mutation verb — the routed tools are calculate, friction, glob, grep, junro (packet report), read, test; edit and write are denied by the scaffold and no patch instrument is attached. The gap recorded at the friction ledger (tool-usage, high, immediate-detectability — the handle minted this same session). THE GROUND READ WHOLE, held: the brief (reports/synthesize/pilot.md §1 the derivation module + §5 the first 7 arcs), the design synthesis (decision-design.md §§1-6, 9), the three design legs, and the cited bytes (scheduler.py:75-106 derive_seed's blake2b/8-byte form; tally.py:160-190 the exclusion-set E walk + _count_votes; votes.py:40-60 the record's shape and the class vocabulary; session.py:236-296 the census-aware walk; run_store.py:617-628 the six-key line; policy.py:69-89; the tests' idiom at test_refusal_record.py and test_scheduler.py) — every input the diff needs is in hand; the missing instrument is the WRITE, never the design. THE HONEST FORM: a claim of the two line counts without the file on disk would violate the tree's own law ("No claim without evidence on disk — the report describes, the tree is the truth") — the refusal is the report. THE NEXT-ACTION NAMED: re-dispatch the patch's authoring to a seat carrying the patch/write verb (jikko, the build seat — the brief's own close: "the build jikko's"), with this packet's read-back as the ready input list; the brief at reports/synthesize/pilot.md remains the implementer's whole ground, §1(a)-(e) the algorithm spine whole. THE INVARIANT HELD: silence was not returned; this report is the legitimate completion — "not started" stated at the evidence home's own truth. — togo (統合), the integration seat, read-only by design.
@@ -3859,3 +3864,289 @@ PIECE 17 [LEG 2]: the register's opt-in knob at the three surfaces
 ```
 
 THE SEED'S RULING (pilot.md §2, the brief's shape deciding the dispatch's open question): the seed is AUTO-MINTED, never required — "seed the reserved seam's resolved value — derive_seed(run_id) minted at register, written ONCE"; the brief's CLI knob list carries no --seed, and the pilot's own run registers with the knob alone. The surfaces cannot mint it (the door's run_id unknown pre-register; re-derivation refused at every tier), so the mint lands at the register act's one place the run_id is in hand before the single write — Persist.register — with the ABSENT-KEY form as the mint's signal (the landed door's dict[str, int | str] contract held whole, no None values ever in flight; the written line always carries the concrete int the load pre-pass demands). The --seed knob at every surface is the caller's override; the seam's widening (Serialize.register) is the shared throat both wire surfaces' pass-through physically rides.
+## Reported by togo — 2026-11-30T19:09:26Z
+
+PIECE 20 [LEG 3]: the run store's 2 arcs — the key's grammar refusal, the six-key back-compat
+
+```diff
+--- a/tests/test_run_store.py
++++ b/tests/test_run_store.py
+@@ -329,3 +329,62 @@
+     with pytest.raises(StoreRefusedError) as info:
+         Persist.load(store_home, store.run_id)
+     assert "presentation_order" in str(info.value)
++
++
++def test_manifest_seventh_key_grammar(tmp_path: Path) -> None:
++    """A malformed ask_policy on the manifest line refuses at load — the grammar ThreePart-shaped.
++
++    The wrong kind, the s below 1, the mistyped member — each hand-written policy
++    refusing with the grammar named (expected), the line named (found), the repair (next).
++    """
++    store_home = tmp_path / "runs"
++    store = _register(store_home)
++    run_file = store_home / f"{store.run_id}.jsonl"
++    entries = [json.loads(line) for line in run_file.read_text().splitlines()]
++    # The malformed policies — hand-written onto the manifest line (the register never wrote them).
++    malformed = [
++        # The wrong kind — the legal kind named in the expected.
++        ({"kind": "full-enumeration", "s": 10, "seed": 1}, "binary-insertion-spine"),
++        # The s below 1 — the floor named in the expected.
++        ({"kind": "binary-insertion-spine", "s": 0, "seed": 1}, "int >= 1"),
++        # The mistyped member — the seed a string, the integer grammar named.
++        ({"kind": "binary-insertion-spine", "s": 10, "seed": "1"}, "JSON integer"),
++    ]
++    for policy, grammar in malformed:
++        entries[0]["ask_policy"] = policy
++        run_file.write_text("".join(json.dumps(entry, sort_keys=True) + "\n" for entry in entries))
++        with pytest.raises(StoreRefusedError) as info:
++            Persist.load(store_home, store.run_id)
++        message = str(info.value)
++        # The three-part refusal — expected, found, next — the manifest line named in the found.
++        assert "expected:" in message
++        assert "found:" in message
++        assert "next:" in message
++        assert "line 1" in message
++        assert grammar in message
++
++
++def test_backcompat_six_key_legacy(tmp_path: Path) -> None:
++    """A legacy six-key manifest (no ask_policy) loads the run whole — the additive law's proof.
++
++    The register knob absent means the line carries no key; the load replays
++    the legacy full schedule byte-identically.
++    """
++    store_home = tmp_path / "runs"
++    store = _register(store_home)
++    store.cast(("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
++    store.cast(("a", "b"), "prefer-a", comparator_id="y", comparator_class="llm")
++    run_file = store_home / f"{store.run_id}.jsonl"
++    entries = [json.loads(line) for line in run_file.read_text().splitlines()]
++    # The register knob ABSENT — the manifest line carries no key: the six-key legacy form, the honest default.
++    assert "ask_policy" not in entries[0]
++    before = store.census()
++    reloaded = Persist.load(store_home, store.run_id)
++    after = reloaded.census()
++    # The round trip byte-identical — the maps and every clock-free cast field, the absent key never a divergence.
++    assert after.per_pair_counts == before.per_pair_counts
++    assert after.per_item_counts == before.per_item_counts
++    for pre, post in zip(before.vote_log, after.vote_log, strict=True):
++        assert _clock_free(post) == _clock_free(pre)
++    # The legacy behavior — the full C(3,2) enumeration's next open pair served.
++    assert reloaded.serve() == ("a", "c", 0)
+```
+## Reported by togo — 2026-11-30T19:14:21Z
+
+PIECE 19 [LEG 3]: the session's 2 arcs — the DONE's WITH form, the spine-order walk
+
+```diff
+--- a/tests/test_session.py
++++ b/tests/test_session.py
+@@ -260,3 +260,57 @@
+     assert record.pair == _AB_PAIR
+     assert record.winner == "prefer-b"
+     assert record.presentation_order == "swapped"
++
++
++def test_done_signal_rescoped_string() -> None:
++    """The spine-policy DONE's expected carries the WITH form — the derived counted set, never the queue's length."""
++    session = _session()
++    run_id, _manifest, _count = session.register_run(
++        [("a", "one"), ("b", "two"), ("c", "three"), ("d", "four")],
++        operator=_declaration(),
++        quorum=1,
++        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
++    )
++    # The spine's four asked pairs as the walk serves them (the prefer-a
++    # stream settles the chain a > b > c > d); the fifth counted pair is
++    # the s=1 verify-sample drawn from the closure-licensed skips.
++    for pair in (("a", "b"), ("b", "c"), ("b", "d"), ("c", "d")):
++        assert session.next_pair(run_id) == (pair[0], pair[1], 0)
++        session.cast_vote(run_id, pair, "prefer-a", comparator_id="x", comparator_class="human")
++        session.cast_vote(run_id, pair, "prefer-a", comparator_id="x", comparator_class="llm")
++    with pytest.raises(ExhaustedQueue) as exc_info:
++        session.next_pair(run_id)
++    assert exc_info.value.expected == (
++        "all 5 counted pairs (the spine's asked pairs WITH the verify-samples) at quorum k=1 AND "
++        "corroborated (>=1 human AND >=1 llm per pair); the licensed skips waived at the floor's "
++        "per-pair law, audited at the s-sample"
++    )
++    # The WITH form's proof: 8 votes over the 4 spine-asked pairs — the 5th
++    # counted pair (the verify-sample) never asked, the waived skip never served.
++    assert len(session.read_vote_state(run_id).vote_log) == 8
++
++
++def test_serve_walk_spine_order() -> None:
++    """The spine-policy walk serves the derivation's ask_order — the spine's probes, never the id-sorted schedule."""
++    session = _session()
++    run_id, _manifest, _count = session.register_run(
++        [("a", "one"), ("b", "two"), ("c", "three"), ("d", "four")],
++        operator=_declaration(),
++        quorum=1,
++        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 11},
++    )
++    # The ties hold every probe's verdict None, so the derivation's ask_order
++    # stays fixed across calls — the served sequence IS the spine's probe
++    # order: ("a", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "d").
++    for pair in (("a", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "d")):
++        assert session.next_pair(run_id) == (pair[0], pair[1], 0)
++        # The census-aware pick preserved at the spine's head: the human-only
++        # cast leaves the pair at raw quorum yet UNCORROBORATED — re-served.
++        session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="human")
++        assert session.next_pair(run_id) == (pair[0], pair[1], 1)
++        session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="llm")
++    with pytest.raises(ExhaustedQueue):
++        session.next_pair(run_id)
++    # Never the id-sorted full schedule: its third pair ("a", "d") is never
++    # served — closure-licensed, drawn as the s=1 verify-sample, zero votes.
++    assert session.read_vote_state(run_id).per_pair_counts[Pair(item_a="a", item_b="d")] == 0
+```
+## Reported by togo — 2026-11-30T19:43:48Z
+
+PIECE 18 [LEG 3]: the tally arc 1 of 3 — the dressed license caught
+
+```diff
+--- a/tests/test_tally.py
++++ b/tests/test_tally.py
+@@ -563,3 +563,33 @@
+     assert result.per_item_wins == {"a": 1, "b": 1}
+     assert result.per_item_losses == {"a": 1, "b": 1}
+     assert result.coverage.done is True
++
++
++def test_validator_catches_dressed_license() -> None:
++    """A closure-licensed pair the counted graph cannot path — the validator's refusal, the pair named."""
++    manifest = dataclasses.replace(
++        _manifest(["a", "b", "c", "d", "e", "f", "g", "h"]),
++        ask_policy={"kind": "binary-insertion-spine", "s": 10, "seed": 11},
++    )
++    # The spine's eleven probe votes settle the chain a > b > c > d > h > e > f > g
++    # — h placed left of e by the deterministic tie law (its last two probes
++    # unvoted), so h carries no counted edge out while the never-asked pair
++    # (g, h) survives the seed-11 draw closure-licensed: a dressed license.
++    votes = (
++        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
++        _vote("VOTE-0002", _BC_PAIR, PREFER_A),
++        _vote("VOTE-0003", _BD_PAIR, PREFER_A),
++        _vote("VOTE-0004", _CD_PAIR, PREFER_A),
++        _vote("VOTE-0005", Pair(item_a="c", item_b="e"), PREFER_A),
++        _vote("VOTE-0006", Pair(item_a="d", item_b="e"), PREFER_A),
++        _vote("VOTE-0007", Pair(item_a="c", item_b="f"), PREFER_A),
++        _vote("VOTE-0008", Pair(item_a="e", item_b="f"), PREFER_A),
++        _vote("VOTE-0009", Pair(item_a="d", item_b="g"), PREFER_A),
++        _vote("VOTE-0010", Pair(item_a="f", item_b="g"), PREFER_A),
++        _vote("VOTE-0011", Pair(item_a="d", item_b="h"), PREFER_A),
++    )
++    with pytest.raises(TallyRefusedError) as exc_info:
++        tally_votes(manifest, votes)
++    assert exc_info.value.expected == "every closure-licensed pair pathed in the counted graph"
++    assert exc_info.value.found == "dressed licenses (unpathed): (g, h)"
++    assert exc_info.value.next_action == "a validator failure is a derivation bug — never cured by voting"
+```
+## Reported by togo — 2026-11-30T19:49:40Z
+
+PIECE 18b [LEG 3]: the tally arc 2 of 3 — the served ⊆ declared invariant (the arc's one appending hunk at the file's true bytes — 565 lines, arc 1 not yet landed on the disk, the read the evidence — riding with the import hunk the arc's symbols owe the file's top: no AskPolicy/derive/served_subset_declared/schedule_pairs import exists today, the arc NameError-dead without it, PIECE 12/15's import-hunk precedent, the +1 shift carried into the arc hunk's new-side start per PIECE 15's form; the construction honest to the empty log's true spine — every probe reads None, the tie law places each new item LEFT, the chain settles reverse-sorted at 8 asks over the 5 ids, ("a", "d") and ("a", "e") the never-probed closure-licensed skips, one drawn at the s=1 sample, the re-asks empty at no counted verdict to contradict — the invariant asserted True with its asked/re-asked halves decomposed against schedule_pairs' universe, the coverage asserted exact: the classes' keys = the declared universe, the three ruled kinds alone).
+
+```diff
+--- a/tests/test_tally.py
++++ b/tests/test_tally.py
+@@ -18,2 +18,3 @@
++from prioritree.derivation import AskPolicy, derive, served_subset_declared
+ from prioritree.registry import ItemRow, OperatorDeclaration, RunManifest
+-from prioritree.scheduler import Pair
++from prioritree.scheduler import Pair, schedule_pairs
+@@ -563,3 +564,30 @@
+     assert result.per_item_wins == {"a": 1, "b": 1}
+     assert result.per_item_losses == {"a": 1, "b": 1}
+     assert result.coverage.done is True
++
++
++def test_served_subset_declared_invariant() -> None:
++    """The derived schedule's served pairs sit inside the declared universe — the classes covering it exactly."""
++    ids = frozenset({"a", "b", "c", "d", "e"})
++    policy = AskPolicy(
++        kind="binary-insertion-spine",
++        s=1,
++        seed=7,
++        manifest_order=("a", "b", "c", "d", "e"),
++    )
++    # The empty log's honest spine (the pure function needs no run): every probe
++    # reads None — the tie law places each new item LEFT, the chain settles
++    # reverse-sorted at 8 probes asked, the never-probed ("a", "d") and ("a", "e")
++    # closure-licensed with one drawn into the s=1 verify-sample, the re-asks
++    # empty (no counted verdict to contradict).
++    vote_log: list[dict[str, object]] = []
++    schedule = derive(ids, 7, policy, vote_log)
++    declared = {(scheduled.item_a, scheduled.item_b) for scheduled in schedule_pairs(ids)}
++    # The invariant: every asked and re-asked pair inside schedule_pairs' universe.
++    assert served_subset_declared(schedule, ids) is True
++    assert set(schedule.ask_order) <= declared
++    assert set(schedule.re_asks) <= declared
++    # The coverage: the counted + closure-licensed + verify-sampled classes ARE the
++    # declared universe exactly — no pair unclassed, no classed pair outside.
++    assert set(schedule.license_classes) == declared
++    assert set(schedule.license_classes.values()) <= {"counted", "closure-licensed", "verify-sampled"}
+```
+## Reported by togo — 2026-11-30T20:00:09Z
+
+PIECE 18c [LEG 3]: the tally arc 3 of 3 — the re-scoped universe + legacy byte-identity
+
+```diff
+--- a/tests/test_tally.py
++++ b/tests/test_tally.py
+@@ -621,3 +621,54 @@
+     assert exc_info.value.expected == "every closure-licensed pair pathed in the counted graph"
+     assert exc_info.value.found == "dressed licenses (unpathed): (g, h)"
+     assert exc_info.value.next_action == "a validator failure is a derivation bug — never cured by voting"
++
++
++def test_gate_rescoped_universe() -> None:
++    """The policy-keyed gate passes at the spine-sampled universe; the legacy emission the pre-pilot whole."""
++    spine_manifest = dataclasses.replace(
++        _manifest(["a", "b", "c", "d"]),
++        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
++    )
++    # The spine's four asks (the prefer-a stream settles the chain a > b > c > d)
++    # plus the seed-7 s=1 draw's verify-sample (a, c) — the remaining licensed
++    # skip (a, d) WAIVED at the gate's demand, never voted: ten votes, both
++    # classes on every counted pair, the tally whole at the reduced coverage.
++    spine_votes = (
++        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
++        _vote("VOTE-0002", _AB_PAIR, PREFER_A, comparator_class="llm"),
++        _vote("VOTE-0003", _BC_PAIR, PREFER_A),
++        _vote("VOTE-0004", _BC_PAIR, PREFER_A, comparator_class="llm"),
++        _vote("VOTE-0005", _BD_PAIR, PREFER_A),
++        _vote("VOTE-0006", _BD_PAIR, PREFER_A, comparator_class="llm"),
++        _vote("VOTE-0007", _CD_PAIR, PREFER_A),
++        _vote("VOTE-0008", _CD_PAIR, PREFER_A, comparator_class="llm"),
++        _vote("VOTE-0009", _AC_PAIR, PREFER_A),
++        _vote("VOTE-0010", _AC_PAIR, PREFER_A, comparator_class="llm"),
++    )
++    spine = tally_votes(spine_manifest, spine_votes)
++    assert spine.coverage_form == "spine-sampled-v1"
++    assert spine.coverage.done is True
++    assert spine.ranked_groups == (("a",), ("b",), ("c",), ("d",))
++    assert spine.per_item_wins == {"a": 4, "b": 4, "c": 2, "d": 0}
++    assert spine.per_item_losses == {"a": 0, "b": 2, "c": 4, "d": 4}
++    # The re-scoped universe at the datum: the five demanded pairs counted,
++    # the waived (a, d) ABSENT from the coverage's own maps.
++    assert spine.coverage.pair_counts == {_AB_PAIR: 2, _AC_PAIR: 2, _BC_PAIR: 2, _BD_PAIR: 2, _CD_PAIR: 2}
++    assert set(spine.coverage.pair_class_counts) == {"a|b", "a|c", "b|c", "b|d", "c|d"}
++    legacy = tally_votes(_manifest(["a", "b", "c", "d"]), _perfect_order_votes())
++    # The additive law's proof at the emission: the six-key run's whole the
++    # pre-pilot known answer byte-identical — the full schedule's twelve votes,
++    # every pre-pilot field unchanged, "full-v1" the lone new byte.
++    assert legacy.coverage_form == "full-v1"
++    assert legacy.ranked_groups == (("a",), ("b",), ("c",), ("d",))
++    assert legacy.per_item_wins == {"a": 6, "b": 4, "c": 2, "d": 0}
++    assert legacy.per_item_losses == {"a": 0, "b": 2, "c": 4, "d": 6}
++    assert legacy.algorithm_version == TALLY_ALGORITHM
++    assert legacy.coverage.pair_counts == {
++        _AB_PAIR: 2,
++        _AC_PAIR: 2,
++        _AD_PAIR: 2,
++        _BC_PAIR: 2,
++        _BD_PAIR: 2,
++        _CD_PAIR: 2,
++    }
+```

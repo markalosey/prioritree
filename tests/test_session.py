@@ -260,3 +260,57 @@ def test_swapped_cast_delegation_maps_canonical() -> None:
     assert record.pair == _AB_PAIR
     assert record.winner == "prefer-b"
     assert record.presentation_order == "swapped"
+
+
+def test_done_signal_rescoped_string() -> None:
+    """The spine-policy DONE's expected carries the WITH form — the derived counted set, never the queue's length."""
+    session = _session()
+    run_id, _manifest, _count = session.register_run(
+        [("a", "one"), ("b", "two"), ("c", "three"), ("d", "four")],
+        operator=_declaration(),
+        quorum=1,
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
+    )
+    # The spine's four asked pairs as the walk serves them (the prefer-a
+    # stream settles the chain a > b > c > d); the fifth counted pair is
+    # the s=1 verify-sample drawn from the closure-licensed skips.
+    for pair in (("a", "b"), ("b", "c"), ("b", "d"), ("c", "d")):
+        assert session.next_pair(run_id) == (pair[0], pair[1], 0)
+        session.cast_vote(run_id, pair, "prefer-a", comparator_id="x", comparator_class="human")
+        session.cast_vote(run_id, pair, "prefer-a", comparator_id="x", comparator_class="llm")
+    with pytest.raises(ExhaustedQueue) as exc_info:
+        session.next_pair(run_id)
+    assert exc_info.value.expected == (
+        "all 5 counted pairs (the spine's asked pairs WITH the verify-samples) at quorum k=1 AND "
+        "corroborated (>=1 human AND >=1 llm per pair); the licensed skips waived at the floor's "
+        "per-pair law, audited at the s-sample"
+    )
+    # The WITH form's proof: 8 votes over the 4 spine-asked pairs — the 5th
+    # counted pair (the verify-sample) never asked, the waived skip never served.
+    assert len(session.read_vote_state(run_id).vote_log) == 8
+
+
+def test_serve_walk_spine_order() -> None:
+    """The spine-policy walk serves the derivation's ask_order — the spine's probes, never the id-sorted schedule."""
+    session = _session()
+    run_id, _manifest, _count = session.register_run(
+        [("a", "one"), ("b", "two"), ("c", "three"), ("d", "four")],
+        operator=_declaration(),
+        quorum=1,
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 11},
+    )
+    # The ties hold every probe's verdict None, so the derivation's ask_order
+    # stays fixed across calls — the served sequence IS the spine's probe
+    # order: ("a", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "d").
+    for pair in (("a", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "d")):
+        assert session.next_pair(run_id) == (pair[0], pair[1], 0)
+        # The census-aware pick preserved at the spine's head: the human-only
+        # cast leaves the pair at raw quorum yet UNCORROBORATED — re-served.
+        session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="human")
+        assert session.next_pair(run_id) == (pair[0], pair[1], 1)
+        session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="llm")
+    with pytest.raises(ExhaustedQueue):
+        session.next_pair(run_id)
+    # Never the id-sorted full schedule: its third pair ("a", "d") is never
+    # served — closure-licensed, drawn as the s=1 verify-sample, zero votes.
+    assert session.read_vote_state(run_id).per_pair_counts[Pair(item_a="a", item_b="d")] == 0

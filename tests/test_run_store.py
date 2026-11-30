@@ -329,3 +329,62 @@ def test_presentation_field_contradictions_refused(tmp_path: Path) -> None:
     with pytest.raises(StoreRefusedError) as info:
         Persist.load(store_home, store.run_id)
     assert "presentation_order" in str(info.value)
+
+
+def test_manifest_seventh_key_grammar(tmp_path: Path) -> None:
+    """A malformed ask_policy on the manifest line refuses at load — the grammar ThreePart-shaped.
+
+    The wrong kind, the s below 1, the mistyped member — each hand-written policy
+    refusing with the grammar named (expected), the line named (found), the repair (next).
+    """
+    store_home = tmp_path / "runs"
+    store = _register(store_home)
+    run_file = store_home / f"{store.run_id}.jsonl"
+    entries = [json.loads(line) for line in run_file.read_text().splitlines()]
+    # The malformed policies — hand-written onto the manifest line (the register never wrote them).
+    malformed = [
+        # The wrong kind — the legal kind named in the expected.
+        ({"kind": "full-enumeration", "s": 10, "seed": 1}, "binary-insertion-spine"),
+        # The s below 1 — the floor named in the expected.
+        ({"kind": "binary-insertion-spine", "s": 0, "seed": 1}, "int >= 1"),
+        # The mistyped member — the seed a string, the integer grammar named.
+        ({"kind": "binary-insertion-spine", "s": 10, "seed": "1"}, "JSON integer"),
+    ]
+    for policy, grammar in malformed:
+        entries[0]["ask_policy"] = policy
+        run_file.write_text("".join(json.dumps(entry, sort_keys=True) + "\n" for entry in entries))
+        with pytest.raises(StoreRefusedError) as info:
+            Persist.load(store_home, store.run_id)
+        message = str(info.value)
+        # The three-part refusal — expected, found, next — the manifest line named in the found.
+        assert "expected:" in message
+        assert "found:" in message
+        assert "next:" in message
+        assert "line 1" in message
+        assert grammar in message
+
+
+def test_backcompat_six_key_legacy(tmp_path: Path) -> None:
+    """A legacy six-key manifest (no ask_policy) loads the run whole — the additive law's proof.
+
+    The register knob absent means the line carries no key; the load replays
+    the legacy full schedule byte-identically.
+    """
+    store_home = tmp_path / "runs"
+    store = _register(store_home)
+    store.cast(("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
+    store.cast(("a", "b"), "prefer-a", comparator_id="y", comparator_class="llm")
+    run_file = store_home / f"{store.run_id}.jsonl"
+    entries = [json.loads(line) for line in run_file.read_text().splitlines()]
+    # The register knob ABSENT — the manifest line carries no key: the six-key legacy form, the honest default.
+    assert "ask_policy" not in entries[0]
+    before = store.census()
+    reloaded = Persist.load(store_home, store.run_id)
+    after = reloaded.census()
+    # The round trip byte-identical — the maps and every clock-free cast field, the absent key never a divergence.
+    assert after.per_pair_counts == before.per_pair_counts
+    assert after.per_item_counts == before.per_item_counts
+    for pre, post in zip(before.vote_log, after.vote_log, strict=True):
+        assert _clock_free(post) == _clock_free(pre)
+    # The legacy behavior — the full C(3,2) enumeration's next open pair served.
+    assert reloaded.serve() == ("a", "c", 0)

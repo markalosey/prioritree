@@ -15,8 +15,9 @@ from collections.abc import Sequence
 
 import pytest
 
+from prioritree.derivation import AskPolicy, derive, served_subset_declared
 from prioritree.registry import ItemRow, OperatorDeclaration, RunManifest
-from prioritree.scheduler import Pair
+from prioritree.scheduler import Pair, schedule_pairs
 from prioritree.tally import PREFER_A, PREFER_B, TALLY_ALGORITHM, TIE, TallyRefusedError, tally_votes
 from prioritree.votes import VoteRecord
 
@@ -563,3 +564,111 @@ def test_presentation_order_never_read_at_the_count() -> None:
     assert result.per_item_wins == {"a": 1, "b": 1}
     assert result.per_item_losses == {"a": 1, "b": 1}
     assert result.coverage.done is True
+
+
+def test_served_subset_declared_invariant() -> None:
+    """The derived schedule's served pairs sit inside the declared universe — the classes covering it exactly."""
+    ids = frozenset({"a", "b", "c", "d", "e"})
+    policy = AskPolicy(
+        kind="binary-insertion-spine",
+        s=1,
+        seed=7,
+        manifest_order=("a", "b", "c", "d", "e"),
+    )
+    # The empty log's honest spine (the pure function needs no run): every probe
+    # reads None — the tie law places each new item LEFT, the chain settles
+    # reverse-sorted at 8 probes asked, the never-probed ("a", "d") and ("a", "e")
+    # closure-licensed with one drawn into the s=1 verify-sample, the re-asks
+    # empty (no counted verdict to contradict).
+    vote_log: list[dict[str, object]] = []
+    schedule = derive(ids, 7, policy, vote_log)
+    declared = {(scheduled.item_a, scheduled.item_b) for scheduled in schedule_pairs(ids)}
+    # The invariant: every asked and re-asked pair inside schedule_pairs' universe.
+    assert served_subset_declared(schedule, ids) is True
+    assert set(schedule.ask_order) <= declared
+    assert set(schedule.re_asks) <= declared
+    # The coverage: the counted + closure-licensed + verify-sampled classes ARE the
+    # declared universe exactly — no pair unclassed, no classed pair outside.
+    assert set(schedule.license_classes) == declared
+    assert set(schedule.license_classes.values()) <= {"counted", "closure-licensed", "verify-sampled"}
+
+
+def test_validator_catches_dressed_license() -> None:
+    """A closure-licensed pair the counted graph cannot path — the validator's refusal, the pair named."""
+    manifest = dataclasses.replace(
+        _manifest(["a", "b", "c", "d", "e", "f", "g", "h"]),
+        ask_policy={"kind": "binary-insertion-spine", "s": 10, "seed": 11},
+    )
+    # The spine's eleven probe votes settle the chain a > b > c > d > h > e > f > g
+    # — h placed left of e by the deterministic tie law (its last two probes
+    # unvoted), so h carries no counted edge out while the never-asked pair
+    # (g, h) survives the seed-11 draw closure-licensed: a dressed license.
+    votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _BC_PAIR, PREFER_A),
+        _vote("VOTE-0003", _BD_PAIR, PREFER_A),
+        _vote("VOTE-0004", _CD_PAIR, PREFER_A),
+        _vote("VOTE-0005", Pair(item_a="c", item_b="e"), PREFER_A),
+        _vote("VOTE-0006", Pair(item_a="d", item_b="e"), PREFER_A),
+        _vote("VOTE-0007", Pair(item_a="c", item_b="f"), PREFER_A),
+        _vote("VOTE-0008", Pair(item_a="e", item_b="f"), PREFER_A),
+        _vote("VOTE-0009", Pair(item_a="d", item_b="g"), PREFER_A),
+        _vote("VOTE-0010", Pair(item_a="f", item_b="g"), PREFER_A),
+        _vote("VOTE-0011", Pair(item_a="d", item_b="h"), PREFER_A),
+    )
+    with pytest.raises(TallyRefusedError) as exc_info:
+        tally_votes(manifest, votes)
+    assert exc_info.value.expected == "every closure-licensed pair pathed in the counted graph"
+    assert exc_info.value.found == "dressed licenses (unpathed): (g, h)"
+    assert exc_info.value.next_action == "a validator failure is a derivation bug — never cured by voting"
+
+
+def test_gate_rescoped_universe() -> None:
+    """The policy-keyed gate passes at the spine-sampled universe; the legacy emission the pre-pilot whole."""
+    spine_manifest = dataclasses.replace(
+        _manifest(["a", "b", "c", "d"]),
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
+    )
+    # The spine's four asks (the prefer-a stream settles the chain a > b > c > d)
+    # plus the seed-7 s=1 draw's verify-sample (a, c) — the remaining licensed
+    # skip (a, d) WAIVED at the gate's demand, never voted: ten votes, both
+    # classes on every counted pair, the tally whole at the reduced coverage.
+    spine_votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _AB_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0003", _BC_PAIR, PREFER_A),
+        _vote("VOTE-0004", _BC_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0005", _BD_PAIR, PREFER_A),
+        _vote("VOTE-0006", _BD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0007", _CD_PAIR, PREFER_A),
+        _vote("VOTE-0008", _CD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0009", _AC_PAIR, PREFER_A),
+        _vote("VOTE-0010", _AC_PAIR, PREFER_A, comparator_class="llm"),
+    )
+    spine = tally_votes(spine_manifest, spine_votes)
+    assert spine.coverage_form == "spine-sampled-v1"
+    assert spine.coverage.done is True
+    assert spine.ranked_groups == (("a",), ("b",), ("c",), ("d",))
+    assert spine.per_item_wins == {"a": 4, "b": 4, "c": 2, "d": 0}
+    assert spine.per_item_losses == {"a": 0, "b": 2, "c": 4, "d": 4}
+    # The re-scoped universe at the datum: the five demanded pairs counted,
+    # the waived (a, d) ABSENT from the coverage's own maps.
+    assert spine.coverage.pair_counts == {_AB_PAIR: 2, _AC_PAIR: 2, _BC_PAIR: 2, _BD_PAIR: 2, _CD_PAIR: 2}
+    assert set(spine.coverage.pair_class_counts) == {"a|b", "a|c", "b|c", "b|d", "c|d"}
+    legacy = tally_votes(_manifest(["a", "b", "c", "d"]), _perfect_order_votes())
+    # The additive law's proof at the emission: the six-key run's whole the
+    # pre-pilot known answer byte-identical — the full schedule's twelve votes,
+    # every pre-pilot field unchanged, "full-v1" the lone new byte.
+    assert legacy.coverage_form == "full-v1"
+    assert legacy.ranked_groups == (("a",), ("b",), ("c",), ("d",))
+    assert legacy.per_item_wins == {"a": 6, "b": 4, "c": 2, "d": 0}
+    assert legacy.per_item_losses == {"a": 0, "b": 2, "c": 4, "d": 6}
+    assert legacy.algorithm_version == TALLY_ALGORITHM
+    assert legacy.coverage.pair_counts == {
+        _AB_PAIR: 2,
+        _AC_PAIR: 2,
+        _AD_PAIR: 2,
+        _BC_PAIR: 2,
+        _BD_PAIR: 2,
+        _CD_PAIR: 2,
+    }
