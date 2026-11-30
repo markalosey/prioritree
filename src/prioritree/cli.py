@@ -60,12 +60,18 @@ FLAG_VERSION: Final[str] = "--version"
 FLAG_OPERATOR_ID: Final[str] = "--operator-id"
 FLAG_QUESTION: Final[str] = "--question"
 FLAG_QUORUM: Final[str] = "--quorum"
+FLAG_ASK_POLICY: Final[str] = "--ask-policy"
+FLAG_S: Final[str] = "--s"
 FLAG_SEED: Final[str] = "--seed"
 FLAG_NOTES: Final[str] = "--notes"
 FLAG_SUPERSEDES: Final[str] = "--supersedes"
 FLAG_SWAP: Final[str] = "--swap"
 FLAG_PRESENTATION_ORDER: Final[str] = "--presentation-order"
 FLAG_HOME: Final[str] = "--home"
+# The register knob's ask-policy tokens (pilot.md §2 — the opt-in spine):
+# the CLI's kind token and the wire's kind constant it maps to.
+ASK_POLICY_SPINE: Final[str] = "spine"
+ASK_POLICY_KIND: Final[str] = "binary-insertion-spine"
 
 # The separators: the register token's id/label split (FIRST colon — labels
 # may contain colons, ids may not, the accepted cost named) and the report
@@ -148,7 +154,9 @@ def _build_parser() -> argparse.ArgumentParser:
     AFTER-subcommand placement: argparse hands off at the subcommand token, a
     global-before flag dies after it — the footgun named, the alternative
     priced); register: items nargs="+" + --operator-id/--question required +
-    --quorum type=int default 1; next: run_id + --seed type=int default None +
+    --quorum type=int default 1 + --ask-policy default None + --s type=int
+    default 10 + --seed type=int default None (the opt-in spine knob,
+    pilot.md §2); next: run_id + --seed type=int default None +
     --swap; vote: run_id, item_a, item_b, winner, comparator_id, comparator_class
     positionals + --notes/--supersedes default None + --presentation-order
     (default canonical); state and tally: run_id.
@@ -198,6 +206,23 @@ def _build_parser() -> argparse.ArgumentParser:
         type=int,
         default=1,
         help="votes per pair; coverage = quorum AND corroboration (>=1 human AND >=1 llm per pair) (default: 1)",
+    )
+    register_parser.add_argument(
+        FLAG_ASK_POLICY,
+        default=None,
+        help="the ask policy's kind token (spine); absent: the legacy full schedule (default: absent)",
+    )
+    register_parser.add_argument(
+        FLAG_S,
+        type=int,
+        default=10,
+        help="the verify-sample draw count, used only with --ask-policy (default: 10)",
+    )
+    register_parser.add_argument(
+        FLAG_SEED,
+        type=int,
+        default=None,
+        help="the draw's seed, used only with --ask-policy (default: the door mints derive_seed(run_id) at register)",
     )
     next_parser = subparsers.add_parser(
         NEXT, parents=[parent], help="serve the next open pair (under-quorum or uncorroborated)",
@@ -280,6 +305,14 @@ def _command_register(args: argparse.Namespace, parser: argparse.ArgumentParser)
         if not separator:
             parser.error(f"each item token the id:label form (split on the FIRST colon) — got {token!r}")
         parsed_items.append((item_id, label))
+    ask_policy: dict[str, int | str] | None = None
+    policy_token = cast("str | None", args.ask_policy)
+    if policy_token is not None:
+        if policy_token != ASK_POLICY_SPINE:
+            parser.error(f"the --ask-policy token {ASK_POLICY_SPINE!r} alone is legal — got {policy_token!r}")
+        ask_policy = {"kind": ASK_POLICY_KIND, "s": cast("int", args.s)}
+        if args.seed is not None:
+            ask_policy["seed"] = cast("int", args.seed)
     home = cast("Path", args.home)
     with Lock(home):
         persist = Persist.register(
@@ -287,6 +320,7 @@ def _command_register(args: argparse.Namespace, parser: argparse.ArgumentParser)
             parsed_items,
             OperatorDeclaration(id=cast("str", args.operator_id), question=cast("str", args.question)),
             cast("int", args.quorum),
+            ask_policy,
         )
     _report(persist.run_id)
     return EXIT_OK

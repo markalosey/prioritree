@@ -1,0 +1,424 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "prioritree-decision-optimization",
+    "title": "Prioritree Decision-Optimization — the decision count reduced: the number of judgments a list engagement demands, optimized by inference (the collaborator's concept: previous votes influencing the remaining vote options) and every other sound method the bench surfaces, the ranked whole's quality held at the budget-curve's own measured bar; the full team's input on the method space (the transitive inference, the sorting-theoretic bound, the statistical models, the adaptive scheduling, the early stopping — any other the bench finds); the pilot built only at the design's ruled earn; the free-tier law the bar at every cost; the full junro, all seats participating",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "prioritree",
+    "inputs": [],
+    "composition_factors": {
+      "complexity": "medium"
+    },
+    "members": {
+      "route_author": "keikaku",
+      "build": "jikko",
+      "verify": "kensho",
+      "assess": "hyoka",
+      "dispatch": "shinko"
+    },
+    "structure": [
+      {
+        "id": "compose",
+        "purpose": "THE COMPOSE STAGE (the route's composition at keikaku's hands — the decomposition over Q-decision-optimization's ground: the stages, the increments, the gates, the steps, the owners — the research-first shape the convening rules, the full bench placed at the research stage, the pilot conditional at the design; the composition's report lands at the store's reports home, the route minted per it at shinko's hands)",
+        "entry_condition": "Q-decision-optimization open with the convening ruling recorded — the decision-count optimization convened at its own effort, the store born",
+        "increments": [
+          {
+            "id": "compose/route",
+            "owner": "keikaku",
+            "gate": "G-COMPOSITION",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "compose",
+                "executor": "semantic",
+                "member": "keikaku",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "purpose": "THE HEART — THE FULL-BENCH RESEARCH (the convening directive's own form: the full team's input on this method and any other): WAVE ONE, parallel ungated — tansa's prior-art census (the method space whole: the transitive inference + its sound-inference question [the collaborator's example verbatim, never corrected]; comparison-sorting theory [O(n log n), the log2(n!) information bound, Ford-Johnson/merge-insertion]; Elo/Bradley-Terry/Kingman statistical ranking at fewer samples with confidence bounds; active ranking/adaptive scheduling by information gain [the banked picker's chain-link its kin]; Swiss/elimination tournament forms; early stopping at quorum confidence — each method's decision-count arithmetic, assumptions, failure modes); rikai's mechanism read (the tree's seams at the bytes: scheduler.py's C(n,2) enumeration + the reserved seed seam, tally.py's win-rate chain + the coverage gate's four legs + the cycle line, the floor's one home at policy.py); shindan's decision-cost diagnosis (RUN-0008's lived 13 items / 78 pairs / 319 votes; the floor's doubling; the canonical order at the probe's measured bound); moho's lived-cost walk (the judgment cost lived at the record + a small honest sitting); keisan's decision arithmetic (C(n,2)-times-max(quorum, floor-classes) vs each method's bound at n = 5 to 100, every number trace-carried) — WAVE TWO, over wave one: hyoka's method attack (the cycle risk, the quality bar, the floor's interplay, the assume-vs-verify question — no method rides silently) + suisen's recommendation (the method-set rank-ordered; THE LOAD-BEARING QUESTION: the tally's win-rate semantics vs a sort's total order) — togo's gated synthesis closing G-DECISION-RESEARCH at the collaborator's ruling",
+        "entry_condition": "G-COMPOSITION is green — the full bench fires, wave one parallel: the census, the mechanism read, the decision-cost diagnosis, the lived-cost walk, the arithmetic; wave two over wave one: the method attack + the recommendation; togo's gated synthesis closing G-DECISION-RESEARCH",
+        "increments": [
+          {
+            "id": "synthesize/decision-research",
+            "owner": "togo",
+            "gate": "G-DECISION-RESEARCH",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "purpose": "THE RULED METHOD'S SPEC (five components, three ungated legs reconciled at togo's gated synthesis): shindan's floor-re-rule ground (the inference-skipped pair's standing forms priced — the verify-sampled vs assume-counted question's live forms at the floor's seams); keisan's quality-bar design (the re-measurement at the budget-curve methodology — the tau-b ground, the equal-budget axis, the measurement's shape ruled BEFORE the run); hyoka's spec attack (the ruled method's spec attacked: the pilot's shape [the scheduler's evolution vs its companion — keikaku's lean], the floor's re-ruling, the assume-vs-verify form, the cycle handling [R11's append-only law held or re-ruled], the quality bar's honesty) — the divergences reconciled at togo's gated synthesis closing G-DECISION-DESIGN, never averaged away",
+        "entry_condition": "G-DECISION-RESEARCH is green — the method space's full record the design's ground",
+        "increments": [
+          {
+            "id": "synthesize/decision-design",
+            "owner": "togo",
+            "gate": "G-DECISION-DESIGN",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "purpose": "THE PILOT (CONDITIONAL — the scheduler's EVOLUTION or its COMPANION, named never pre-ruled; the pilot earned by G-DECISION-DESIGN's ruling): the units mint at build-adds per the design's ruled map — the LIKELY SET: the pilot unit (the ruled method implemented — the inference-aware serving or the adaptive schedule, the corroboration floor's re-ruled form riding, the contradiction handling live; jikko builds, kensho verifies independently, moho walks the user-facing form), the re-measurement unit (the quality bar's run at the budget-curve methodology — the decision reduction measured, the verdict supported/refuted/bounded), the public-story unit (the README's told form iff the pilot lands) — one file per dispatch (the transport law), the floor standing at every step, the free-tier law at every cost, the zero-ignore bar",
+        "entry_condition": "G-DECISION-DESIGN is green; each unit's own G-<UNIT>-BRIEF green before its dispatch (the precedence law); the build-add auto-stamp the pair's sole creator (each build-add auto-stamps synthesize/<unit> + G-<UNIT>-BRIEF, the per-unit syntheses riding the design stage's tail)",
+        "increments": [
+          {
+            "id": "build/pilot",
+            "owner": "jikko",
+            "gate": "G-PILOT",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "close",
+        "purpose": "THE BOOKEND (the standing form): hansei's retro (the friction ledger the intake, the lessons named), the effort's records (the CONTINUATION entry — the decision-optimization state carried whole: the method ruled, the pilot's fate, the decision counts' reduction measured or honestly bounded; the WHERE tail's rewrite per the one-tail convention — the scale fence's standing updated at the record's own truth, the banked shapes' dispositions updated), THE RE-MEASUREMENT'S VERDICT CARRIED (supported / refuted / bounded — the null a finding, never a failure), the done call at the collaborator's ruling",
+        "entry_condition": "the route's build gates closed green (the pilot landed or honestly ruled-off) and the collaborator has called the close",
+        "increments": [
+          {
+            "id": "close/retro",
+            "owner": "shinko",
+            "gate": "G-CLOSE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "retro",
+                "member": "hansei",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "records-synthesis",
+                "member": "togo",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "records-landing",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "done-call",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "purpose": "THE PER-UNIT PIPELINE (engine-stamped, amendment 19): each build unit's discover → understand → synthesize before its build — discover/understand ride ungated packets; the synthesis is the gated increment here closing its own G-<UNIT>-BRIEF; THE PRECEDENCE: no build unit's dispatch fires until its brief gate is green",
+        "entry_condition": "the route is composed through the engine's post-amendment-19 machinery — each unit's pipeline precedes its build; no build dispatch fires until its unit's brief gate is green",
+        "increments": [
+          {
+            "id": "synthesize/pilot",
+            "owner": "togo",
+            "gate": "G-PILOT-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-COMPOSITION": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE COMPOSITION LANDED: keikaku's decomposition over the decision-optimization ground (the convening ruling's shape — the full-team research first, the design ruling the pilot on the full record, the build only after) — the route's stages/increments/gates minted per it, the effort's dispatches cite it",
+          "THE COLLABORATOR'S APPROVAL: the composition judged ready at the gate — the effort's dispatches fire only after"
+        ]
+      },
+      "G-DECISION-RESEARCH": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the method space censused whole at the claims lane — the collaborator's concept carried verbatim (the transitive-inference example quoted as given, the sound-inference question itself research ground), the sorting-theoretic bound, the statistical models, the adaptive scheduling, the early stopping, any other the bench surfaces — each method's decision-count arithmetic, assumptions, and failure modes named",
+          "the ground at the bytes + the traces: the tree's current form read at its seams (the scheduler's C(n,2) enumeration, the tally's win-rate chain, the corroboration floor's one home, the cycle line), the lived decision counts at the run files' own data — every number trace-carried",
+          "every method attacked (the cycle risk, the quality bar, the floor's interplay, the assume-vs-verify question — no method rides silently) and the recommendation rank-ordered with THE LOAD-BEARING QUESTION named: the tally's win-rate semantics vs a sort's total order",
+          "every seat's input visible — the full-team record; the collaborator rules the research whole — no design packet fires before it is green"
+        ]
+      },
+      "G-DECISION-DESIGN": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the ruled method's SPEC WHOLE: the pilot's shape ruled here (the scheduler's evolution or its companion — keikaku's lean attacked by the adversarial pass first), the corroboration floor's re-ruling (the inference-skipped pair's standing: the verify-sampled lean attacked — never assumed), the assume-vs-verify form, the cycle handling (R11's append-only law held or re-ruled with the reason), the quality bar (the re-measurement's design at the budget-curve methodology — the measurement's shape ruled BEFORE the run)",
+          "the constraints held: the free-tier law, the premise law, the transport law, the serialization law, the zero-ignore bar; the scale fence's standing named honestly (the pilot at the lived n, the unlock a future ruled act — or the design rules otherwise with the reason)",
+          "no build dispatch fires before it is green — the pilot earned by this gate's ruling, never pre-ruled at the composition"
+        ]
+      },
+      "G-CLOSE": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "hansei's retro landed (the friction ledger the intake, the lessons named); the effort's records landed (the CONTINUATION entry, the WHERE tail's rewrite per the one-tail convention); the re-measurement's verdict carried at the record (supported / refuted / bounded — the null a finding, never a failure)",
+          "the done call at the collaborator's ruling — Q-decision-optimization resolved at the record (the method ruled, the pilot's fate named, the decision counts' reduction measured or honestly bounded)"
+        ]
+      },
+      "G-PILOT": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the pilot landed per its approved brief: the derivation module (a pure set-keyed function of (ids, seed, vote-log), replayable from (manifest, votes) alone, the served-subset-of-declared invariant tested) — ONE derivation home; the manifest's additive seventh key (the policy + the seed, register-time, written once); the binary-insertion spine in the serve walk (the census-aware pick evolved, the manifest order the ask-order prior); the contradiction loop (the poisoned cluster withdrawn + re-asked, one round, 2 votes, counted pairs never re-asked, the unbounded escalation foreclosed); the tally-time validator (every closure-licensed pair checked against a directed path in the counted graph); the license classes derived never stored",
+          "the floor green at the landed count (the suite's arcs per the brief: the derivation's, the spine's, the loop's, the validator's), ruff zero findings, pyright 0/0/0",
+          "kensho's independent re-run concurring (validate/pilot)"
+        ]
+      },
+      "G-PILOT-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit pilot LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/pilot) + mechanism analysis (understand/pilot) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "add-question {\"question\": \"Q-decision-optimization\", \"text\": \"What is prioritree's optimized decision form — the number of judgments a list engagement demands, reduced by inference and every other sound method, the ranked whole's quality held at the measured bar: the transitive-inference lane (the collaborator's concept verbatim — previous votes influencing the remaining vote options; the example quoted as given: red beats green, blue beats green, blue beats yellow, so we assume green beats yellow — the classic transitive form [A beats B, B beats C, the A-vs-C ask informed or skipped] the research's own formalization, the sound-inference question itself research ground); the sorting-theoretic bound (a comparison sort ranks n items in O(n log n) asks against the current C(n,2) schedule — the tally's win-rate semantics vs a sort's total order the design's own question); the statistical models (Elo/Bradley-Terry: probabilistic ranking at fewer samples, confidence bounds); the adaptive scheduling lane (ask the most-informative pair next — information gain against the current ranking hypothesis; the banked picker's chain-link its kin); the early-stopping lane (quorum confidence: stop when the rank is settled); the corroboration floor's interplay (the floor demands >=1 human AND >=1 llm on every pair today — the inference-skipped pair's floor standing a design ruling, the assume-vs-verify question: does an inferred pair count as corroborated, or sampled for verification?); the cycle risk (the tally's own cycle line — real preferences can be non-transitive; the inference's contradiction handling a design question, never assumed away); the budget-curve ground (the measured claim compares pairs+tally vs absolute sizing at equal budget — the decision reduction re-measured at the same methodology, the quality bar held); the scale fence's connection named honestly (the >100-item fence banked until the real earn — C(100,2) x 3 = 14,850 judgments vs an O(n log n) form's order of ~1,300: the fence's named unlock candidate, the research's finding to make, never pre-ruled); the full team's input on this method and any other the bench surfaces; the pilot built only at the design's ruled earn; the free-tier law the bar at every cost; the full junro, all seats participating?\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:02:06Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-decision-optimization\", \"ruling\": \"THE CONVENING (the collaborator's ruling, 2026-11-29, the message verbatim: \\\"New concept for prioritree. Optimizing voting by reducing the overall number of votes for a given list engagement. One method I have used in the past is the the previous votes influencing the remaining vote options. e.g. red beats green, blue beats green, blue beats yellow... so we assume that green beats yellow. This is A method for reducing the overall number of decisions to be made. We should conduct a full team input on this and any other ways of optimizing number of decisions to be made.\\\"): THE DECISION-COUNT OPTIMIZATION CONVENES AT ITS OWN EFFORT — the full-team input the directive's own form (every seat participating at the research stage: the prior-art census, the mechanism read, the arithmetic, the seams, the adversarial, the recommendation — the design ruling the pilot on the full record, the build only after). THE CONCEPT CARRIED VERBATIM, NEVER CORRECTED — the transitive-inference example quoted as given; the classic form (A beats B, B beats C ⟹ the A-vs-C ask informed or skipped) the research's own formalization; the sound-inference question itself research ground (what inference rules are sound over votes; the example's own structure a formalization case, never a correction). THE HONEST GROUNDS NAMED AT THE CONVENING: the current form (the id-sorted pairwise schedule — every pair asked, C(n,2) asks, the corroboration floor doubling the minimum: >=1 human AND >=1 llm per pair); the cycle risk (the tally's own cycle line — real preferences can be non-transitive; the inference's contradiction handling a design question, never assumed away); the budget-curve's ground (the measured claim compares pairs+tally vs absolute sizing AT EQUAL BUDGET — the decision reduction re-measured at the same methodology, the quality bar held); the corroboration floor's interplay (inference-skipped pairs' floor standing a design ruling — the assume-vs-verify question); the scale fence's connection named honestly (the >100-item fence banked until the real earn — C(100,2) x 3 = 14,850 judgments vs an O(n log n) form's order of ~1,300: the fence's named unlock CANDIDATE, the research's finding to make, never pre-ruled). THE METHOD SPACE OPEN AT THE CONVENING (enumerated never exhausted): the transitive inference lane; the sorting-theoretic bound (O(n log n) vs O(n-squared)); the statistical models (Elo/Bradley-Terry, confidence-bounded ranking at fewer samples); the adaptive scheduling lane (information gain); the early-stopping lane; any other method the full team surfaces. THE FREE-TIER LAW CARRIES. THE FULL JUNRO, ALL SEATS PARTICIPATING.\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:02:18Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"THE COMPOSITION LANDED: keikaku's decomposition over the decision-optimization ground (the convening ruling's shape — the full-team research first, the design ruling the pilot on the full record, the build only after) — the route's stages/increments/gates minted per it, the effort's dispatches cite it\\\", \\\"THE COLLABORATOR'S APPROVAL: the composition judged ready at the gate — the effort's dispatches fire only after\\\"]\", \"gate\": \"G-COMPOSITION\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:02:26Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"Q-decision-optimization open with the convening ruling recorded — the decision-count optimization convened at its own effort, the store born\", \"purpose\": \"THE COMPOSE STAGE (the route's composition at keikaku's hands — the decomposition over Q-decision-optimization's ground: the stages, the increments, the gates, the steps, the owners — the research-first shape the convening rules, the full bench placed at the research stage, the pilot conditional at the design; the composition's report lands at the store's reports home, the route minted per it at shinko's hands)\", \"stage\": \"compose\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:02:33Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-COMPOSITION\", \"increment\": \"compose/route\", \"owner\": \"keikaku\", \"stage\": \"compose\", \"steps\": \"[{\\\"id\\\": \\\"compose\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"keikaku\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:02:40Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the method space censused whole at the claims lane — the collaborator's concept carried verbatim (the transitive-inference example quoted as given, the sound-inference question itself research ground), the sorting-theoretic bound, the statistical models, the adaptive scheduling, the early stopping, any other the bench surfaces — each method's decision-count arithmetic, assumptions, and failure modes named\\\", \\\"the ground at the bytes + the traces: the tree's current form read at its seams (the scheduler's C(n,2) enumeration, the tally's win-rate chain, the corroboration floor's one home, the cycle line), the lived decision counts at the run files' own data — every number trace-carried\\\", \\\"every method attacked (the cycle risk, the quality bar, the floor's interplay, the assume-vs-verify question — no method rides silently) and the recommendation rank-ordered with THE LOAD-BEARING QUESTION named: the tally's win-rate semantics vs a sort's total order\\\", \\\"every seat's input visible — the full-team record; the collaborator rules the research whole — no design packet fires before it is green\\\"]\", \"gate\": \"G-DECISION-RESEARCH\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:08:19Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the ruled method's SPEC WHOLE: the pilot's shape ruled here (the scheduler's evolution or its companion — keikaku's lean attacked by the adversarial pass first), the corroboration floor's re-ruling (the inference-skipped pair's standing: the verify-sampled lean attacked — never assumed), the assume-vs-verify form, the cycle handling (R11's append-only law held or re-ruled with the reason), the quality bar (the re-measurement's design at the budget-curve methodology — the measurement's shape ruled BEFORE the run)\\\", \\\"the constraints held: the free-tier law, the premise law, the transport law, the serialization law, the zero-ignore bar; the scale fence's standing named honestly (the pilot at the lived n, the unlock a future ruled act — or the design rules otherwise with the reason)\\\", \\\"no build dispatch fires before it is green — the pilot earned by this gate's ruling, never pre-ruled at the composition\\\"]\", \"gate\": \"G-DECISION-DESIGN\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:08:26Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"hansei's retro landed (the friction ledger the intake, the lessons named); the effort's records landed (the CONTINUATION entry, the WHERE tail's rewrite per the one-tail convention); the re-measurement's verdict carried at the record (supported / refuted / bounded — the null a finding, never a failure)\\\", \\\"the done call at the collaborator's ruling — Q-decision-optimization resolved at the record (the method ruled, the pilot's fate named, the decision counts' reduction measured or honestly bounded)\\\"]\", \"gate\": \"G-CLOSE\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:08:33Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-COMPOSITION is green — the full bench fires, wave one parallel: the census, the mechanism read, the decision-cost diagnosis, the lived-cost walk, the arithmetic; wave two over wave one: the method attack + the recommendation; togo's gated synthesis closing G-DECISION-RESEARCH\", \"purpose\": \"THE HEART — THE FULL-BENCH RESEARCH (the convening directive's own form: the full team's input on this method and any other): WAVE ONE, parallel ungated — tansa's prior-art census (the method space whole: the transitive inference + its sound-inference question [the collaborator's example verbatim, never corrected]; comparison-sorting theory [O(n log n), the log2(n!) information bound, Ford-Johnson/merge-insertion]; Elo/Bradley-Terry/Kingman statistical ranking at fewer samples with confidence bounds; active ranking/adaptive scheduling by information gain [the banked picker's chain-link its kin]; Swiss/elimination tournament forms; early stopping at quorum confidence — each method's decision-count arithmetic, assumptions, failure modes); rikai's mechanism read (the tree's seams at the bytes: scheduler.py's C(n,2) enumeration + the reserved seed seam, tally.py's win-rate chain + the coverage gate's four legs + the cycle line, the floor's one home at policy.py); shindan's decision-cost diagnosis (RUN-0008's lived 13 items / 78 pairs / 319 votes; the floor's doubling; the canonical order at the probe's measured bound); moho's lived-cost walk (the judgment cost lived at the record + a small honest sitting); keisan's decision arithmetic (C(n,2)-times-max(quorum, floor-classes) vs each method's bound at n = 5 to 100, every number trace-carried) — WAVE TWO, over wave one: hyoka's method attack (the cycle risk, the quality bar, the floor's interplay, the assume-vs-verify question — no method rides silently) + suisen's recommendation (the method-set rank-ordered; THE LOAD-BEARING QUESTION: the tally's win-rate semantics vs a sort's total order) — togo's gated synthesis closing G-DECISION-RESEARCH at the collaborator's ruling\", \"stage\": \"research\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:08:41Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-DECISION-RESEARCH is green — the method space's full record the design's ground\", \"purpose\": \"THE RULED METHOD'S SPEC (five components, three ungated legs reconciled at togo's gated synthesis): shindan's floor-re-rule ground (the inference-skipped pair's standing forms priced — the verify-sampled vs assume-counted question's live forms at the floor's seams); keisan's quality-bar design (the re-measurement at the budget-curve methodology — the tau-b ground, the equal-budget axis, the measurement's shape ruled BEFORE the run); hyoka's spec attack (the ruled method's spec attacked: the pilot's shape [the scheduler's evolution vs its companion — keikaku's lean], the floor's re-ruling, the assume-vs-verify form, the cycle handling [R11's append-only law held or re-ruled], the quality bar's honesty) — the divergences reconciled at togo's gated synthesis closing G-DECISION-DESIGN, never averaged away\", \"stage\": \"design\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:08:48Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"G-DECISION-DESIGN is green; each unit's own G-<UNIT>-BRIEF green before its dispatch (the precedence law); the build-add auto-stamp the pair's sole creator (each build-add auto-stamps synthesize/<unit> + G-<UNIT>-BRIEF, the per-unit syntheses riding the design stage's tail)\", \"purpose\": \"THE PILOT (CONDITIONAL — the scheduler's EVOLUTION or its COMPANION, named never pre-ruled; the pilot earned by G-DECISION-DESIGN's ruling): the units mint at build-adds per the design's ruled map — the LIKELY SET: the pilot unit (the ruled method implemented — the inference-aware serving or the adaptive schedule, the corroboration floor's re-ruled form riding, the contradiction handling live; jikko builds, kensho verifies independently, moho walks the user-facing form), the re-measurement unit (the quality bar's run at the budget-curve methodology — the decision reduction measured, the verdict supported/refuted/bounded), the public-story unit (the README's told form iff the pilot lands) — one file per dispatch (the transport law), the floor standing at every step, the free-tier law at every cost, the zero-ignore bar\", \"stage\": \"build\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:08:55Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the route's build gates closed green (the pilot landed or honestly ruled-off) and the collaborator has called the close\", \"purpose\": \"THE BOOKEND (the standing form): hansei's retro (the friction ledger the intake, the lessons named), the effort's records (the CONTINUATION entry — the decision-optimization state carried whole: the method ruled, the pilot's fate, the decision counts' reduction measured or honestly bounded; the WHERE tail's rewrite per the one-tail convention — the scale fence's standing updated at the record's own truth, the banked shapes' dispositions updated), THE RE-MEASUREMENT'S VERDICT CARRIED (supported / refuted / bounded — the null a finding, never a failure), the done call at the collaborator's ruling\", \"stage\": \"close\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:09:02Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-DECISION-RESEARCH\", \"increment\": \"synthesize/decision-research\", \"owner\": \"togo\", \"stage\": \"research\", \"steps\": \"[{\\\"id\\\": \\\"synthesize\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:09:09Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-DECISION-DESIGN\", \"increment\": \"synthesize/decision-design\", \"owner\": \"togo\", \"stage\": \"design\", \"steps\": \"[{\\\"id\\\": \\\"synthesize\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:09:14Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-CLOSE\", \"increment\": \"close/retro\", \"owner\": \"shinko\", \"stage\": \"close\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"retro\\\", \\\"member\\\": \\\"hansei\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"records-synthesis\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"records-landing\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"done-call\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:09:21Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T15:26:24Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "THE COLLABORATOR'S TWO GOVERNANCE CORRECTIONS AT THE RESEARCH STAGE (2026-11-29, the collaborator's own rulings — recorded as standing law for every effort after this one): (1) FRESH SESSIONS PER EFFORT — \"you attached to previous sessions.... this is not at all how this is done. This is a completely new effort\": a new effort's seat dispatches fire FRESH subagent sessions (no prior-effort session resumes, no task_id carries across efforts — the seat's context new at every effort's convening); the cancelled wave-one attaches (five prior-effort session ids) the correction's own datum — the form retired at this record, the re-fires fresh. (2) THE RAW INTERNET FINDINGS ARE PROVENANCE — \"the internet research with all raw findings is a critical component of provenance\": the web legs' raw captures (the queries, the URLs, the verbatim result texts) LAND AT THE STORE'S EVIDENCE HOME (.junro/evidence/Q-decision-optimization/ — the standing law's named form), the packet reports CITING the evidence files, never summarizing them away; the three captures landed this turn (web-search-ford-johnson.md, web-search-sorting-lower-bound.md, web-search-active-ranking.md — the raw results verbatim + each capture's provenance header + the load-bearing readings separated from the raw text); the failed research-op attempt (the 422 field-mapping refusal) named in the first capture's header — the lane's shape itself provenance. THE STAGE'S FORM CORRECTED WHOLE: the research stage's internet legs are a stage act (the dispatched packet's own leg, the report + the evidence both formal), never an afterthought — the collaborator's own correction carried at the record.",
+        "ruled_at": "2026-11-29",
+        "why": "The collaborator's corrections at the wave-one firing — both governance-level, both standing beyond this effort: the fresh-session law (the seat contexts new per effort) and the raw-findings-as-provenance law (the evidence home's captures, the reports citing them). The append-only record's form: the correction a new ruling, never a quiet fix."
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-decision-optimization\", \"ruling\": \"THE DESIGN GATE'S RULING (the collaborator, 2026-11-29, at G-DECISION-DESIGN — green, the pilot earned): THE COMPOSED SET THE RULED METHOD — the win-rate semantics PRESERVED (the reduction bought at the pair-set layer, never the score layer); the spec's ten sections the build's ground: the manifest carries the POLICY + the SEED (register-time, written once — the additive seventh key); the LICENSE CLASSES DERIVE at serve/tally time from (ids, seed, policy, vote-log), never stored, ONE derivation home, the tally-time validator closing the gaming vector; ONE ORDER PER COUNTED ASK (the both-orders discipline the datum's own instrument, never a standing law — the replication's 188 vs 156 = 0.83× the refused form); the CONTRADICTION LOOP bounded (the poisoned cluster withdrawn + re-asked, one round, 2 votes, counted pairs never re-asked — the cap traced at 156 = the floor-min, the worst case 1.0x never negative, the unbounded escalation foreclosed); THE S-CURVE honest (s=10 pre-registered from the 41 licensed skips; the diffuse 84% carried beside the concentrated 24.4% catch at N=41; the 2-edge-disjoint mitigation the spine's design preference); THE STAR PROBLEM ruled (the spanning tree the gate's legality never sufficiency — the variance ruled honest, the re-measurement the verdict's carrier, the K=2 denominator floor banked for the fence's era); THE DERIVATION a pure set-keyed function of (ids, seed, vote-log) with the served-subset-of-declared invariant tested; THE REPLAY over RUN-0008's recorded votes the like-for-like quality instrument (the fresh sitting the serving lane's test — the pilot's two-instrument form); THE FLOOR RE-RULED verify-sampled (the sampled 10 extend the instrument, the unsampled 31 waived — the told language \\\"WITH\\\" never \\\"iff\\\", the four told homes the public-story unit's cargo); THE QUALITY BAR at the budget-curve's instrument (the reference pinned at RUN-0008's 319-vote state, tau-b at the tied-reference form, R13's 0.8 floor, the null's three-way form, the expected 94-114 votes at 1.56x-1.66x vs the floor-min — an ASSUMED earn, never certified). THE BUILD LANE'S MAP: the pilot unit (the scheduler's evolution: the spine in the serve walk + the derivation module + the manifest's seventh key + the contradiction loop + the validator), the re-measurement unit (the replay), the public-story unit (the told homes' amendments) — n=13 ONLY, the >100-item unlock BANKED (a future ruled act on the pilot's measured verdict); the free-tier law, the transport law, the serialization law, the zero-ignore bar carried whole.\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T18:39:41Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the pilot landed per its approved brief: the derivation module (a pure set-keyed function of (ids, seed, vote-log), replayable from (manifest, votes) alone, the served-subset-of-declared invariant tested) — ONE derivation home; the manifest's additive seventh key (the policy + the seed, register-time, written once); the binary-insertion spine in the serve walk (the census-aware pick evolved, the manifest order the ask-order prior); the contradiction loop (the poisoned cluster withdrawn + re-asked, one round, 2 votes, counted pairs never re-asked, the unbounded escalation foreclosed); the tally-time validator (every closure-licensed pair checked against a directed path in the counted graph); the license classes derived never stored\\\", \\\"the floor green at the landed count (the suite's arcs per the brief: the derivation's, the spine's, the loop's, the validator's), ruff zero findings, pyright 0/0/0\\\", \\\"kensho's independent re-run concurring (validate/pilot)\\\"]\", \"gate\": \"G-PILOT\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T18:39:52Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-PILOT\", \"increment\": \"build/pilot\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-PILOT-BRIEF\", \"packets\": [\"discover/pilot\", \"understand/pilot\"], \"synthesize_increment\": \"synthesize/pilot\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-29",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-29T18:40:00Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "THE PILOT BUILD'S SPLIT RULING (the coordinator's act at the two-for-two evidence — FR-MEM-0055/0056: two empty returns at the same dispatch, both fresh sessions, both deaths post-reads pre-patch, zero bytes both times, the tree verified clean at 508 after each; the re-attach itself producing a full status — the session alive, the transit seam the killer): THE PILOT UNIT'S BUILD DECOMPOSED PER THE TRANSPORT LAW'S OWN SHAPE into three sequential legs, each a smaller dispatch, each with its own read-back — LEG 1 the self-contained core (the derivation module NEW + its test file NEW, the minimal probe: the 7 arcs green); LEG 2 the seams (run_store's seventh key + the loader back-compat, session's walk citing the derivation + the DONE's \"WITH\" string, tally's re-scoped gate + the validator + coverage_form, policy's docstring clause, the opt-in knob at the three surfaces — the back-compat proof: the full suite still 508 green, the default the legacy form); LEG 3 the remaining arcs (the 7 at the touched test homes) + the fence (508 + 14 = 522, the four count surfaces + the told surfaces) + the full floor (522 passed, ruff zero, pyright 0/0/0) + the packet's completion report. THE BLIND SAME-SHAPE RE-FIRE RETIRED (two deaths the evidence, the split the cure); the packet build/pilot the whole's home (the three legs its execution, the completion report at the third); kensho's independent verify at G-PILOT after the whole lands.",
+        "ruled_at": "2026-11-29",
+        "why": "The two-for-two empty returns at the fattest single dispatch of the effort — the evidence named the size class (the FR-MEM-0021/0047 transit-payload family's build form), the cure the transport law's own shape (the byte-sized dispatch), the split ruled on the record so the build's form is governed, never improvised."
+      },
+      {
+        "what": "THE EXECUTE-SEAT LAW (the collaborator's diagnosis at the 4-for-4 empty returns, 2026-11-29, verbatim: \"Jikko is execute. It's not supposed to figure anything out.. just do stuff, act. That's the real problem with the dispatch. Not the size, itself.\"): THE REAL PROBLEM NAMED — the four dead flights all asked the execute seat to INTERPRET (the module design's translation from the brief's shape, the ground regions' reconciliation, the pseudocode's realization); the maintenance-era builds that returned whole were BYTE-EXACT ACTS (the briefs carrying exact before/after pairs — the fifth-refusal's quoted lines, the version-pin's exact arc body; jikko applied them); the failing build's brief carries a SHAPE, and the interpretation gap between shape and bytes is the execute seat's death. THE CURE RULED — THE EXACT-BYTES DISPATCH: the design tier (togo) authors the patch itself (the two files' complete contents as a unified diff, landed at the store's evidence home — the bytes the cargo, never prose); the execute seat's dispatch a PURE ACT (read the patch at <path>, apply it verbatim via the patch tool, run the probe, report the counts) — zero interpretation, zero figuring, the act only. The size hypothesis retired (the collaborator's own correction of FR-MEM-0058's framing: not the size, the interpretation); the split ruling's legs stand (the patch authored per leg); the loop's own law named: THE DESIGN FIGURES, THE BUILD ACTS.",
+        "ruled_at": "2026-11-29",
+        "why": "The collaborator's diagnosis at the 4-for-4 — the interpretation problem at the execute seat, not the payload's size; the correction of the ledger's own hypothesis chain (FR-MEM-0055/0056/0057/0058's size/resume framings retired); the standing law recorded for every effort after this one."
+      },
+      {
+        "what": "THE SINGLE-GOAL DECOMPOSITION (the collaborator's completion of the execute-seat law, 2026-11-29, verbatim: \"decomposition to single goal things\"): EVERY FLIGHT EXACTLY ONE GOAL — the failing legs bundled three (apply the patch + run the probe + file the report) in one dispatch; the single-goal form decomposes them: (1) the patch AUTHORED at the design seat (togo's single goal: the exact bytes as a unified diff, landed at the store's evidence home — the figuring the design tier's own job); (2) the patch APPLIED at the execute seat (jikko's single goal #1: read the diff at <path>, apply verbatim, report the apply's result — nothing else); (3) the probe RUN (single goal #2: one instrument call, the count returned); (4) the packet report FILED (single goal #3 — or the coordinator's own act at the ledger). The two-part cure whole: THE DESIGN FIGURES, THE BUILD ACTS, EACH FLIGHT ONE GOAL — the maintenance era's working precedent named as the standing form's own shape (the exact-brief + the single-act build), recorded as standing law for every effort after this one.",
+        "ruled_at": "2026-11-29",
+        "why": "The collaborator's two-part completion of the dispatch diagnosis — the interpretation problem (the execute-seat law) AND the bundling problem (the single-goal decomposition); together the cure: the bytes authored at the design tier, the flights single-goal. The ledger's hypothesis chain corrected at the record."
+      },
+      {
+        "what": "THE FRESH-SESSION-PER-PIECE LAW (the collaborator's correction at the piece form's first flight, 2026-11-29, verbatim: \"and then you re-attached to the same session with removes none of the size and confusion\"): THE RESUME RETIRED AT THE PIECE FORM — a resumed session carries every dead flight's accumulated context (the whole-diff attempts, the blocked states, the failure residue — none of the size removed, all of the confusion added); EVERY PIECE FIRES AT A FRESH SESSION carrying ONLY the piece's self-contained prompt (no history, no prior-flight references, the piece's spec inline at its seam-sized smallness, the ground pointers for the reads); THE DISPATCH LAW WHOLE AT THIS RECORD, four elements: (1) THE DESIGN FIGURES, THE BUILD ACTS (the interpretation at the design tier, the application mechanical); (2) ONE GOAL PER FLIGHT (apply, or probe, or report — never bundled); (3) SEAM-SIZED PIECES (the large generation decomposed to ~60-120-line pieces, the one-flight whole retired); (4) A FRESH SESSION PER PIECE (no resumes at the piece form — the session born clean, the prompt self-contained, the piece's context the only context). Standing law for every effort after this one.",
+        "ruled_at": "2026-11-29",
+        "why": "The collaborator's fourth correction completing the dispatch law — the piece form's session discipline; the resume's failure the datum (the accumulated dead context the confusion's carrier), the fresh session per piece the cure."
+      }
+    ]
+  },
+  "open_questions": [
+    {
+      "id": "Q-decision-optimization",
+      "question": "What is prioritree's optimized decision form — the number of judgments a list engagement demands, reduced by inference and every other sound method, the ranked whole's quality held at the measured bar: the transitive-inference lane (the collaborator's concept verbatim — previous votes influencing the remaining vote options; the example quoted as given: red beats green, blue beats green, blue beats yellow, so we assume green beats yellow — the classic transitive form [A beats B, B beats C, the A-vs-C ask informed or skipped] the research's own formalization, the sound-inference question itself research ground); the sorting-theoretic bound (a comparison sort ranks n items in O(n log n) asks against the current C(n,2) schedule — the tally's win-rate semantics vs a sort's total order the design's own question); the statistical models (Elo/Bradley-Terry: probabilistic ranking at fewer samples, confidence bounds); the adaptive scheduling lane (ask the most-informative pair next — information gain against the current ranking hypothesis; the banked picker's chain-link its kin); the early-stopping lane (quorum confidence: stop when the rank is settled); the corroboration floor's interplay (the floor demands >=1 human AND >=1 llm on every pair today — the inference-skipped pair's floor standing a design ruling, the assume-vs-verify question: does an inferred pair count as corroborated, or sampled for verification?); the cycle risk (the tally's own cycle line — real preferences can be non-transitive; the inference's contradiction handling a design question, never assumed away); the budget-curve ground (the measured claim compares pairs+tally vs absolute sizing at equal budget — the decision reduction re-measured at the same methodology, the quality bar held); the scale fence's connection named honestly (the >100-item fence banked until the real earn — C(100,2) x 3 = 14,850 judgments vs an O(n log n) form's order of ~1,300: the fence's named unlock candidate, the research's finding to make, never pre-ruled); the full team's input on this method and any other the bench surfaces; the pilot built only at the design's ruled earn; the free-tier law the bar at every cost; the full junro, all seats participating?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "THE CONVENING (the collaborator's ruling, 2026-11-29, the message verbatim: \"New concept for prioritree. Optimizing voting by reducing the overall number of votes for a given list engagement. One method I have used in the past is the the previous votes influencing the remaining vote options. e.g. red beats green, blue beats green, blue beats yellow... so we assume that green beats yellow. This is A method for reducing the overall number of decisions to be made. We should conduct a full team input on this and any other ways of optimizing number of decisions to be made.\"): THE DECISION-COUNT OPTIMIZATION CONVENES AT ITS OWN EFFORT — the full-team input the directive's own form (every seat participating at the research stage: the prior-art census, the mechanism read, the arithmetic, the seams, the adversarial, the recommendation — the design ruling the pilot on the full record, the build only after). THE CONCEPT CARRIED VERBATIM, NEVER CORRECTED — the transitive-inference example quoted as given; the classic form (A beats B, B beats C ⟹ the A-vs-C ask informed or skipped) the research's own formalization; the sound-inference question itself research ground (what inference rules are sound over votes; the example's own structure a formalization case, never a correction). THE HONEST GROUNDS NAMED AT THE CONVENING: the current form (the id-sorted pairwise schedule — every pair asked, C(n,2) asks, the corroboration floor doubling the minimum: >=1 human AND >=1 llm per pair); the cycle risk (the tally's own cycle line — real preferences can be non-transitive; the inference's contradiction handling a design question, never assumed away); the budget-curve's ground (the measured claim compares pairs+tally vs absolute sizing AT EQUAL BUDGET — the decision reduction re-measured at the same methodology, the quality bar held); the corroboration floor's interplay (inference-skipped pairs' floor standing a design ruling — the assume-vs-verify question); the scale fence's connection named honestly (the >100-item fence banked until the real earn — C(100,2) x 3 = 14,850 judgments vs an O(n log n) form's order of ~1,300: the fence's named unlock CANDIDATE, the research's finding to make, never pre-ruled). THE METHOD SPACE OPEN AT THE CONVENING (enumerated never exhausted): the transitive inference lane; the sorting-theoretic bound (O(n log n) vs O(n-squared)); the statistical models (Elo/Bradley-Terry, confidence-bounded ranking at fewer samples); the adaptive scheduling lane (information gain); the early-stopping lane; any other method the full team surfaces. THE FREE-TIER LAW CARRIES. THE FULL JUNRO, ALL SEATS PARTICIPATING.",
+          "ruled_at": "2026-11-29",
+          "actor": "shinko"
+        },
+        {
+          "text": "THE DESIGN GATE'S RULING (the collaborator, 2026-11-29, at G-DECISION-DESIGN — green, the pilot earned): THE COMPOSED SET THE RULED METHOD — the win-rate semantics PRESERVED (the reduction bought at the pair-set layer, never the score layer); the spec's ten sections the build's ground: the manifest carries the POLICY + the SEED (register-time, written once — the additive seventh key); the LICENSE CLASSES DERIVE at serve/tally time from (ids, seed, policy, vote-log), never stored, ONE derivation home, the tally-time validator closing the gaming vector; ONE ORDER PER COUNTED ASK (the both-orders discipline the datum's own instrument, never a standing law — the replication's 188 vs 156 = 0.83× the refused form); the CONTRADICTION LOOP bounded (the poisoned cluster withdrawn + re-asked, one round, 2 votes, counted pairs never re-asked — the cap traced at 156 = the floor-min, the worst case 1.0x never negative, the unbounded escalation foreclosed); THE S-CURVE honest (s=10 pre-registered from the 41 licensed skips; the diffuse 84% carried beside the concentrated 24.4% catch at N=41; the 2-edge-disjoint mitigation the spine's design preference); THE STAR PROBLEM ruled (the spanning tree the gate's legality never sufficiency — the variance ruled honest, the re-measurement the verdict's carrier, the K=2 denominator floor banked for the fence's era); THE DERIVATION a pure set-keyed function of (ids, seed, vote-log) with the served-subset-of-declared invariant tested; THE REPLAY over RUN-0008's recorded votes the like-for-like quality instrument (the fresh sitting the serving lane's test — the pilot's two-instrument form); THE FLOOR RE-RULED verify-sampled (the sampled 10 extend the instrument, the unsampled 31 waived — the told language \"WITH\" never \"iff\", the four told homes the public-story unit's cargo); THE QUALITY BAR at the budget-curve's instrument (the reference pinned at RUN-0008's 319-vote state, tau-b at the tied-reference form, R13's 0.8 floor, the null's three-way form, the expected 94-114 votes at 1.56x-1.66x vs the floor-min — an ASSUMED earn, never certified). THE BUILD LANE'S MAP: the pilot unit (the scheduler's evolution: the spine in the serve walk + the derivation module + the manifest's seventh key + the contradiction loop + the validator), the re-measurement unit (the replay), the public-story unit (the told homes' amendments) — n=13 ONLY, the >100-item unlock BANKED (a future ruled act on the pilot's measured verdict); the free-tier law, the transport law, the serialization law, the zero-ignore bar carried whole.",
+          "ruled_at": "2026-11-29",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}

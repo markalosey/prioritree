@@ -292,6 +292,7 @@ def test_accept_the_eleven_request_arc(service: tuple[httpx.Client, str]) -> Non
             },
         },
         "algorithm_version": "win-rate-v1",
+        "coverage_form": "full-v1",
     }
 
 

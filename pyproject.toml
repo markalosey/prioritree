@@ -273,6 +273,18 @@ select = ["ALL"]
 # named per this one file — never a global.
 "tests/conftest.py" = ["F401"]
 
+# RULING (the pilot brief §1 + G-PILOT-BRIEF approved 2026-11-29, the composed set's ruled one-body form —
+# the design synthesis reports/synthesize/decision-design.md at G-DECISION-DESIGN): S311 — the derivation's ONE
+# random.Random(seed) instance is the s-draw's ruled reproducibility seam (the seed IS the input: the same seed
+# always yields the same permutation — a SEEDED SIMULATION, stdlib-reproducible, private state, never a
+# cryptographic surface; the acceptance.py/budget_curve.py S311 precedent re-carried at the derivation tier).
+# C901 + PLR0912 + PLR0915 — derive's complexity (16 past 10), branch count (16 past 12), and statement count
+# (56 past the rule's 50) ARE
+# the composed set's one-body whole (the spine, the licenses, the draw, and the loop one pure set-keyed body —
+# "the derivation IS the record's legibility"; the web.py C901 + the calculate.py PLR0915 rulings the precedents
+# re-carried at the derivation tier — the one-body legibility the design ruled). The ignores ARE the rulings, named.
+"src/prioritree/derivation.py" = ["S311", "C901", "PLR0912", "PLR0915"]
+
 [tool.ruff.format]
 quote-style = "double"
 

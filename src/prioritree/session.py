@@ -32,6 +32,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+from prioritree.derivation import AskPolicy, derive
 from prioritree.policy import missing_classes
 from prioritree.registry import (
     ItemRow,
@@ -206,6 +207,7 @@ class Session:
         items: Sequence[Sequence[str] | ItemRow],
         operator: OperatorDeclaration,
         quorum: int = 1,
+        ask_policy: dict[str, int | str] | None = None,
     ) -> tuple[str, RunManifest, int]:
         """Register the run — verbatim delegation to the registry, wrapped.
 
@@ -225,7 +227,7 @@ class Session:
         delegation), the five-op interface.
         """
         try:
-            return self._registry.register_run(items, operator, quorum)
+            return self._registry.register_run(items, operator, quorum, ask_policy)
         except RegistryRefusedError as refusal:
             raise VotesRefusedError(
                 expected=refusal.expected,
@@ -275,6 +277,59 @@ class Session:
         queue = schedule_pairs([row.id for row in manifest.items], seed=resolved)
         census = self._ledger.read_vote_state(run_id)
         corroborations = _counted_class_counts(manifest.run_id, census.vote_log)
+        # The policy branch — the manifest's ask_policy present: the derivation's
+        # ask-order drives the walk (the spine's order, the census-aware pick
+        # preserved — the first pair in ask_order + re_asks under quorum or
+        # uncorroborated); absent: the legacy full-queue walk below,
+        # byte-identical (the additive law, pilot.md §3).
+        ask_policy = getattr(manifest, "ask_policy", None)
+        if ask_policy is not None:
+            manifest_order = tuple(row.id for row in manifest.items)
+            policy = AskPolicy(
+                kind=ask_policy["kind"],
+                s=ask_policy["s"],
+                seed=ask_policy["seed"],
+                manifest_order=manifest_order,
+            )
+            derived = derive(
+                frozenset(manifest_order),
+                ask_policy["seed"],
+                policy,
+                [
+                    {
+                        "vote_id": record.vote_id,
+                        "run_id": record.run_id,
+                        "pair": (record.pair.item_a, record.pair.item_b),
+                        "winner": record.winner,
+                        "comparator_id": record.comparator_id,
+                        "comparator_class": record.comparator_class,
+                        "supersedes": record.supersedes,
+                    }
+                    for record in census.vote_log
+                ],
+            )
+            for pair in derived.ask_order + derived.re_asks:
+                canon = Pair(pair[0], pair[1])
+                count = census.per_pair_counts[canon]
+                if count < manifest.quorum or missing_classes(corroborations.get(canon, {})):
+                    return (pair[0], pair[1], count)
+            counted = sum(1 for kind in derived.license_classes.values() if kind != "closure-licensed")
+            raise ExhaustedQueue(
+                expected=(
+                    f"all {counted} counted pairs (the spine's asked pairs WITH the verify-samples) at quorum "
+                    f"k={manifest.quorum} AND corroborated (>=1 human AND >=1 llm per pair); the licensed "
+                    "skips waived at the floor's per-pair law, audited at the s-sample"
+                ),
+                found=(
+                    "the queue is exhausted — the walk fell through with no under-quorum or "
+                    "uncorroborated pair (every pair at quorum on the census's AS-IS counts AND "
+                    "corroborated on the counted votes' per-class rollup)"
+                ),
+                next_action=(
+                    "call tally_rank(run_id) — the tally path (R12's DONE; a standing correction "
+                    "can still SAFE HALT it — the census-vs-weighted seam, named and carried)"
+                ),
+            )
         for pair in queue:
             count = census.per_pair_counts[pair]
             if count < manifest.quorum or missing_classes(corroborations.get(pair, {})):

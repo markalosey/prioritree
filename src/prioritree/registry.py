@@ -86,6 +86,7 @@ class RunManifest:
     operator: OperatorDeclaration
     quorum: int
     registered_at: str
+    ask_policy: dict[str, int | str] | None = None
 
 
 class RegistryRefusedError(Exception):
@@ -323,6 +324,7 @@ class Registry:
         items: Sequence[Sequence[str] | ItemRow],
         operator: OperatorDeclaration,
         quorum: int = 1,
+        ask_policy: dict[str, int | str] | None = None,
     ) -> tuple[str, RunManifest, int]:
         """Register the run: validate the payload, mint RUN-{####}, freeze it.
 
@@ -358,6 +360,7 @@ class Registry:
             operator=OperatorDeclaration(id=op_id, question=op_question, verdicts=frozenset(op_verdicts)),
             quorum=quorum_value,
             registered_at=datetime.now(UTC).isoformat(timespec="microseconds"),
+            ask_policy=ask_policy,
         )
         self._manifests[run_id] = manifest
         return run_id, manifest, len(self._manifests)

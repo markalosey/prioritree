@@ -152,6 +152,7 @@ def test_tally_success(client: TestClient) -> None:
             },
         },
         "algorithm_version": "win-rate-v1",
+        "coverage_form": "full-v1",
     }
 
 

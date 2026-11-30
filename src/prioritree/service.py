@@ -66,12 +66,12 @@ import hashlib
 import logging
 import os
 from dataclasses import asdict, replace
-from typing import TYPE_CHECKING, Annotated, Final, cast
+from typing import TYPE_CHECKING, Annotated, Final, Literal, cast
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from prioritree.key_store import KeyRecord, KeyStore, render_boot_marker, resolve_auth_mode, resolve_keys_home
@@ -149,6 +149,31 @@ _WEB_KEY_PRESENT: Final[str] = os.environ.get(_WEB_KEY_ENV, "")
 _WEB_LANE_DIGEST: Final[str] = hashlib.sha256(_WEB_KEY_PRESENT.encode()).hexdigest() if _WEB_KEY_PRESENT else ""
 
 
+class AskPolicyBody(BaseModel):
+    """AskPolicyBody — the register wire's ask-policy object: the spine's kind, the draw count, the draw seed.
+
+    Purpose: carry the register body's optional ask_policy member in the
+    manifest's own seventh-key shape — kind (the spine's one legal class, a
+    closed vocabulary policed at the schema: the door's register writes the
+    policy verbatim, the load pre-pass the grammar's cited home), s (the
+    verify-sample draw count, >= 1, default 10 — the pilot's own form), and
+    seed (the draw's seed; ABSENT the door mints derive_seed(run_id) at the
+    register act, written ONCE; PRESENT the caller's seed rides verbatim).
+    Refuses when: never in Python — the VALIDATION is the model's own: a kind
+    outside the spine's class, a mistyped member, or s below 1 raises
+    RequestValidationError at FastAPI's door, re-badged to 400 by the
+    app-level handler (the malformed request's own status).
+    Re-run: idempotent — a value type; the same bytes construct the same model.
+    Touches: nothing — a request model (Pydantic's own validation).
+    Provenance: pilot.md §2 (the seventh key's exact shape + the register
+    surface's opt-in ruling), Q-service-routes, G-SERVICE-FACE.
+    """
+
+    kind: Literal["binary-insertion-spine"] = "binary-insertion-spine"
+    s: int = Field(ge=1, default=10)
+    seed: int | None = None
+
+
 class RegisterRunRequest(BaseModel):
     """RegisterRunRequest — the register wire body: the items, the operator, the question, the quorum.
 
@@ -175,6 +200,7 @@ class RegisterRunRequest(BaseModel):
     operator_id: str
     question: str
     quorum: int = 1
+    ask_policy: AskPolicyBody | None = None
 
 
 class CastVoteRequest(BaseModel):
@@ -495,8 +521,13 @@ def register(request: Request, body: RegisterRunRequest, record: _RegisterDoor) 
     """
     seam = cast("Serialize", request.app.state.seam)
     operator = OperatorDeclaration(id=body.operator_id, question=body.question)
+    ask_policy: dict[str, int | str] | None = None
+    if body.ask_policy is not None:
+        ask_policy = {"kind": body.ask_policy.kind, "s": body.ask_policy.s}
+        if body.ask_policy.seed is not None:
+            ask_policy["seed"] = body.ask_policy.seed
     try:
-        stem = seam.register(body.items, operator, body.quorum)
+        stem = seam.register(body.items, operator, body.quorum, ask_policy)
     except StoreRefusedError as refusal:
         return JSONResponse(status_code=404, content=render_refusal(refusal))
     except VotesRefusedError as refusal:

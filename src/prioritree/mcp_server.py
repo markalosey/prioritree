@@ -145,8 +145,28 @@ _lock = Lock(STORE_HOME)
 server = OunceServer(name="prioritree", **compose_door_kwargs())
 
 
+class AskPolicyBody(BaseModel):
+    """AskPolicyBody -- the register tool's ask-policy object: the spine's kind, the draw count, the draw seed."""
+
+    kind: Literal["binary-insertion-spine"] = Field(
+        default="binary-insertion-spine",
+        description="The ask policy's kind -- 'binary-insertion-spine' (the binary-insertion spine).",
+    )
+    s: int = Field(
+        ge=1,
+        default=10,
+        description="The verify-sample draw count over the closure-licensed skips (default: 10).",
+    )
+    seed: int | None = Field(
+        default=None,
+        description="The draw's seed; omitted, the door mints derive_seed(run_id) at register.",
+    )
+
+
 class RegisterInput(BaseModel):
-    """RegisterInput -- the register tool's body: the items as bare ids, the operator, the quorum."""
+    """RegisterInput -- the register tool's body: the items as bare ids, the operator, the quorum,
+    the optional ask policy.
+    """
 
     items: list[str] = Field(
         min_length=2,
@@ -155,6 +175,7 @@ class RegisterInput(BaseModel):
     quorum: int = Field(ge=1, default=1)
     operator_id: str = Field(min_length=1)
     question: str = Field(min_length=1)
+    ask_policy: AskPolicyBody | None = None
 
     @field_validator("items")
     @classmethod
@@ -525,12 +546,23 @@ def register(body: RegisterInput) -> RegisterAck:
     handle -- carry it to every later call; re-registering the same items
     mints a NEW run -- the idempotency replay covers a retried identical
     call within a session; a deliberately changed list is a new run.
+    ask_policy optional: the sitting's opt-in composed ask set -- the flat
+    object {kind: "binary-insertion-spine", s: the verify-sample draw count
+    (default 10), seed: the draw's seed (omitted, the door mints
+    derive_seed(run_id) at register)}; omitted, the legacy full schedule
+    (every pair asked).
     """
+    ask_policy: dict[str, int | str] | None = None
+    if body.ask_policy is not None:
+        ask_policy = {"kind": body.ask_policy.kind, "s": body.ask_policy.s}
+        if body.ask_policy.seed is not None:
+            ask_policy["seed"] = body.ask_policy.seed
     try:
         stem = _seam.register(
             [(item_id, item_id) for item_id in body.items],
             OperatorDeclaration(id=body.operator_id, question=body.question),
             body.quorum,
+            ask_policy,
         )
     except (StoreRefusedError, VotesRefusedError) as refusal:
         raise _refuse(refusal) from refusal

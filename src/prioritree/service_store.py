@@ -107,6 +107,7 @@ class Serialize:
         items: Sequence[Sequence[str] | ItemRow],
         operator: OperatorDeclaration,
         quorum: int = 1,
+        ask_policy: dict[str, int | str] | None = None,
     ) -> str:
         """Register the run under the file lock outermost — the whole mkdir-scan-mint-write in one acquire.
 
@@ -129,7 +130,7 @@ class Serialize:
         G-SERVICE-STORE.
         """
         with Lock(self._store_home), self._lock:
-            return Persist.register(self._store_home, items, operator, quorum).run_id
+            return Persist.register(self._store_home, items, operator, quorum, ask_policy).run_id
 
     def serve(self, run_id: str, seed: int | None = None) -> tuple[str, str, int]:
         """Serve the next open pair under the file lock outermost — the load and the read in one acquire.

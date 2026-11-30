@@ -24,8 +24,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
+from prioritree.derivation import AskPolicy, derive
 from prioritree.policy import missing_classes
 from prioritree.refusal_record import record_refusal
 from prioritree.scheduler import schedule_pairs
@@ -118,6 +119,7 @@ class TallyResult:
     per_item_ties: Mapping[str, int]
     coverage: CoverageDatum
     algorithm_version: str
+    coverage_form: str
 
 
 class TallyRefusedError(Exception):
@@ -296,6 +298,30 @@ def _dominance_adjacency(ids: Sequence[str], preference: Mapping[Pair, tuple[int
     for neighbors in adjacency.values():
         neighbors.sort()
     return adjacency
+
+
+def _reach(adjacency: Mapping[str, Sequence[str]], start: str) -> set[str]:
+    """Reach — the set of nodes reachable from start over the dominance adjacency.
+
+    Purpose: the tally-time validator's reachability reader — a plain
+    deterministic walk (a stack and a seen set over the dominance graph's
+    own adjacency), answering whether the counted graph carries a directed
+    path from a closure-licensed pair's stronger item to its weaker (the
+    license's own form: an earlier chain item beats the later).
+    Refuses when: never — a pure traversal.
+    Re-run: deterministic — the same (adjacency, start) yields the same set.
+    Touches: nothing — pure over its arguments.
+    Provenance: pilot.md §4 (the tally-time validator), the
+    decision-optimization effort, packet synthesize/pilot-patch.
+    """
+    seen: set[str] = {start}
+    stack: list[str] = [start]
+    while stack:
+        for neighbor in adjacency[stack.pop()]:
+            if neighbor not in seen:
+                seen.add(neighbor)
+                stack.append(neighbor)
+    return seen
 
 
 def _find_cycle(ids: Sequence[str], preference: Mapping[Pair, tuple[int, int]]) -> tuple[tuple[str, str], ...]:
@@ -505,12 +531,75 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
     """
     # (1) THE WEIGHTING PASS — the run filter, then the exclusion set E.
     ids = tuple(row.id for row in manifest.items)
-    expected_pairs = schedule_pairs(ids)
+    # THE POLICY-KEYED UNIVERSE — the manifest's ask_policy present: the
+    # expected universe = the derivation's counted set (the ask_order + the
+    # sampled pairs; the closure-licensed skips EXCLUDED from the gate's
+    # demand — the re-scoped coverage); absent: the legacy full C(n,2)
+    # universe UNCHANGED (byte-identical, the additive law — pilot.md §4).
+    ask_policy = manifest.ask_policy
+    if ask_policy is None:
+        expected_pairs = schedule_pairs(ids)
+        coverage_form = "full-v1"
+        derived = None
+    else:
+        policy = AskPolicy(
+            kind=cast("str", ask_policy["kind"]),
+            s=cast("int", ask_policy["s"]),
+            seed=cast("int", ask_policy["seed"]),
+            manifest_order=ids,
+        )
+        derived = derive(
+            frozenset(ids),
+            cast("int", ask_policy["seed"]),
+            policy,
+            [
+                {
+                    "vote_id": record.vote_id,
+                    "run_id": record.run_id,
+                    "pair": (record.pair.item_a, record.pair.item_b),
+                    "winner": record.winner,
+                    "comparator_id": record.comparator_id,
+                    "comparator_class": record.comparator_class,
+                    "supersedes": record.supersedes,
+                }
+                for record in vote_log
+            ],
+        )
+        licensed = {
+            pair for pair, license_kind in derived.license_classes.items() if license_kind == "closure-licensed"
+        }
+        expected_pairs = tuple(
+            pair for pair in schedule_pairs(ids) if (pair.item_a, pair.item_b) not in licensed
+        )
+        coverage_form = "spine-sampled-v1"
     counted = _counted_records(manifest, vote_log)
 
     # (2) THE COUNTING PASS — the weighted counts, the positional mapping.
     state = _count_votes(ids, expected_pairs, counted)
 
+    # (3b) THE TALLY-TIME VALIDATOR — the policy-keyed gate's own pre-leg:
+    # every closure-licensed pair checked for a directed path in the counted
+    # graph (the derivation's own license map re-derived at the tally — the
+    # same pure call the session uses); a dressed license (a licensed pair
+    # whose license the counted graph contradicts) → the three-part refusal,
+    # the gate halts — never cured by voting.
+    if derived is not None:
+        adjacency = _dominance_adjacency(ids, state.preference)
+        unpathed = [
+            pair
+            for pair, license_kind in sorted(derived.license_classes.items())
+            if license_kind == "closure-licensed"
+            and pair[1] not in _reach(adjacency, pair[0])
+        ]
+        if unpathed:
+            raise TallyRefusedError(
+                expected="every closure-licensed pair pathed in the counted graph",
+                found=(
+                    "dressed licenses (unpathed): "
+                    + ", ".join(f"({item_a}, {item_b})" for item_a, item_b in unpathed)
+                ),
+                next_action="a validator failure is a derivation bug — never cured by voting",
+            )
     # (3) THE COVERAGE GATE — before the score (division safety).
     comparisons = {item_id: state.wins[item_id] + state.losses[item_id] + state.ties[item_id] for item_id in ids}
     zero_coverage = sorted(item_id for item_id in ids if comparisons[item_id] == 0)
@@ -569,4 +658,5 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
             done=True,
         ),
         algorithm_version=TALLY_ALGORITHM,
+        coverage_form=coverage_form,
     )

@@ -37,6 +37,7 @@ from typing import TYPE_CHECKING, Final, cast
 
 from prioritree.refusal_record import record_refusal
 from prioritree.registry import OperatorDeclaration, Registry
+from prioritree.scheduler import derive_seed
 from prioritree.session import Session
 from prioritree.votes import (
     COMPARATOR_CLASSES,
@@ -324,6 +325,60 @@ def _read_presentation_order_field(line: Mapping[str, object], position: int, ru
     return value
 
 
+def _read_ask_policy_field(
+    line: Mapping[str, object],
+    position: int,
+    run_file: Path,
+) -> dict[str, int | str] | None:
+    """Read the manifest's ask_policy — the absent field None, the present field grammar-checked.
+
+    Purpose: the seventh key's honest read — the ABSENT field returns None
+    (the legacy six-key line's own form: the downstream legacy full-schedule
+    behavior, the additive law — every pre-key run file loads byte-identically);
+    the PRESENT field must carry its grammar whole (kind exactly
+    "binary-insertion-spine", s an int >= 1, seed an int — the _require_*
+    discipline's own field helpers reused), a malformed policy refusing
+    ThreePart-shaped naming the line (StoreRefusedError, the load refuses
+    the corrupt file whole).
+    Refuses when: the field is present but malformed — not an object, a
+    missing or mistyped member, the wrong kind, or s below 1.
+    Re-run: deterministic — the same line raises the same refusal or returns
+    the same policy.
+    Touches: nothing — a pure validation over its arguments.
+    Provenance: pilot.md §2 (the seventh key's exact shape + the loader's
+    back-compat), run-store-brief §4 triggers 3-4 (the form-check school).
+    """
+    if "ask_policy" not in line:
+        return None
+    value = line["ask_policy"]
+    if not isinstance(value, dict):
+        _expected = "the 'ask_policy' field a flat JSON object (kind, s, seed)"
+        raise StoreRefusedError(
+            expected=_expected,
+            found=f"line {position}: {value!r}",
+            next_action=_repair_path(run_file),
+        )
+    policy_object = cast("dict[str, object]", value)
+    kind_value = _require_str_field(policy_object, "kind", position, run_file)
+    if kind_value != "binary-insertion-spine":
+        _expected = "kind exactly 'binary-insertion-spine'"
+        raise StoreRefusedError(
+            expected=_expected,
+            found=f"line {position}: kind got {kind_value!r}",
+            next_action=_repair_path(run_file),
+        )
+    s_value = _require_int_field(policy_object, "s", position, run_file)
+    if s_value < 1:
+        _expected = "s an int >= 1"
+        raise StoreRefusedError(
+            expected=_expected,
+            found=f"line {position}: s got {s_value!r}",
+            next_action=_repair_path(run_file),
+        )
+    seed_value = _require_int_field(policy_object, "seed", position, run_file)
+    return {"kind": kind_value, "s": s_value, "seed": seed_value}
+
+
 def _require_items_field(line: Mapping[str, object], position: int, run_file: Path) -> list[tuple[str, str]]:
     """Return the manifest's items as (id, label) pairs, payload order preserved.
 
@@ -586,6 +641,7 @@ class Persist:
         items: Sequence[Sequence[str] | ItemRow],
         operator: OperatorDeclaration,
         quorum: int = 1,
+        ask_policy: dict[str, int | str] | None = None,
     ) -> Persist:
         """Register the run at the door and write its manifest line.
 
@@ -610,11 +666,11 @@ class Persist:
         spaces), Q-cli-persistence, G-RUN-STORE condition 2.
         """
         session = Session(Registry())
-        run_id, manifest, _count = session.register_run(items, operator, quorum)
+        run_id, manifest, _count = session.register_run(items, operator, quorum, ask_policy)
         store_home.mkdir(parents=True, exist_ok=True)
         run_file = store_home / f"{_RUN_FILE_PREFIX}{cls._scan_next_run_number(store_home):04d}{_RUN_FILE_SUFFIX}"
         persist = cls(session, run_id, run_file, manifest)
-        manifest_line = {
+        manifest_line: dict[str, object] = {
             "kind": _KIND_MANIFEST,
             "run_id": manifest.run_id,
             "items": [[row.id, row.label] for row in manifest.items],
@@ -626,6 +682,18 @@ class Persist:
             "quorum": manifest.quorum,
             "registered_at": manifest.registered_at,
         }
+        if ask_policy is not None:
+            # The seed's mint (pilot.md §2): a policy riding without a seed —
+            # every surface's absent-knob form — takes the reserved seam's own
+            # resolved value, derive_seed(run_id), minted ONCE here at the
+            # register act (the one place the door's run_id is known before
+            # the single write); the in-place fill reaches the registry's
+            # manifest (the same dict object) and the written line alike, so
+            # the load pre-pass always finds the concrete int its grammar
+            # demands.
+            if "seed" not in ask_policy:
+                ask_policy["seed"] = derive_seed(run_id)
+            manifest_line["ask_policy"] = ask_policy
         persist._append_line(
             manifest_line,
             expected="the manifest line durable on disk at register_run's return (the single write, once)",
@@ -706,6 +774,7 @@ class Persist:
             )
         manifest_line = lines[0]
         manifest_position = 1
+        ask_policy = _read_ask_policy_field(manifest_line, manifest_position, run_file)
         manifest_run_id = _require_str_field(manifest_line, "run_id", manifest_position, run_file)
         manifest_items = _require_items_field(manifest_line, manifest_position, run_file)
         operator_object = _require_operator_field(manifest_line, manifest_position, run_file)
@@ -754,7 +823,7 @@ class Persist:
             question=operator_question,
             verdicts=declared_verdicts_set,
         )
-        _new_run_id, manifest, _count = session.register_run(manifest_items, operator, quorum_value)
+        _new_run_id, manifest, _count = session.register_run(manifest_items, operator, quorum_value, ask_policy)
         # The in-order re-casts through the door — the dedup index rebuilt BY
         # the re-casts themselves (the key's members are the eight fields,
         # neither stamp nor id; the file never carries it); a doubled line
