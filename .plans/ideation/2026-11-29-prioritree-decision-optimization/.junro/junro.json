@@ -129,6 +129,58 @@
                 "verification": "gate"
               }
             ]
+          },
+          {
+            "id": "build/tie-cure",
+            "owner": "jikko",
+            "gate": "G-TIE-CURE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "brief-read",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "id": "patch-lands",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "id": "arcs-land",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "id": "floor-green",
+                "executor": "deterministic",
+                "member": "jikko",
+                "tool": "test",
+                "verification": "gate"
+              },
+              {
+                "id": "lint-typecheck-green",
+                "executor": "deterministic",
+                "member": "jikko",
+                "tool": "lint",
+                "verification": "gate"
+              },
+              {
+                "id": "independent-verify",
+                "executor": "semantic",
+                "member": "kensho",
+                "verification": "assessment"
+              },
+              {
+                "id": "report-filed",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              }
+            ]
           }
         ]
       },
@@ -194,6 +246,20 @@
             "id": "synthesize/re-measure",
             "owner": "togo",
             "gate": "G-RE-MEASURE-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/tie-cure",
+            "owner": "togo",
+            "gate": "G-TIE-CURE-BRIEF",
             "revert": "one-increment",
             "steps": [
               {
@@ -580,6 +646,22 @@
         "actor": "shinko",
         "timestamp": "2026-12-01T21:45:03Z",
         "op": "add-gate"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-tie-seam\", \"ruling\": \"THE CURE RULING (the collaborator, 2026-12-01, at G-TIE-SEAM — green, on the full record: togo's synthesis at reports/synthesize/tie-seam.md, the five legs whole, landed 130f45a): THE CORRECTED (b) RULED — the tie-aware license in its COUNTED frame: the 15 closure-licensed pairs converted to counted at the record's own votes (the universe 124, zero new asks, the cap held at the 156 floor-min — the worst case 1.0× never below); TIE-CARRIED narrowed to the 4 genuine 2-2 ties ((w03,w07), (w03,w13), (w04,w09), (w04,w13) — zero votes, zero precedence, the record's \\\"indistinguishable\\\" carried at the emission, the τ-b's exclusion DISCLOSED: the 4 vanish from the denominator, 5.1% of the universe, the density axis named in the label); the validator BIDIRECTIONAL (strict pairs must be pathed, tie-carried pairs must not — the catch instrument strengthened) with the path law's direction RE-RULED (the assertion's direction the chain order; the canonical id-sorted convention named as the id-bias and cured at the validator's demand); the s-draw's re-registration ruled at the brief (the pool 41→26, a NEW ruling owed — never a silent re-base; the audit catch re-priced 24.4%→38.5%, the denominator artifact named). THE EARN'S HONEST LABEL CARRIED: 1.2581× — ~19% below the assumed band's floor (the band itself dead at RUN-0008's realized tie structure; the measurement will report smaller than the design assumed — the haircut stated, never hidden). (a) THE PROBE-TIE RE-ASK BANKED never refused — the live refinement lane, its condition named (a live sitting's persistent 1-1 probe split surviving the round cap), its prices carried (110 / 1.4182× / the floor-min breached by 16 / the 16 unservable judgments), its owed-before-firing named (A3 the uncured direction half, A4 the disposition's price, A5 the noise-edge buy, A6 the name collision). THE BUILD LANE FIRES at the ruled map: the brief at G-TIE-CURE-BRIEF (togo), the build at G-TIE-CURE (jikko, kensho verifying independently), the re-fire at G-REFIRE (the as-fired instrument at the cured tree — the τ-b at the tied-reference form, R13's 0.8 floor, the three-way verdict, the denominator re-traced at 124). The bounds carried whole: the refused datum standing append-only, the free-tier law, the zero-ignore bar, the n=13 fence.\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T22:18:47Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-TIE-CURE\", \"increment\": \"build/tie-cure\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-TIE-CURE-BRIEF\", \"packets\": [\"discover/tie-cure\", \"understand/tie-cure\"], \"synthesize_increment\": \"synthesize/tie-cure\"}, \"stage\": \"build\", \"steps\": \"[{\\\"id\\\": \\\"brief-read\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"patch-lands\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"arcs-land\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"floor-green\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"test\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"id\\\": \\\"lint-typecheck-green\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"lint\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"id\\\": \\\"independent-verify\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"report-filed\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T22:19:21Z",
+        "op": "add-increment"
       }
     ]
   },
@@ -609,7 +691,14 @@
     {
       "id": "Q-tie-seam",
       "question": "The tie-seam question — the spine-sampled form's refusal at RUN-0008's tie structure (G-REMEASURE's carried finding, the design's next question, the collaborator's ruled convening 2026-12-01): the replay's honest fourth outcome (the reduced tally REFUSED at the validator — 15 unpathed closure-licensed pairs named verbatim, the tie-left/no-edge interplay the datum's own anatomy) owed its mechanism read and its cure ruling: the binary-insertion spine's tie-left law (a tie verdict at a probe places the item left, contributing NO directed edge to the counted graph) against the closure licenses built on paths through edges that never formed at RUN-0008's realized tie structure; the cure candidates named never pre-ruled: (a) THE PROBE-TIE RE-ASK (a tie at a spine probe re-entering the ask-set as its own counted pair — the counted universe growing by the tie count, the earn's price re-traced at the grown denominator, the worst case re-capped) vs (b) THE TIE-AWARE LICENSE (the license derivation treating tie placements as their own class — the closure law re-ruled at the tie, the no-edge anatomy priced into the license's own soundness, the validator's expectation amended to match); the full read the ground (the datum at the evidence home — re-measure-replay.md; the re-measure report; the derivation module's own tie-left bytes; the pilot brief's §1; the design synthesis's spine rules); the composition at keikaku's hands over the full record, the ruling at the collaborator's gate; the earn's measurement the hostage (the assumed earn UNMEASURED through this instrument until the seam resolves); the free-tier law, the append-only law, the zero-ignore bar, the n=13 fence carried whole?",
-      "status": "open"
+      "status": "open",
+      "rulings": [
+        {
+          "text": "THE CURE RULING (the collaborator, 2026-12-01, at G-TIE-SEAM — green, on the full record: togo's synthesis at reports/synthesize/tie-seam.md, the five legs whole, landed 130f45a): THE CORRECTED (b) RULED — the tie-aware license in its COUNTED frame: the 15 closure-licensed pairs converted to counted at the record's own votes (the universe 124, zero new asks, the cap held at the 156 floor-min — the worst case 1.0× never below); TIE-CARRIED narrowed to the 4 genuine 2-2 ties ((w03,w07), (w03,w13), (w04,w09), (w04,w13) — zero votes, zero precedence, the record's \"indistinguishable\" carried at the emission, the τ-b's exclusion DISCLOSED: the 4 vanish from the denominator, 5.1% of the universe, the density axis named in the label); the validator BIDIRECTIONAL (strict pairs must be pathed, tie-carried pairs must not — the catch instrument strengthened) with the path law's direction RE-RULED (the assertion's direction the chain order; the canonical id-sorted convention named as the id-bias and cured at the validator's demand); the s-draw's re-registration ruled at the brief (the pool 41→26, a NEW ruling owed — never a silent re-base; the audit catch re-priced 24.4%→38.5%, the denominator artifact named). THE EARN'S HONEST LABEL CARRIED: 1.2581× — ~19% below the assumed band's floor (the band itself dead at RUN-0008's realized tie structure; the measurement will report smaller than the design assumed — the haircut stated, never hidden). (a) THE PROBE-TIE RE-ASK BANKED never refused — the live refinement lane, its condition named (a live sitting's persistent 1-1 probe split surviving the round cap), its prices carried (110 / 1.4182× / the floor-min breached by 16 / the 16 unservable judgments), its owed-before-firing named (A3 the uncured direction half, A4 the disposition's price, A5 the noise-edge buy, A6 the name collision). THE BUILD LANE FIRES at the ruled map: the brief at G-TIE-CURE-BRIEF (togo), the build at G-TIE-CURE (jikko, kensho verifying independently), the re-fire at G-REFIRE (the as-fired instrument at the cured tree — the τ-b at the tied-reference form, R13's 0.8 floor, the three-way verdict, the denominator re-traced at 124). The bounds carried whole: the refused datum standing append-only, the free-tier law, the zero-ignore bar, the n=13 fence.",
+          "ruled_at": "2026-12-01",
+          "actor": "shinko"
+        }
+      ]
     }
   ]
 }
