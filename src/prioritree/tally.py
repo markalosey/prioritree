@@ -220,6 +220,12 @@ def _count_votes(
     losses: dict[str, int] = dict.fromkeys(ids, 0)
     ties: dict[str, int] = dict.fromkeys(ids, 0)
     for record in counted:
+        # The re-scope's waiver law (the pilot, Q-decision-optimization): a licensed pair's
+        # records are CARRIED in the log (the write gate's legal set is the declared pairs,
+        # never the counted universe) but never COUNTED at the reduced whole — the waiver's
+        # own semantics: the pair not part of this emission's certification.
+        if record.pair not in pair_counts:
+            continue
         pair_counts[record.pair] += 1
         pair_class_counts[record.pair][record.comparator_class] += 1
         item_a, item_b = record.pair.item_a, record.pair.item_b

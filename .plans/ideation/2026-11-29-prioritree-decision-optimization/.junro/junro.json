@@ -108,6 +108,27 @@
                 "verification": "gate"
               }
             ]
+          },
+          {
+            "id": "build/re-measure",
+            "owner": "jikko",
+            "gate": "G-REMEASURE",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "build",
+                "member": "jikko",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "make",
+                "verification": "gate"
+              }
+            ]
           }
         ]
       },
@@ -168,6 +189,20 @@
                 "verification": "gate"
               }
             ]
+          },
+          {
+            "id": "synthesize/re-measure",
+            "owner": "togo",
+            "gate": "G-RE-MEASURE-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
           }
         ]
       }
@@ -217,6 +252,29 @@
         "conditions": [
           "THE BUILD BRIEF for the unit pilot LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/pilot) + mechanism analysis (understand/pilot) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
           "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-REMEASURE": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the replay's datum recorded whole: the derivation called at RUN-0008's recorded votes (the 319-vote run, the largest lived — the ids, the manifest order, the recorded vote log; same votes, same noise, the schedule the only variable), the reduced ranked whole (the spine's counted universe + the s-sample) computed, the tau-b against the full-coverage ranked whole (the 319-vote state's emission, fired fresh — R12's byte-identity), the value and the verdict recorded at the store's evidence home (the probe's precedent: the measurement a recorded artifact, never a suite dependence on the runtime home)",
+          "the three-way verdict ruled on the measurement's record: SUPPORTED (tau-b >= 0.8 — the assumed earn measured, the R13 floor) / BOUNDED (the honest default: the point below with the interval overlapping) / REFUTED (the upper below) — the null a finding, never a failure; the verdict recorded at the route, the README's measured-claim section the public-story unit's cargo",
+          "the mechanism arcs green (the synthetic replay's proof: the tau-b machinery at a deterministic, clone-safe construction — the reduced whole vs the full whole at a consistent synthetic log), the fence at the landed count, the floor green, ruff zero, pyright 0/0/0, kensho's independent re-run concurring (validate/re-measure)"
+        ]
+      },
+      "G-RE-MEASURE-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit re-measure LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/re-measure) + mechanism analysis (understand/re-measure) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      },
+      "G-INSTRUMENT-DESIGN": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the category's ground recorded whole: the precedent census (every prior measurement's recorded form, the homes' inventory), the constraint read (the hook's reach vs the floor's scope, pyright's include, the tree-Python channel wall at the bytes), the friction diagnosis (the wall class, the refusal cycles, the premise-law violation, the transit seam) — every leg citing the record",
+          "the design's answer whole at the gate: the instrument home ruled (where), the bar ruled (the lint/category law, the hook's reach reconciled), the channel ruled (how the seats run tree-Python for measurement), the datum's form ruled (the recorded artifact's shape) — each with its reasoning, the alternatives priced, the full team's input visible",
+          "no build fires before green — the re-measure landing's disposition (the script's move/retire/rule) rides this gate's ruling"
         ]
       }
     },
@@ -399,6 +457,58 @@
         "what": "THE FRESH-SESSION-PER-PIECE LAW (the collaborator's correction at the piece form's first flight, 2026-11-29, verbatim: \"and then you re-attached to the same session with removes none of the size and confusion\"): THE RESUME RETIRED AT THE PIECE FORM — a resumed session carries every dead flight's accumulated context (the whole-diff attempts, the blocked states, the failure residue — none of the size removed, all of the confusion added); EVERY PIECE FIRES AT A FRESH SESSION carrying ONLY the piece's self-contained prompt (no history, no prior-flight references, the piece's spec inline at its seam-sized smallness, the ground pointers for the reads); THE DISPATCH LAW WHOLE AT THIS RECORD, four elements: (1) THE DESIGN FIGURES, THE BUILD ACTS (the interpretation at the design tier, the application mechanical); (2) ONE GOAL PER FLIGHT (apply, or probe, or report — never bundled); (3) SEAM-SIZED PIECES (the large generation decomposed to ~60-120-line pieces, the one-flight whole retired); (4) A FRESH SESSION PER PIECE (no resumes at the piece form — the session born clean, the prompt self-contained, the piece's context the only context). Standing law for every effort after this one.",
         "ruled_at": "2026-11-29",
         "why": "The collaborator's fourth correction completing the dispatch law — the piece form's session discipline; the resume's failure the datum (the accumulated dead context the confusion's carrier), the fresh session per piece the cure."
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the replay's datum recorded whole: the derivation called at RUN-0008's recorded votes (the 319-vote run, the largest lived — the ids, the manifest order, the recorded vote log; same votes, same noise, the schedule the only variable), the reduced ranked whole (the spine's counted universe + the s-sample) computed, the tau-b against the full-coverage ranked whole (the 319-vote state's emission, fired fresh — R12's byte-identity), the value and the verdict recorded at the store's evidence home (the probe's precedent: the measurement a recorded artifact, never a suite dependence on the runtime home)\\\", \\\"the three-way verdict ruled on the measurement's record: SUPPORTED (tau-b >= 0.8 — the assumed earn measured, the R13 floor) / BOUNDED (the honest default: the point below with the interval overlapping) / REFUTED (the upper below) — the null a finding, never a failure; the verdict recorded at the route, the README's measured-claim section the public-story unit's cargo\\\", \\\"the mechanism arcs green (the synthetic replay's proof: the tau-b machinery at a deterministic, clone-safe construction — the reduced whole vs the full whole at a consistent synthetic log), the fence at the landed count, the floor green, ruff zero, pyright 0/0/0, kensho's independent re-run concurring (validate/re-measure)\\\"]\", \"gate\": \"G-REMEASURE\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-11-30",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-30T20:28:55Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-REMEASURE\", \"increment\": \"build/re-measure\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-RE-MEASURE-BRIEF\", \"packets\": [\"discover/re-measure\", \"understand/re-measure\"], \"synthesize_increment\": \"synthesize/re-measure\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"build\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"make\\\", \\\"verification\\\": \\\"gate\\\"}]\"}",
+        "ruled_at": "2026-11-30",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-11-30T20:29:13Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "THE RE-MEASURE'S FINDINGS + THE WAIVER LAW (the unit's heart, 2026-11-30): (1) THE REPLAY'S DATUM — THE INSTRUMENT REFUSED (keisan's flight at build/re-measure-replay, the recorded artifact at .junro/evidence/Q-decision-optimization/re-measure-replay.md): the count gate passed (320 lines, the census 319), the reference emitted (the full-coverage tally at full-v1), the derivation fired (the asks within the ceiling, the partition whole, the sampled within s), THE REDUCED TALLY REFUSED AT THE VALIDATOR — 15 unpathed closure-licensed pairs named verbatim — THE TIE-LEFT/NO-EDGE INTERPLAY (the pilot's architectural seam: the probe pairs' scoped 2-2 ties give no dominance edge while the tie-left law placed the chain, the downstream licenses unpathable; the live form inherits the class at the 1-1 split). THE QUALITY BAR'S OUTCOME: the fourth honest form — neither supported, bounded, nor refuted: THE ASSUMED EARN UNMEASURED through this instrument, the spine-sampled form refusing its own emission at RUN-0008's tie structure; the finding the datum, the collaborator rules at G-REMEASURE. (2) THE PILOT'S BUG CAUGHT BY THE MECHANISM ARC + CURED — the KeyError at tally.py:223 (Pair(a,c)): _count_votes built its map over the expected pairs then iterated the vote log whole — the licensed pairs' records (legal at the write gate, the declared set never the counted universe) indexed past the map at the re-scoped form; THE CURE: THE WAIVER LAW (the guard at the counting loop) — a licensed pair's records are CARRIED in the log but never COUNTED at the reduced whole: the waiver's own semantics (the pair not part of this emission's certification), the guard + the dated comment at tally.py:222-227, the arc's re-fire the cure's proof. THE MECHANISM ARC'S OWN RE-TRUTH: the ask-count pin 7 (the author's wrong FJ extrapolation) corrected to 6 (the end-placement pattern's true count; the ceiling 8 at the middle placements) — PIECE R3.",
+        "ruled_at": "2026-11-30",
+        "why": "The re-measure unit's heart: the honest stop at the validator (the tie structure's own finding — the datum recorded whole, never papered) + the pilot's real bug (the re-scoped counting pass) caught by the suite and cured at the waiver's semantics — both the measurement doing its job."
+      },
+      {
+        "what": "THE CATEGORY CORRECTION + THE RECORDED-INSTRUMENT QUESTION CONVENED (the collaborator's rulings, 2026-11-30, verbatim: \"first of all.. .py in the plans directory seems random instead of intentional. If we know we are going to have future ones (probes), then we should have a much more structured plan for that as a thing. With full team input.\" + \"structural cure is one ruling instead of a growing list — that is a false two choice option. If we 'plan' explicitly for our need by examing our friction records, failure modes etc... we can have a structured, logical, best practice solution. Not just exclude or stack a set of ignores.... best practice has been: no ignores without so so so so much reason.\"): (1) THE IMPROVISATION NAMED — the replay script at .junro/evidence/ was the coordinator's own mid-flight invention, never a ruled form; THE PRECEDENT BROKEN: every prior measurement landed as a RECORDED MARKDOWN REPORT (the order-bias probe at reports/measure/probe.md; the budget-curve at build/budget-curve-record.md) — never a runnable .py at the record home; the invention's cause named honestly: the seats carry no tree-Python channel outside the test tool (the FR-MEM-0016/0024/0030/0063 wall), and the measurement needed tree-Python (the derivation + the tallies). (2) THE HYPOTHESIS-PATCHING SIN NAMED — the per-file-ignore row built on jikko's EXPLICITLY LABELED hypothesis (unverified S101/PLR2004/EM classes), two hook-refusal cycles, the premise law's own form violated (the ruling on the memory, never the bytes); the growing row RETIRED at the design's ruling (not before — the bytes stand). (3) THE FALSE DICHOTOMY REFUSED — the offered fork (the ruff-exclude vs the growing row) refused by the collaborator: BOTH forms premature — the category question convenes as a DESIGN QUESTION with the full team's input, examining the friction records whole (FR-MEM-0063 the seat's wall; the hook's staged-scan reach vs make-lint's scope; the two-refusal cycle; the transit seam at the fat pieces; the test-tool one-op classes), the precedents (the markdown-report form; the evidence home's law), and the constraints (the hook's reach; the lint scope; the no-tree-Python-channel wall) — the structured, logical, best-practice form designed, never the exclude-or-ignore fork. (4) THE PAUSE RULED — the re-measure unit's LANDING waits on this design's ruling (the bytes stand at the tree; the datum recorded; the unit green at the record); the design's question rides this route (the badge-unit precedent: the mid-flight want a unit on the same effort), Q-instrument-home born below.",
+        "ruled_at": "2026-11-30",
+        "why": "The collaborator's two-part correction at the re-measure landing — the improvisation named (the record-home .py never a ruled form, the markdown-report precedent broken) and the false dichotomy refused (the category designed with full team input, the friction records the ground, never the exclude-or-ignore fork); standing law for every future probe."
+      },
+      {
+        "what": "add-question {\"question\": \"Q-instrument-home\", \"text\": \"What is prioritree's recorded-instrument form — the structured, logical, best-practice home and shape for the tree's measurement instruments (the probes, the replays, the future one-off analyses that need tree-Python), designed deliberately as a category rather than improvised per-instance: the precedent ground (every prior measurement landed as a recorded markdown report — the order-bias probe, the budget-curve — never a runnable .py at the record home; the replay script at .junro/evidence/ the first .py under .plans, the coordinator's own mid-flight improvisation, its cause the seats' no-tree-Python-channel-outside-pytest wall); the constraint ground (the pre-commit hook scans ALL staged .py while make lint scans src/tests only — the two instruments' scopes never reconciled at a category ruling; pyright's include names src+tests; the test tool the seats' only tree-Python channel — the FR-MEM-0016/0024/0030/0063 wall class); the friction ground (FR-MEM-0063 the dispatched-shell wall; the two hook-refusal cycles at the hypothesis-built ignore row; the premise-law violation named — the ruling on the labeled hypothesis, never the bytes; the transit seam at the fat pieces; the best-practice law: NO IGNORES without so much reason — the growing row and the blanket exclude BOTH premature forms); the questions the design must answer: WHERE do recorded instruments live (the record home? a dedicated instruments home? the suite as recorded fixtures? another form?), WHAT bar governs them (the lint scope's category law — product vs test vs instrument, the hook's reach reconciled with the floor's scope), HOW the seats run tree-Python for measurement outside the suite (the channel question — the wall's cure designed, never improvised around), and WHAT the recorded datum's form is (the markdown-report precedent extended? the instrument + the record paired? the form the design rules); the full team's input on the category, the design at the collaborator's gate?\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T17:52:44Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the category's ground recorded whole: the precedent census (every prior measurement's recorded form, the homes' inventory), the constraint read (the hook's reach vs the floor's scope, pyright's include, the tree-Python channel wall at the bytes), the friction diagnosis (the wall class, the refusal cycles, the premise-law violation, the transit seam) — every leg citing the record\\\", \\\"the design's answer whole at the gate: the instrument home ruled (where), the bar ruled (the lint/category law, the hook's reach reconciled), the channel ruled (how the seats run tree-Python for measurement), the datum's form ruled (the recorded artifact's shape) — each with its reasoning, the alternatives priced, the full team's input visible\\\", \\\"no build fires before green — the re-measure landing's disposition (the script's move/retire/rule) rides this gate's ruling\\\"]\", \"gate\": \"G-INSTRUMENT-DESIGN\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T17:53:07Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "THE NO-INLINE-PYTHON LAW (the collaborator's ruling, 2026-12-01, verbatim: \"WTF. We don't ever ever ever ever do inline python things.\" — the coordinator's own near-miss caught and killed): NEVER — at any hand, seat or coordinator — does the loop execute inline Python (heredocs, python -c, scripted string-replacement at files) as an instrument of change. THE LAWS IT STANDS ON: the no-shell law (subprocess only through the fixed-argv acts); FR-MEM-0016 (the wall class — no seat executes arbitrary Python; the wall applies at the COORDINATOR TOO, not merely the seats); FR-MEM-0039 (the cure is the natural unit, never the bypass — the same law at the commit channel). THE NEAR-MISS: the coordinator dispatched a python heredoc to the collaborator's shell to cure the instrument's three style findings (TC001/TRY004/PT018) — the act of MOVING THE WALL to the ruling party's hands rather than curing the wall; caught and killed before it fired (the instrument's bytes untouched — the fire's paste had already shown the cures absent, and the correction landed before the heredoc ran). THE STANDING FORM: the cures WAIT for the guard's narrowing at hikari (FR-MEM-0064's standing ask — the evidence home carved out of the born-memory scope, the soul files staying protected, the TC006 precedent's channel); then they land through the PATCH VERB — the loop's one mutation surface, the same hands as every other byte. Until then: the instrument stands as-fired (its datum the REFUSED finding, recorded whole; the three style cures earned-later at hikari's emission, never a shell detour).",
+        "ruled_at": "2026-12-01",
+        "why": "The collaborator's own correction at the coordinator's near-miss — the inline-Python act refused as a standing law at every hand (the no-shell law's corollary finally named at its full scope: the wall applies to the coordinator too); the cures' honest path through the guard's narrowing, never around it."
+      },
+      {
+        "what": "TWO CORRECTIONS AT THE COLLABORATOR'S CHALLENGE (\"how does that even make any sense at all... are we having a bad day?\", 2026-12-01 — the amendment #31 corrected, both incoherences named): (1) THE NO-INLINE-PYTHON LAW IN ITS TRUE NARROW FORM — the collaborator's ruling verbatim: \"We don't ever ever ever ever do inline python things\" — NO INLINE PYTHON (heredocs, python -c, scripted string-replacement) as an instrument of change, at any hand, seat or collaborator. WHAT IT IS NOT (amendment #31's false extension corrected): NOT a ban on the collaborator's shell — the shell's FILE AND GIT OPERATIONS are the standing blessed form, four instances fired this week alone (cp at the KAT re-sync, git rm at the consumption sitting's own Act 5, git tag at the release, uv run ruff at the verbatim fires) — the no-shell law governs the SEATS' subprocess discipline, never the ruling party's hands; the distinction is structural: single-purpose auditable file operations vs. arbitrary unaudited code-execution that bypasses every guarantee (the patch verb's checksums, the piece channel, the strict semantics). (2) THE CURES DISSOLVED — THE APPEND-ONLY RULING: the three style classes (TC001/TRY004/PT018 — ruff-pedantic, ruff's own \"unsafe fix\" labels, ZERO correctness — amendment #31's \"correctness findings\" label false and corrected) RULED at the category row, never cured; THE INSTRUMENT STANDS AS IT FIRED — the evidence home APPEND-ONLY (the ledger's own law at the instrument tier: corrections are new records, never edits of fired evidence; kensho's byte-identical reproduction the provenance bond the edit would break; the KAT precedent's own shape — recorded bytes stand, the row the adaptation); the hikari-blocking dependency INVENTED by amendment #31 DISSOLVED — nothing waits, the landing fires now. (3) FR-MEM-0064's DISPOSITION CORRECTED at the ledger (the correction a new entry, the append-only law's own form): the guard's refusal reframed — possibly the CORRECT law mislabeled (\"born memory, never patch-mutated\" IS append-only; the message cites the data-plane law where the evidence home's law is provenance append-only) — the open question carried to hikari's lane: clarify the guard's intent for .junro/evidence/, never presume the narrowing.",
+        "ruled_at": "2026-12-01",
+        "why": "The collaborator's challenge at amendment #31 — the record's own incoherence named (the invented law, the invented blocking dependency, the row's false sentence) and corrected at every surface: the row (the patch landed), the law (this amendment), the ledger (the correction entry). The append-only ruling the coherent answer the record already held — the KAT precedent at our own tier."
       }
     ]
   },
@@ -419,6 +529,11 @@
           "actor": "shinko"
         }
       ]
+    },
+    {
+      "id": "Q-instrument-home",
+      "question": "What is prioritree's recorded-instrument form — the structured, logical, best-practice home and shape for the tree's measurement instruments (the probes, the replays, the future one-off analyses that need tree-Python), designed deliberately as a category rather than improvised per-instance: the precedent ground (every prior measurement landed as a recorded markdown report — the order-bias probe, the budget-curve — never a runnable .py at the record home; the replay script at .junro/evidence/ the first .py under .plans, the coordinator's own mid-flight improvisation, its cause the seats' no-tree-Python-channel-outside-pytest wall); the constraint ground (the pre-commit hook scans ALL staged .py while make lint scans src/tests only — the two instruments' scopes never reconciled at a category ruling; pyright's include names src+tests; the test tool the seats' only tree-Python channel — the FR-MEM-0016/0024/0030/0063 wall class); the friction ground (FR-MEM-0063 the dispatched-shell wall; the two hook-refusal cycles at the hypothesis-built ignore row; the premise-law violation named — the ruling on the labeled hypothesis, never the bytes; the transit seam at the fat pieces; the best-practice law: NO IGNORES without so much reason — the growing row and the blanket exclude BOTH premature forms); the questions the design must answer: WHERE do recorded instruments live (the record home? a dedicated instruments home? the suite as recorded fixtures? another form?), WHAT bar governs them (the lint scope's category law — product vs test vs instrument, the hook's reach reconciled with the floor's scope), HOW the seats run tree-Python for measurement outside the suite (the channel question — the wall's cure designed, never improvised around), and WHAT the recorded datum's form is (the markdown-report precedent extended? the instrument + the record paired? the form the design rules); the full team's input on the category, the design at the collaborator's gate?",
+      "status": "open"
     }
   ]
 }

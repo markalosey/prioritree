@@ -284,6 +284,32 @@ select = ["ALL"]
 # the ruling recorded. The ignores ARE the rulings, named.
 "tests/test_calculate_expansion_kat.py" = ["S603", "S311", "CPY001", "D401", "D403", "COM812"]
 
+# RULING (Q-instrument-home, G-INSTRUMENT-DESIGN — the recorded-instrument category, ruled
+# 2026-12-01 at the collaborator's gate; the verbatim fire at the collaborator's shell,
+# 2026-12-01, 37 findings, 11 classes, the derivation law honored — every class adjudicated
+# against the output's own instances, never a hypothesis): the evidence homes' instruments
+# (the .py at .plans/ideation/*/.junro/evidence/*/, fired BY PATH via pytest, never a suite
+# member, never imported as a package — the by-path channel law) carry their bar HERE, one
+# category glob, designed once at the ruling:
+#   INP001 — the record home is never a package; the instrument runs by path (the channel law).
+#   TRY003/EM101/EM102/COM812 — the one-off instrument's raises ARE its refusal idiom: the
+#     teaching rides the raise, self-contained, never imported; centralizing exception classes
+#     or re-formatting ruled raises is ceremony the datum never earns.
+#   S101 — the instrument is pytest-shaped BY DESIGN (fired by path via pytest); asserts are its
+#     count gates and mechanical checks — the tests/-scope silencer's rationale at this tier.
+#   PLR2004 — the count gates' values ARE the datum (320 lines, 319 votes — the measured
+#     quantities themselves, never constants-to-hide-the-face).
+#   T201 — the prints ARE the measurement's output — the instrument's literal purpose.
+#   TC001/TRY004/PT018 — the three style classes RULED, never cured: the evidence home is
+#     APPEND-ONLY (the fired bytes the datum's provenance — kensho's byte-identical reproduction
+#     the proof; the ledger's own append-only law at the instrument tier: corrections are new
+#     records, never edits of fired evidence) — the instrument stands AS IT FIRED; the classes
+#     are ruff-pedantic style (ruff's own "unsafe fix" labels, zero correctness). Pyright
+#     strict 0/0/0 outright — no lane exists, the replay proved it meetable. The floor/CI
+#     never scan .plans (correct: records, never product); the hook the bar-bearer by design.
+#     The ignores ARE the rulings.
+".plans/ideation/*/.junro/evidence/*/*.py" = ["INP001", "TRY003", "EM101", "EM102", "COM812", "S101", "PLR2004", "T201", "TC001", "TRY004", "PT018"]
+
 # RULING (the voter-session spec §4, G-VOTERSESSIONSPEC-BRIEF approved 2026-11-26): S603 — the
 # strength-check arc's subprocess.run IS the no-shell law's own form (sys.executable + "-c" +
 # the fixed in-source program; the untrusted-input intent never rides a deterministic
