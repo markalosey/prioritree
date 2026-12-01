@@ -276,6 +276,37 @@
           "the design's answer whole at the gate: the instrument home ruled (where), the bar ruled (the lint/category law, the hook's reach reconciled), the channel ruled (how the seats run tree-Python for measurement), the datum's form ruled (the recorded artifact's shape) — each with its reasoning, the alternatives priced, the full team's input visible",
           "no build fires before green — the re-measure landing's disposition (the script's move/retire/rule) rides this gate's ruling"
         ]
+      },
+      "G-TIE-SEAM": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the wave-one and wave-two legs' records present at the store (the mechanism read, the arithmetic, the design legs, the adversarial pass, the recommendation — each at its home)",
+          "the collaborator's cure ruling recorded at the store: the probe-tie re-ask or the tie-aware license, the candidate named with its reason",
+          "the bounds carried whole: the refused datum standing append-only, the free-tier law, the zero-ignore bar, the n=13 fence"
+        ]
+      },
+      "G-TIE-CURE-BRIEF": {
+        "type": "assessment",
+        "conditions": [
+          "the cure's build brief at the reports home: the ruled candidate's exact spec (the files, the seams, the arcs, the fence's count move, the bounds)",
+          "the brief carries the re-fire's plan: the as-fired instrument re-run at the cured tree, the three-way verdict's form (supported / refuted / bounded)"
+        ]
+      },
+      "G-TIE-CURE": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the cure's patch landed per the brief (the ruled change at the derivation module + the touched seams, the files list verbatim)",
+          "the floor green: the suite at the moved count verbatim, ruff zero findings, pyright 0 errors 0 warnings 0 informations",
+          "kensho's independent verify concurring: the re-runs green at its own hand, the arcs' coverage confirmed at the bytes"
+        ]
+      },
+      "G-REFIRE": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the replay re-fired at the cured tree: the as-fired instrument byte-identical (the append-only law, the refused datum standing at the record)",
+          "the emission or the honest refusal recorded at the evidence home: the tau-b at the tied-reference form, R13's 0.8 floor read, the three-way verdict named (supported / refuted / bounded)",
+          "the earn's denominator re-traced at the recorded count: the decision reduction measured or honestly bounded at the grown universe"
+        ]
       }
     },
     "checkpoints": [],
@@ -517,6 +548,38 @@
         "actor": "shinko",
         "timestamp": "2026-12-01T21:32:59Z",
         "op": "add-question"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the wave-one and wave-two legs' records present at the store (the mechanism read, the arithmetic, the design legs, the adversarial pass, the recommendation — each at its home)\\\", \\\"the collaborator's cure ruling recorded at the store: the probe-tie re-ask or the tie-aware license, the candidate named with its reason\\\", \\\"the bounds carried whole: the refused datum standing append-only, the free-tier law, the zero-ignore bar, the n=13 fence\\\"]\", \"gate\": \"G-TIE-SEAM\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T21:44:51Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the cure's build brief at the reports home: the ruled candidate's exact spec (the files, the seams, the arcs, the fence's count move, the bounds)\\\", \\\"the brief carries the re-fire's plan: the as-fired instrument re-run at the cured tree, the three-way verdict's form (supported / refuted / bounded)\\\"]\", \"gate\": \"G-TIE-CURE-BRIEF\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T21:44:55Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the cure's patch landed per the brief (the ruled change at the derivation module + the touched seams, the files list verbatim)\\\", \\\"the floor green: the suite at the moved count verbatim, ruff zero findings, pyright 0 errors 0 warnings 0 informations\\\", \\\"kensho's independent verify concurring: the re-runs green at its own hand, the arcs' coverage confirmed at the bytes\\\"]\", \"gate\": \"G-TIE-CURE\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T21:44:59Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the replay re-fired at the cured tree: the as-fired instrument byte-identical (the append-only law, the refused datum standing at the record)\\\", \\\"the emission or the honest refusal recorded at the evidence home: the tau-b at the tied-reference form, R13's 0.8 floor read, the three-way verdict named (supported / refuted / bounded)\\\", \\\"the earn's denominator re-traced at the recorded count: the decision reduction measured or honestly bounded at the grown universe\\\"]\", \"gate\": \"G-REFIRE\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-01",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-01T21:45:03Z",
+        "op": "add-gate"
       }
     ]
   },
