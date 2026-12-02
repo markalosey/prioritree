@@ -35,6 +35,7 @@ from prioritree.votes import COMPARATOR_CLASSES
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
+    from prioritree.derivation import DerivedSchedule
     from prioritree.registry import RunManifest
     from prioritree.scheduler import Pair
     from prioritree.votes import VoteRecord
@@ -99,7 +100,14 @@ class TallyResult:
     equal-score runs; ids sorted within each group), the three parallel
     per-item integer maps over EVERY manifest id (0 included; comparisons_i
     = wins + losses + ties, derivable in one sum at the consumer), the
-    coverage block, and the version stamp.
+    coverage block, the version stamp, and the tie-carried marking (the
+    additive datum tie_carried: the marked pairs, canonical id-sorted within,
+    the list id-sorted — each pair counted at the record/live, its scoped
+    verdict a TIE, the record's "indistinguishable", DISTINCT from a bare
+    score-tie never asked / no verdict; EMPTY at the legacy form and at
+    tie-free policy-keyed runs; the native ranked groups UNCHANGED — the
+    marking rides the datum, never an imposed group; the field rides
+    UNSERIALIZED at the wire — the consumer lift a future earned act).
     Refuses when: never at construction — a frozen value type; the gate
     raises before any partial ranking exists (never a partial ranking
     dressed as whole).
@@ -109,8 +117,11 @@ class TallyResult:
     reads the groups.
     Provenance: R10 (NO score field — recomputable from the counts, the
     ordering mechanism internal), R12 (the strictly binary terminal states),
-    op 5, G-TALLY, tally-brief §2 (the emission, field-level), discover/tally
-    and understand/tally (the legs riding the brief).
+    op 5, G-TALLY, tally-brief §2 (the emission, field-level), tie-cure.md
+    §3 (the tie-carried datum; the stamps pinned at "win-rate-v1" and
+    "spine-sampled-v1" by the as-fired instrument's own bytes — the
+    divergence named, never hidden), discover/tally and understand/tally
+    (the legs riding the brief).
     """
 
     ranked_groups: tuple[tuple[str, ...], ...]
@@ -120,6 +131,7 @@ class TallyResult:
     coverage: CoverageDatum
     algorithm_version: str
     coverage_form: str
+    tie_carried: tuple[tuple[str, str], ...]
 
 
 class TallyRefusedError(Exception):
@@ -220,10 +232,15 @@ def _count_votes(
     losses: dict[str, int] = dict.fromkeys(ids, 0)
     ties: dict[str, int] = dict.fromkeys(ids, 0)
     for record in counted:
-        # The re-scope's waiver law (the pilot, Q-decision-optimization): a licensed pair's
-        # records are CARRIED in the log (the write gate's legal set is the declared pairs,
-        # never the counted universe) but never COUNTED at the reduced whole — the waiver's
-        # own semantics: the pair not part of this emission's certification.
+        # The waiver's re-scoped law (tie-cure.md §5): a CLOSURE-LICENSED pair's
+        # records are CARRIED in the log (the write gate's legal set is the
+        # declared pairs, never the counted universe) but never COUNTED at the
+        # reduced whole — the waiver covers the closure-licensed class ALONE;
+        # the converted pairs (the path-certificate law's re-entries into the
+        # ask-set) sit inside the expected universe, their records RE-ENTERING
+        # counting (a strict scoped verdict real edges at the score layer; a
+        # counted 2-2 the symmetric contributions, zero precedence) — the
+        # record-override cured.
         if record.pair not in pair_counts:
             continue
         pair_counts[record.pair] += 1
@@ -328,6 +345,74 @@ def _reach(adjacency: Mapping[str, Sequence[str]], start: str) -> set[str]:
                 seen.add(neighbor)
                 stack.append(neighbor)
     return seen
+
+
+def _validate_licenses(
+    ids: Sequence[str],
+    preference: Mapping[Pair, tuple[int, int]],
+    derived: DerivedSchedule,
+) -> None:
+    """Validate the derived licenses — the bidirectional demand at the chain order.
+
+    Purpose: the tally-time validator — the license map's own classes
+    re-derived at the tally (the same pure call the session uses), the
+    license demanded BIDIRECTIONALLY at the assertion direction (the
+    demand per pair (earlier, later) ordered by derived.chain's positions
+    — the chain-earlier reaches the chain-later; the old canonical
+    id-sorted convention, pair[0] reaches pair[1], the id-bias DEAD at
+    the demand): (i) every closure-licensed pair MUST path in the counted
+    graph; (ii) NO tie-carried pair may path — the marking's honesty:
+    the emission may not mark a pair "indistinguishable" while the
+    counted graph carries its precedence (the mis-classing caught either
+    direction).
+    Refuses when: either arm fails — TallyRefusedError raised, found the
+    two sections '; '-joined per the _found_sections idiom, each present
+    when it fails ("dressed licenses (unpathed): ..." / "mis-classed
+    tie-carried pairs (pathed): ...", the pairs named canonical
+    id-sorted); a validator failure is a derivation bug — never cured by
+    voting.
+    Re-run: pure — the same (ids, preference, derived) passes or refuses
+    identically.
+    Touches: nothing — pure over its arguments.
+    Provenance: tie-cure.md §2 (the bidirectional expectation, the exact
+    ThreePart bytes), pilot.md §4 (the validator's first landing), the
+    decision-optimization effort, packet build/tie-cure-leg2.
+    """
+    adjacency = _dominance_adjacency(ids, preference)
+    position = {item: slot for slot, item in enumerate(derived.chain)}
+    direction = {
+        pair: pair if position[pair[0]] < position[pair[1]] else (pair[1], pair[0])
+        for pair in derived.license_classes
+    }
+    unpathed = sorted(
+        pair
+        for pair, license_kind in derived.license_classes.items()
+        if license_kind == "closure-licensed" and direction[pair][1] not in _reach(adjacency, direction[pair][0])
+    )
+    mis_classed = sorted(
+        pair
+        for pair, license_kind in derived.license_classes.items()
+        if license_kind == "tie-carried" and direction[pair][1] in _reach(adjacency, direction[pair][0])
+    )
+    sections: list[str] = []
+    if unpathed:
+        sections.append(
+            "dressed licenses (unpathed): " + ", ".join(f"({item_a}, {item_b})" for item_a, item_b in unpathed),
+        )
+    if mis_classed:
+        sections.append(
+            "mis-classed tie-carried pairs (pathed): "
+            + ", ".join(f"({item_a}, {item_b})" for item_a, item_b in mis_classed),
+        )
+    if sections:
+        raise TallyRefusedError(
+            expected=(
+                "every closure-licensed pair pathed in the counted graph and no tie-carried pair pathed "
+                "(the license's assertion direction — the chain-earlier reaches the chain-later)"
+            ),
+            found="; ".join(sections),
+            next_action="a validator failure is a derivation bug — never cured by voting",
+        )
 
 
 def _find_cycle(ids: Sequence[str], preference: Mapping[Pair, tuple[int, int]]) -> tuple[tuple[str, str], ...]:
@@ -503,7 +588,11 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
     no chain walk; the fork's both corrections counted, the original excluded
     once); (2) the counting pass (the weighted per-pair counts over the full
     expected universe, 0 included; the positional per-item integer
-    wins/losses/ties); (3) the coverage gate BEFORE the score (leg 1
+    wins/losses/ties); (3b) the tally-time validator (the policy-keyed
+    gate's own pre-leg: the derived licenses demanded BIDIRECTIONALLY at
+    the chain order — every closure-licensed pair pathed in the counted
+    graph, NO tie-carried pair pathed; a violation a derivation bug,
+    never cured by voting); (3) the coverage gate BEFORE the score (leg 1
     zero-coverage, leg 2 connectivity via union-find over the ≥1-counted
     pairs, leg 3 per-pair quorum against the cited expected set, leg 4
     per-pair corroboration (F8's floor: >=1 human AND >=1 llm among the
@@ -512,13 +601,18 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
     exact-rational score and the maximal equal-score groups; (5) the ONE
     deterministic Condorcet cycle named in the coverage data; (6) the frozen
     TallyResult emission (the groups, the three maps, CoverageDatum with
-    done=True, the version stamp).
+    done=True, the version stamp, the tie-carried marking — the additive
+    datum, EMPTY at the legacy form).
     Refuses when: any coverage leg fails — raising TallyRefusedError (the
     SAFE HALT) with the expected/found/next_action bytes of §4, naming the
     zero-coverage items, the components with their spanning-tree bridges,
     and the under-quorum pairs with their shortfalls, the uncorroborated
     pairs with their missing classes (the two gap kinds taught distinctly:
     quorum needs MORE VOTES; corroboration needs votes from BOTH CLASSES);
+    the tally-time validator (the policy-keyed form) — a dressed license
+    (a closure-licensed pair unpathed at the assertion direction) or a
+    mis-classed tie-carried pair (pathed at the assertion direction)
+    refusing ThreePart, a derivation bug never cured by voting;
     a cycle NEVER blocks
     (a Condorcet triple at full coverage is DONE with the cycle named);
     never a partial ranking dressed as whole; pair legality and verdict
@@ -532,14 +626,20 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
     Provenance: R10 (the tally method), R11 (the cycle policy), R12 (the
     terminal states), op 5's spec (the pure projection), G-TALLY (the five
     conditions), tally-brief §1 (the signature ruling, Option A), §3 (the
-    chain, §3.5's order), §4 (the gate, the SAFE-HALT bytes); discover/tally
+    chain, §3.5's order), §4 (the gate, the SAFE-HALT bytes); tie-cure.md
+    §2 (the validator bidirectional at the assertion direction) + §3
+    (the tie-carried datum, the stamps pinned at the as-fired
+    instrument's own bytes), pilot.md §4 (the validator's first landing);
+    discover/tally and understand/tally (the legs riding the brief).
     and understand/tally (the legs riding the brief).
     """
     # (1) THE WEIGHTING PASS — the run filter, then the exclusion set E.
     ids = tuple(row.id for row in manifest.items)
     # THE POLICY-KEYED UNIVERSE — the manifest's ask_policy present: the
     # expected universe = the derivation's counted set (the ask_order + the
-    # sampled pairs; the closure-licensed skips EXCLUDED from the gate's
+    # sampled pairs + the converted pairs riding re_asks — the
+    # path-certificate law's conversion, their records re-entering
+    # counting; the closure-licensed skips EXCLUDED from the gate's
     # demand — the re-scoped coverage); absent: the legacy full C(n,2)
     # universe UNCHANGED (byte-identical, the additive law — pilot.md §4).
     ask_policy = manifest.ask_policy
@@ -547,6 +647,7 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
         expected_pairs = schedule_pairs(ids)
         coverage_form = "full-v1"
         derived = None
+        tie_carried: tuple[tuple[str, str], ...] = ()
     else:
         policy = AskPolicy(
             kind=cast("str", ask_policy["kind"]),
@@ -578,34 +679,26 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
             pair for pair in schedule_pairs(ids) if (pair.item_a, pair.item_b) not in licensed
         )
         coverage_form = "spine-sampled-v1"
+        tie_carried = tuple(
+            sorted(pair for pair, license_kind in derived.license_classes.items() if license_kind == "tie-carried"),
+        )
     counted = _counted_records(manifest, vote_log)
 
     # (2) THE COUNTING PASS — the weighted counts, the positional mapping.
     state = _count_votes(ids, expected_pairs, counted)
 
-    # (3b) THE TALLY-TIME VALIDATOR — the policy-keyed gate's own pre-leg:
-    # every closure-licensed pair checked for a directed path in the counted
-    # graph (the derivation's own license map re-derived at the tally — the
-    # same pure call the session uses); a dressed license (a licensed pair
-    # whose license the counted graph contradicts) → the three-part refusal,
-    # the gate halts — never cured by voting.
+    # (3b) THE TALLY-TIME VALIDATOR — the policy-keyed gate's own pre-leg,
+    # BIDIRECTIONAL at the license's assertion direction (the chain order —
+    # the chain-earlier reaches the chain-later; the canonical id-sorted
+    # convention the id-bias, DEAD at the demand): every closure-licensed
+    # pair checked for a directed path in the counted graph AND no
+    # tie-carried pair pathed (the marking's honesty — the emission may not
+    # mark a pair "indistinguishable" while the counted graph carries its
+    # precedence); the derivation's own license map re-derived at the tally —
+    # the same pure call the session uses; a violation → the three-part
+    # refusal, the gate halts — never cured by voting.
     if derived is not None:
-        adjacency = _dominance_adjacency(ids, state.preference)
-        unpathed = [
-            pair
-            for pair, license_kind in sorted(derived.license_classes.items())
-            if license_kind == "closure-licensed"
-            and pair[1] not in _reach(adjacency, pair[0])
-        ]
-        if unpathed:
-            raise TallyRefusedError(
-                expected="every closure-licensed pair pathed in the counted graph",
-                found=(
-                    "dressed licenses (unpathed): "
-                    + ", ".join(f"({item_a}, {item_b})" for item_a, item_b in unpathed)
-                ),
-                next_action="a validator failure is a derivation bug — never cured by voting",
-            )
+        _validate_licenses(ids, state.preference, derived)
     # (3) THE COVERAGE GATE — before the score (division safety).
     comparisons = {item_id: state.wins[item_id] + state.losses[item_id] + state.ties[item_id] for item_id in ids}
     zero_coverage = sorted(item_id for item_id in ids if comparisons[item_id] == 0)
@@ -648,7 +741,10 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
     # (5) THE CYCLE — one deterministic naming, structural, never an error.
     cycle = _find_cycle(ids, state.preference)
 
-    # (6) THE EMISSION — whole, frozen, version-stamped.
+    # (6) THE EMISSION — whole, frozen, version-stamped (the stamps pinned:
+    # TALLY_ALGORITHM "win-rate-v1" and coverage_form "spine-sampled-v1" stay
+    # at the as-fired instrument's own bytes; the tie-carried marking rides
+    # the additive datum, the native ranked groups UNCHANGED).
     return TallyResult(
         ranked_groups=ranked_groups,
         per_item_wins=state.wins,
@@ -665,4 +761,5 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
         ),
         algorithm_version=TALLY_ALGORITHM,
         coverage_form=coverage_form,
+        tie_carried=tie_carried,
     )

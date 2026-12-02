@@ -257,3 +257,150 @@ def test_counted_never_reasked() -> None:
     assert served_subset_declared(schedule, ids)
     # the floor-min form: asks + re-asks never exceed the full pair universe
     assert len(schedule.ask_order) + len(schedule.re_asks) <= 4 * 3 // 2
+
+
+def test_license_law_converts_unpathed_pairs() -> None:
+    """A probe tie — unprobed unpathed pairs ride re_asks class "counted", pathed pairs licensed, partition whole."""
+    ids = frozenset({"a", "b", "c", "d", "e"})
+    # the tie probe (a, d) — one vote each way — places d LEFT of a and
+    # contributes NO edge: the chain settles [c, d, a, e, b] (7 spine asks);
+    # the unprobed pairs (b, d) and (d, e) are unpathed (reach(d) = {d}),
+    # (c, e) pathed at c → … → e — the tie ⇒ no-edge law's downstream cost
+    vote_log = _log([
+        (("a", "b"), "prefer-a"),
+        (("b", "c"), "prefer-b"),
+        (("a", "c"), "prefer-b"),
+        (("a", "d"), "prefer-a"),
+        (("a", "d"), "prefer-b"),
+        (("c", "d"), "prefer-a"),
+        (("a", "e"), "prefer-a"),
+        (("b", "e"), "prefer-b"),
+    ])
+    policy = AskPolicy(
+        kind="binary-insertion-spine",
+        s=1,
+        seed=7,
+        manifest_order=("a", "b", "c", "d", "e"),
+    )
+    schedule = derive(ids, 7, policy, vote_log)
+    assert schedule.chain == ("c", "d", "a", "e", "b")
+    # the unprobed unpathed pairs ride re_asks, class "counted" (no verdict
+    # yet — the live ask owed), id-sorted canonically
+    assert schedule.re_asks == (("b", "d"), ("d", "e"))
+    assert schedule.license_classes[("b", "d")] == "counted"
+    assert schedule.license_classes[("d", "e")] == "counted"
+    # the pathed pair licensed (drawn into the verify-sample at s=1) — never re-entered
+    assert schedule.license_classes[("c", "e")] == "verify-sampled"
+    assert ("c", "e") not in schedule.re_asks
+    # the partition whole: the non-licensed classes == ask_order | sampled | re_asks
+    non_licensed = {
+        pair
+        for pair, kind in schedule.license_classes.items()
+        if kind != "closure-licensed"
+    }
+    assert non_licensed == set(schedule.ask_order) | set(schedule.sampled) | set(schedule.re_asks)
+
+
+def test_license_assertion_direction_chain_order() -> None:
+    """An id-inverting chain — licensed pairs path at the CHAIN direction, the id-bias dead at the license's own act."""
+    ids = frozenset({"a", "b", "c", "d", "e"})
+    # every canonical pair's lex-later item the stronger — the chain settles
+    # [e, d, c, b, a], fully id-inverted; the unprobed pairs (a, d) and
+    # (a, e) are id-canonical "earlier a" but CHAIN-LATER — the license
+    # asserts the chain-earlier (d, e) reaches the chain-later (a); the old
+    # id-sorted demand (pair[0] reaches pair[1]) would have converted both
+    vote_log = _log([(pair, "prefer-b") for pair in combinations(sorted(ids), 2)])
+    policy = AskPolicy(
+        kind="binary-insertion-spine",
+        s=1,
+        seed=7,
+        manifest_order=tuple(sorted(ids)),
+    )
+    schedule = derive(ids, 7, policy, vote_log)
+    assert schedule.chain == ("e", "d", "c", "b", "a")
+    # both id-inverted pairs licensed at the chain direction — none converted
+    for pair in {("a", "d"), ("a", "e")}:
+        assert schedule.license_classes[pair] in ("closure-licensed", "verify-sampled")
+        assert pair not in schedule.re_asks
+    assert schedule.re_asks == ()
+    # the counted classes exactly the spine's asked probes — nothing re-entered
+    non_licensed = {
+        pair
+        for pair, kind in schedule.license_classes.items()
+        if kind in ("counted", "tie-carried")
+    }
+    assert non_licensed == set(schedule.ask_order)
+
+
+def test_tie_carried_class_marks_record_ties() -> None:
+    """The 11/4 split at the converted pairs — strict verdicts "counted", genuine counted 2-2 ties "tie-carried"."""
+    ids = frozenset({"a", "b", "c", "d", "e"})
+    # the license-converting shape plus converted-pair records: (b, d) a
+    # strict scoped verdict (d wins) — class "counted"; (d, e) a counted
+    # 2-2 tie (two votes each way) — the record's own "indistinguishable",
+    # class "tie-carried", the fourth class
+    vote_log = _log([
+        (("a", "b"), "prefer-a"),
+        (("b", "c"), "prefer-b"),
+        (("a", "c"), "prefer-b"),
+        (("a", "d"), "prefer-a"),
+        (("a", "d"), "prefer-b"),
+        (("c", "d"), "prefer-a"),
+        (("a", "e"), "prefer-a"),
+        (("b", "e"), "prefer-b"),
+        (("b", "d"), "prefer-b"),
+        (("d", "e"), "prefer-a"),
+        (("d", "e"), "prefer-a"),
+        (("d", "e"), "prefer-b"),
+        (("d", "e"), "prefer-b"),
+    ])
+    policy = AskPolicy(
+        kind="binary-insertion-spine",
+        s=1,
+        seed=7,
+        manifest_order=("a", "b", "c", "d", "e"),
+    )
+    schedule = derive(ids, 7, policy, vote_log)
+    # the strict converted pair "counted", the tied one "tie-carried"
+    assert schedule.license_classes[("b", "d")] == "counted"
+    assert schedule.license_classes[("d", "e")] == "tie-carried"
+    # the class carries exactly the pairs whose records say indistinguishable
+    tie_carried = {
+        pair
+        for pair, kind in schedule.license_classes.items()
+        if kind == "tie-carried"
+    }
+    assert tie_carried == {("d", "e")}
+    # both converted classes ride re_asks — the ask-set's re-entry carrier
+    assert schedule.re_asks == (("b", "d"), ("d", "e"))
+
+
+def test_draw_pool_excludes_converted_pairs() -> None:
+    """The s-draw's pool the pathed licensed alone — the converted pairs never drawn."""
+    ids = frozenset({"a", "b", "c", "d", "e"})
+    # the probe-tie shape: exactly one pathed licensed pair (c, e) and two
+    # converted pairs (b, d), (d, e) — the pool the licensed alone, so even
+    # s=10 (every licensed pair drawn) never touches the converted class
+    vote_log = _log([
+        (("a", "b"), "prefer-a"),
+        (("b", "c"), "prefer-b"),
+        (("a", "c"), "prefer-b"),
+        (("a", "d"), "prefer-a"),
+        (("a", "d"), "prefer-b"),
+        (("c", "d"), "prefer-a"),
+        (("a", "e"), "prefer-a"),
+        (("b", "e"), "prefer-b"),
+    ])
+    policy = AskPolicy(
+        kind="binary-insertion-spine",
+        s=10,
+        seed=7,
+        manifest_order=("a", "b", "c", "d", "e"),
+    )
+    schedule = derive(ids, 7, policy, vote_log)
+    # the pool's size at the crafted shape: one licensed pair — drawn whole
+    assert schedule.sampled == frozenset({("c", "e")})
+    assert schedule.license_classes[("c", "e")] == "verify-sampled"
+    # the converted pairs never drawn — the draw's pool the licensed alone
+    assert schedule.sampled.isdisjoint(schedule.re_asks)
+    assert schedule.re_asks == (("b", "d"), ("d", "e"))

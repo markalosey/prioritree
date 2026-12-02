@@ -52,9 +52,11 @@ class DerivedSchedule:
 
     Purpose: carry the derivation's result — the ask_order (the spine's
     ordered (str, str) pairs), the license_classes map (each pair "counted" |
-    "closure-licensed" | "verify-sampled"), the sampled draw, the re_asks
-    (the withdrawn cluster re-entering the ask-set), the split_cells (the
-    reported splits, never silent) — computed per call, never stored.
+    "closure-licensed" | "verify-sampled" | "tie-carried"), the sampled draw,
+    the re_asks (the ask-set's re-entry carriers: the withdrawn cluster + the
+    tie-cure's converted pairs), the split_cells (the reported splits, never
+    silent), the chain (the settled order — the validator's
+    assertion-direction basis) — computed per call, never stored.
     Refuses when: never at construction — a value type; derive owns
     correctness by construction.
     Re-run: idempotent — a frozen value; the same derivation yields equal
@@ -64,10 +66,11 @@ class DerivedSchedule:
     """
 
     ask_order: tuple[tuple[str, str], ...]
-    license_classes: Mapping[tuple[str, str], Literal["counted", "closure-licensed", "verify-sampled"]]
+    license_classes: Mapping[tuple[str, str], Literal["counted", "closure-licensed", "verify-sampled", "tie-carried"]]
     sampled: frozenset[tuple[str, str]]
     re_asks: tuple[tuple[str, str], ...]
     split_cells: tuple[tuple[str, str], ...]
+    chain: tuple[str, ...]
 
 
 def derive(
@@ -80,11 +83,16 @@ def derive(
 
     Purpose: the composed set's whole derivation — the binary-insertion
     spine (the probe's verdict read from the vote_log's weighted form, a
-    probe with no verdict the next ask), the license classes, the
-    verify-sample draw (the seeded shuffle over the closure-licensed
+    probe with no verdict the next ask), the license classes (the
+    path-certificate law: closure licenses span only edge-backed chain
+    segments — the license asserts chain-earlier beats chain-later over
+    the spine's probes' strict scoped verdicts, and an unprobed pair
+    without a counted path enters the ask-set, classed "counted" at a
+    strict scoped verdict or none yet, "tie-carried" at a counted tie),
+    the verify-sample draw (the seeded shuffle over the closure-licensed
     skips), the contradiction loop (the poisoned cluster's withdrawal,
     counted pairs never re-asked) — the spine, the licenses, the draw,
-    the loop — completed at the later pieces of this authoring.
+    the loop.
     Refuses when: the policy's grammar is wrong — _refuse_policy's
     three-part form (kind exact "binary-insertion-spine", s >= 1, seed int).
     Re-run: same (ids, seed, policy, vote_log) → the same DerivedSchedule
@@ -109,17 +117,32 @@ def derive(
             else:
                 lo = mid + 1
         chain.insert(lo, item)
-    # the licenses: the settled chain licenses the never-asked pairs — the
-    # chain's left-to-right order IS the strength order the spine built, so
-    # the item EARLIER (left) beats the later
+    # the licenses: the path-certificate law — closure licenses span only
+    # edge-backed chain segments (a tie placement contributes no edge and
+    # licenses nothing downstream); the license asserts chain-earlier beats
+    # chain-later, so an unprobed pair is closure-licensed IFF the
+    # chain-later sits in the chain-earlier's reach over the spine's
+    # probes' strict scoped verdicts — the unpathed never license
     asked = set(ask_order)
-    license_classes: dict[tuple[str, str], Literal["counted", "closure-licensed", "verify-sampled"]] = {}
+    license_classes: dict[tuple[str, str], Literal["counted", "closure-licensed", "verify-sampled", "tie-carried"]] = {}
+    position = {item: slot for slot, item in enumerate(chain)}
+    adjacency = _license_adjacency(chain, ask_order, vote_log)
+    converted: list[tuple[str, str]] = []
     for scheduled in schedule_pairs(ids):
         pair = (scheduled.item_a, scheduled.item_b)
         if pair in asked:
             license_classes[pair] = "counted"
-        elif pair[0] in chain and pair[1] in chain:
+            continue
+        earlier, later = (pair[0], pair[1]) if position[pair[0]] < position[pair[1]] else (pair[1], pair[0])
+        if later in _reach(adjacency, earlier):
             license_classes[pair] = "closure-licensed"
+            continue
+        # the conversion: an unprobed pair that does NOT path is never
+        # licensed — it enters the ask-set (a strict scoped verdict or no
+        # verdict yet the live ask owed: "counted"; a counted tie verdict:
+        # "tie-carried", the fourth class), riding re_asks
+        license_classes[pair] = _converted_class(pair, vote_log)
+        converted.append(pair)
     # the s-draw: the closure-licensed pairs id-sorted, the Fisher-Yates
     # permutation driven by random.Random over the signature's own seed
     closure_licensed = sorted(pair for pair, kind in license_classes.items() if kind == "closure-licensed")
@@ -132,9 +155,8 @@ def derive(
     # licenses whose chain path crosses the contradicted pair, the affected pairs
     # re-entering the ask-set, their license re-classified "counted"); a SPLIT
     # CELL (the counted verdict a tie) excluded-and-reported, never silent
-    re_asks: list[tuple[str, str]] = []
+    re_asks: list[tuple[str, str]] = sorted(converted)
     split_cells: list[tuple[str, str]] = []
-    position = {item: slot for slot, item in enumerate(chain)}
     for pair in sorted(sampled):
         verdict = _counted_majority(pair, vote_log)
         if verdict is None:
@@ -157,8 +179,9 @@ def derive(
             if skip_low <= low and skip_high >= high:
                 license_classes[skip] = "counted"
                 re_asks.append(skip)
-    # the cap enforced: counted pairs NEVER re-asked — the counted set and the
-    # re-asks disjoint (a violation the derivation's own bug, never a data condition)
+    # the cap enforced: the ask-set's re-entry carriers — the converted pairs
+    # and the withdrawn cluster — never collide with the spine's asked
+    # probes (a violation the derivation's own bug, never a data condition)
     collision = set(re_asks) & asked
     if collision:
         _expected = "the re-asks disjoint from the counted set (counted pairs never re-asked)"
@@ -172,6 +195,7 @@ def derive(
         sampled=sampled,
         re_asks=tuple(re_asks),
         split_cells=tuple(split_cells),
+        chain=tuple(chain),
     )
 
 def _counted_majority(pair: tuple[str, str], vote_log: Sequence[Mapping[str, object]]) -> str | None:
@@ -205,6 +229,93 @@ def _counted_majority(pair: tuple[str, str], vote_log: Sequence[Mapping[str, obj
     if prefer_b > prefer_a:
         return "b"
     return None
+
+
+def _license_adjacency(
+    chain: Sequence[str],
+    ask_order: Sequence[tuple[str, str]],
+    vote_log: Sequence[Mapping[str, object]],
+) -> dict[str, list[str]]:
+    """Build the license-time adjacency — the spine's probes' strict scoped verdicts as edges.
+
+    Purpose: the license pass's own graph — one edge per spine probe's strict
+    scoped verdict (verdict "a" → probe[0]→probe[1], verdict "b" →
+    probe[1]→probe[0], a tie or unanswered probe NO edge — the tie ⇒ no-edge
+    law: a tie placement licenses nothing downstream); neighbors id-sorted;
+    tally.py's _dominance_adjacency the cited twin — TWO INDEPENDENT
+    COMPUTATIONS, the validator's the catch.
+    Refuses when: never — pure over its arguments.
+    Re-run: deterministic — the same (chain, ask_order, vote_log) yields the
+    same adjacency.
+    Touches: nothing — pure over its arguments.
+    Provenance: tie-cure.md §1(a) (the license-time graph), the
+    decision-optimization effort, packet build/tie-cure-leg1.
+    """
+    adjacency: dict[str, list[str]] = {item: [] for item in chain}
+    for probe in ask_order:
+        verdict = _counted_majority(probe, vote_log)
+        if verdict is None:
+            # the tie ⇒ no-edge law: a tie or unanswered probe licenses
+            # nothing downstream
+            continue
+        winner, loser = (probe[0], probe[1]) if verdict == "a" else (probe[1], probe[0])
+        adjacency[winner].append(loser)
+    for neighbors in adjacency.values():
+        neighbors.sort()
+    return adjacency
+
+
+def _reach(adjacency: Mapping[str, Sequence[str]], start: str) -> set[str]:
+    """Reach — the set of items reachable from start over the license-time adjacency.
+
+    Purpose: the license pass's reachability reader — a plain deterministic
+    walk (a stack and a seen set over the license-time graph's own
+    adjacency), answering whether the chain-earlier item's strict-verdict
+    edges path to the chain-later (the path certificate: closure licenses
+    span only edge-backed chain segments); tally.py's _reach the cited
+    twin — TWO INDEPENDENT COMPUTATIONS, the validator's the catch.
+    Refuses when: never — a pure traversal.
+    Re-run: deterministic — the same (adjacency, start) yields the same set.
+    Touches: nothing — pure over its arguments.
+    Provenance: tie-cure.md §1(a) (the license-time graph), the
+    decision-optimization effort, packet build/tie-cure-leg1.
+    """
+    seen: set[str] = {start}
+    stack: list[str] = [start]
+    while stack:
+        for neighbor in adjacency[stack.pop()]:
+            if neighbor not in seen:
+                seen.add(neighbor)
+                stack.append(neighbor)
+    return seen
+
+
+def _converted_class(
+    pair: tuple[str, str],
+    vote_log: Sequence[Mapping[str, object]],
+) -> Literal["counted", "tie-carried"]:
+    """Class the converted pair — the ask-set's re-entry class at the scoped verdict.
+
+    Purpose: the conversion's own classer — an unprobed pair without a counted
+    path never licenses and enters the ask-set: a strict scoped verdict, or
+    no verdict yet (the live ask owed), classes "counted"; a counted tie
+    verdict (the scoped verdict None with the pair carrying records — the
+    split-cell routing's own carries distinction) classes "tie-carried", the
+    fourth class.
+    Refuses when: never — a pure reader; the class IS the answer.
+    Re-run: deterministic and order-independent over the multiset.
+    Touches: nothing — pure over its arguments.
+    Provenance: tie-cure.md §1(c) (the conversion), the
+    decision-optimization effort, packet build/tie-cure-leg1.
+    """
+    if _counted_majority(pair, vote_log) is not None:
+        return "counted"
+    carries = any(
+        (cast("tuple[str, str]", record["pair"])[0], cast("tuple[str, str]", record["pair"])[1]) == pair
+        or (cast("tuple[str, str]", record["pair"])[1], cast("tuple[str, str]", record["pair"])[0]) == pair
+        for record in vote_log
+    )
+    return "tie-carried" if carries else "counted"
 
 
 def served_subset_declared(schedule: DerivedSchedule, ids: frozenset[str]) -> bool:
