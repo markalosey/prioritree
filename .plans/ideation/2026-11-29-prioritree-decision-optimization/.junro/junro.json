@@ -181,6 +181,52 @@
                 "verification": "assessment"
               }
             ]
+          },
+          {
+            "id": "build/instrument",
+            "owner": "jikko",
+            "gate": "G-INSTRUMENT",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "brief-read",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "id": "pieces-applied",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "id": "floor-green",
+                "executor": "deterministic",
+                "member": "jikko",
+                "tool": "test",
+                "verification": "gate"
+              },
+              {
+                "id": "lint-typecheck-green",
+                "executor": "deterministic",
+                "member": "jikko",
+                "tool": "lint",
+                "verification": "gate"
+              },
+              {
+                "id": "independent-verify",
+                "executor": "semantic",
+                "member": "kensho",
+                "verification": "assessment"
+              },
+              {
+                "id": "report-filed",
+                "executor": "semantic",
+                "member": "jikko",
+                "verification": "assessment"
+              }
+            ]
           }
         ]
       },
@@ -260,6 +306,20 @@
             "id": "synthesize/tie-cure",
             "owner": "togo",
             "gate": "G-TIE-CURE-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          },
+          {
+            "id": "synthesize/instrument",
+            "owner": "togo",
+            "gate": "G-INSTRUMENT-BRIEF",
             "revert": "one-increment",
             "steps": [
               {
@@ -372,6 +432,19 @@
           "the replay re-fired at the cured tree: the as-fired instrument byte-identical (the append-only law, the refused datum standing at the record)",
           "the emission or the honest refusal recorded at the evidence home: the tau-b at the tied-reference form, R13's 0.8 floor read, the three-way verdict named (supported / refuted / bounded)",
           "the earn's denominator re-traced at the recorded count: the decision reduction measured or honestly bounded at the grown universe"
+        ]
+      },
+      "G-INSTRUMENT-BRIEF": {
+        "type": "assessment",
+        "conditions": [
+          "the successor instrument's build brief at the reports home: the exact spec per the adopted design (the taught skip's reason string, the count gate, the reference and reduced emissions, accept_measure's reuse, R13's 0.8 floor, the three-way derivation, the value record's immutable birth, the fence-count fork's four-surface wording, the row's narrowing)",
+          "the brief carries the build's files list and the piece map (togo authors, jikko applies verbatim)"
+        ]
+      },
+      "G-INSTRUMENT": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the successor instrument landed at tests/test_replay_run0008.py per the brief, byte-exact"
         ]
       }
     },
@@ -670,6 +743,46 @@
         "actor": "shinko",
         "timestamp": "2026-12-02T06:29:14Z",
         "op": "add-ruling"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-instrument-home\", \"ruling\": \"THE DESIGN ADOPTED (the collaborator, 2026-12-02, at G-INSTRUMENT-DESIGN — green, on the full record: togo's synthesis at reports/synthesize/instrument-design.md, the seven legs whole, landed 0114c72): THE CATEGORY'S STANDING LAW — instruments are test-named suite fixtures at tests/ under the floors whole (ruff, pyright, the suite — no category ignore row ever; the instrument's class IS the test class), the verdict asserted IN the instrument (accept_measure reused, the pass the proof — no channel-held text, no human hand, the -s lane dead), the datum paired at the two-way byte bond (the docstring ↔ the record's header), the taught skip the ONE exception with its reason in the bytes (the absence + the datum's home + the skip-vs-fail distinction; a present-but-malformed record still raises at the count gate). THE BLOCKING ITEMS RULED SETTLED: F1 the fence-count fork TOLD at all four surfaces (local 547 / CI '546 passed, 1 skipped — RUN-0008's record absent' — never smoothed); F2 the skip's reason the taught form; F7 the τ-b VALUE DURABLE at the emit-to-file form (the instrument writes its own value record at the IMMUTABLE BIRTH — write-if-absent, never overwrite, after the floor assertion; the re-run the drift-guard, assert-equal at the recorded decimal); F8 the verdict TRUTHED (a machinery refusal the FOURTH honest outcome, never REFUTED; below-floor ⇒ BOUNDED by default; REFUTED banked behind a designed interval instrument); F9 the pairing's two-way bond; F10 the 11-class row narrowed to the one frozen file (the category license dead, the dated retirement note). THE BY-PATH FORM banked never refused (suisen's condition: deliberate-only firing semantics AND versioned inputs; the plural-instruments future re-prices the dir's earn). THE SUCCESSOR'S SHAPE (the build's ground): tests/test_replay_run0008.py — the taught skip first, the count gate 320/319, the reference at full-v1, the reduced at spine-sampled-v1 (the 15 recounted, tie_carried == the record's four), accept_measure reused at the tied-reference form, R13's 0.8 floor asserted (the truthed three-way derived in-instrument), the denominator re-traced at the realized count, the value record's birth/drift-guard branch, the print block dead. THE BUILD LANE FIRES: the brief at G-INSTRUMENT-BRIEF (togo), the build at G-INSTRUMENT (jikko — the piece law + the bytes-at-synthesis law carried: togo authors the exact bytes, jikko applies verbatim; kensho verifying), G-REFIRE closing on the designed instrument — the earn's verdict delivered at the seats.\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T14:02:40Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the successor instrument's build brief at the reports home: the exact spec per the adopted design (the taught skip's reason string, the count gate, the reference and reduced emissions, accept_measure's reuse, R13's 0.8 floor, the three-way derivation, the value record's immutable birth, the fence-count fork's four-surface wording, the row's narrowing)\\\", \\\"the brief carries the build's files list and the piece map (togo authors, jikko applies verbatim)\\\"]\", \"gate\": \"G-INSTRUMENT-BRIEF\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T14:03:05Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the successor instrument landed at tests/test_replay_run0008.py per the brief, byte-exact\\\"]\", \"gate\": \"G-INSTRUMENT\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T14:03:13Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-INSTRUMENT\", \"increment\": \"build/instrument\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-INSTRUMENT-BRIEF\", \"packets\": [\"discover/instrument\", \"understand/instrument\"], \"synthesize_increment\": \"synthesize/instrument\"}, \"stage\": \"build\", \"steps\": \"[{\\\"id\\\": \\\"brief-read\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"pieces-applied\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"floor-green\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"test\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"id\\\": \\\"lint-typecheck-green\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"lint\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"id\\\": \\\"independent-verify\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"id\\\": \\\"report-filed\\\", \\\"executor\\\": \\\"semantic\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T14:03:48Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-decision-optimization\", \"ruling\": \"THE RE-MEASUREMENT'S VERDICT (the collaborator's disposition, 2026-12-02, at G-REFIRE's firing — the designed instrument's first honest number): THE VERDICT BOUNDED, ACCEPTED AS THE EFFORT'S FINDING (the route's own law standing since the minting: \\\"the null a finding, never a failure\\\"). THE MEASUREMENT: the earn REAL at the realized counted universe — 48 of 78 pairs (33 spine asks + 10 sampled of the 40 closure-licensed + 5 re-asks), the decision reduction ~1.6x at the realized denominator (the exact arithmetic keisan's calculate traces at the recording — never a coordinator's hand); the QUALITY BAR UNMET — the reduced tally's tau-b at the tied-reference form 0.771258303783603, below R13's 0.8 floor; the truthed grammar firing exactly as designed (BOUNDED, never smoothed, REFUTED not claimed). THE DISPOSITION RULED (the collaborator, verbatim form: \\\"Accept + amend to drift-guard\\\"): (1) THE VERDICT ACCEPTED — the BOUNDED face the recorded outcome, carried at the close whole (the earn real, the bar unmet at this run, the default the legacy full schedule standing — the opt-in's honest story); (2) THE INSTRUMENT AMENDED AT THE F8 SEAM to the DRIFT-GUARD FORM — the standing suite member green at the MEASUREMENT'S INTEGRITY (the tau-b asserted equal to the recorded decimal, whatever it is; the value record's birth writing the verdict's content [BOUNDED, the value, the denominator]); the floor's unmet bar told at the README + the record, never a standing red; (3) THE EARN'S TELLING honest (the opt-in's story: the reduction real at 48 of 78, the quality bounded at 0.771 — the collaborator's future acts on the measured verdict: the hyoka-B4 denominator question, the interval instrument, the >100-item fence's unlock all banked at the close's CONTINUATION). THE CLOSE CARRIES: the verdict whole, the CONTINUATION entry, the WHERE tail's rewrite at the record's truth.\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T14:54:24Z",
+        "op": "add-ruling"
       }
     ]
   },
@@ -688,6 +801,11 @@
           "text": "THE DESIGN GATE'S RULING (the collaborator, 2026-11-29, at G-DECISION-DESIGN — green, the pilot earned): THE COMPOSED SET THE RULED METHOD — the win-rate semantics PRESERVED (the reduction bought at the pair-set layer, never the score layer); the spec's ten sections the build's ground: the manifest carries the POLICY + the SEED (register-time, written once — the additive seventh key); the LICENSE CLASSES DERIVE at serve/tally time from (ids, seed, policy, vote-log), never stored, ONE derivation home, the tally-time validator closing the gaming vector; ONE ORDER PER COUNTED ASK (the both-orders discipline the datum's own instrument, never a standing law — the replication's 188 vs 156 = 0.83× the refused form); the CONTRADICTION LOOP bounded (the poisoned cluster withdrawn + re-asked, one round, 2 votes, counted pairs never re-asked — the cap traced at 156 = the floor-min, the worst case 1.0x never negative, the unbounded escalation foreclosed); THE S-CURVE honest (s=10 pre-registered from the 41 licensed skips; the diffuse 84% carried beside the concentrated 24.4% catch at N=41; the 2-edge-disjoint mitigation the spine's design preference); THE STAR PROBLEM ruled (the spanning tree the gate's legality never sufficiency — the variance ruled honest, the re-measurement the verdict's carrier, the K=2 denominator floor banked for the fence's era); THE DERIVATION a pure set-keyed function of (ids, seed, vote-log) with the served-subset-of-declared invariant tested; THE REPLAY over RUN-0008's recorded votes the like-for-like quality instrument (the fresh sitting the serving lane's test — the pilot's two-instrument form); THE FLOOR RE-RULED verify-sampled (the sampled 10 extend the instrument, the unsampled 31 waived — the told language \"WITH\" never \"iff\", the four told homes the public-story unit's cargo); THE QUALITY BAR at the budget-curve's instrument (the reference pinned at RUN-0008's 319-vote state, tau-b at the tied-reference form, R13's 0.8 floor, the null's three-way form, the expected 94-114 votes at 1.56x-1.66x vs the floor-min — an ASSUMED earn, never certified). THE BUILD LANE'S MAP: the pilot unit (the scheduler's evolution: the spine in the serve walk + the derivation module + the manifest's seventh key + the contradiction loop + the validator), the re-measurement unit (the replay), the public-story unit (the told homes' amendments) — n=13 ONLY, the >100-item unlock BANKED (a future ruled act on the pilot's measured verdict); the free-tier law, the transport law, the serialization law, the zero-ignore bar carried whole.",
           "ruled_at": "2026-11-29",
           "actor": "shinko"
+        },
+        {
+          "text": "THE RE-MEASUREMENT'S VERDICT (the collaborator's disposition, 2026-12-02, at G-REFIRE's firing — the designed instrument's first honest number): THE VERDICT BOUNDED, ACCEPTED AS THE EFFORT'S FINDING (the route's own law standing since the minting: \"the null a finding, never a failure\"). THE MEASUREMENT: the earn REAL at the realized counted universe — 48 of 78 pairs (33 spine asks + 10 sampled of the 40 closure-licensed + 5 re-asks), the decision reduction ~1.6x at the realized denominator (the exact arithmetic keisan's calculate traces at the recording — never a coordinator's hand); the QUALITY BAR UNMET — the reduced tally's tau-b at the tied-reference form 0.771258303783603, below R13's 0.8 floor; the truthed grammar firing exactly as designed (BOUNDED, never smoothed, REFUTED not claimed). THE DISPOSITION RULED (the collaborator, verbatim form: \"Accept + amend to drift-guard\"): (1) THE VERDICT ACCEPTED — the BOUNDED face the recorded outcome, carried at the close whole (the earn real, the bar unmet at this run, the default the legacy full schedule standing — the opt-in's honest story); (2) THE INSTRUMENT AMENDED AT THE F8 SEAM to the DRIFT-GUARD FORM — the standing suite member green at the MEASUREMENT'S INTEGRITY (the tau-b asserted equal to the recorded decimal, whatever it is; the value record's birth writing the verdict's content [BOUNDED, the value, the denominator]); the floor's unmet bar told at the README + the record, never a standing red; (3) THE EARN'S TELLING honest (the opt-in's story: the reduction real at 48 of 78, the quality bounded at 0.771 — the collaborator's future acts on the measured verdict: the hyoka-B4 denominator question, the interval instrument, the >100-item fence's unlock all banked at the close's CONTINUATION). THE CLOSE CARRIES: the verdict whole, the CONTINUATION entry, the WHERE tail's rewrite at the record's truth.",
+          "ruled_at": "2026-12-02",
+          "actor": "shinko"
         }
       ]
     },
@@ -698,6 +816,11 @@
       "rulings": [
         {
           "text": "THE RECORD-HOME CHALLENGE (the collaborator, 2026-12-02, the message verbatim: \"what are we running commands like this? How are we running .py in our plans directory? the entire plans directory doesn't even get ruff and pyright, which is correct. Why are we running .py in there?\"): THE EXECUTABLE-IN-THE-RECORD-HOME FORM REJECTED — .plans the record home, the floors excluding it correct by design, executable code there an improvisation never a category (the question's own ground text naming the improvisation at its minting: \"the coordinator's own mid-flight improvisation, its cause the seats' no-tree-Python-channel-outside-pytest wall\"); the -s show-lane proposal (the human hand extracting channel-held text, FR-MEM-0073's wall) rejected with it — the compounded step named at the convenor's own hand. THE CATEGORY'S DESIGN NOW THE OWED ACT: the successor instrument as the category's first designed member — the leading candidate the recorded fixture at tests/ (the floors governing it whole: ruff, pyright, the suite; the clone-absent runtime record handled by an environment-conditional form — the skip-if-absent lane, the fence-count question local-vs-CI the design's own ground; the verdict asserted IN the instrument — the τ-b computed and asserted, accept_measure's reuse the precedent, the pass the proof), the datum recorded via the seats' own channels; the improvised form standing append-only at the evidence home as the refused datum's provenance, never run again. THE CONVENING OWED (the question's own form, unmet since its minting): keikaku's composition over the full ground — the four questions the design must answer (WHERE instruments live, WHAT bar governs them, HOW seats run tree-Python for measurement, WHAT the datum's form), the challenge's rejection the anchor ruling; the G-REFIRE verdict the hostage the design frees.",
+          "ruled_at": "2026-12-02",
+          "actor": "shinko"
+        },
+        {
+          "text": "THE DESIGN ADOPTED (the collaborator, 2026-12-02, at G-INSTRUMENT-DESIGN — green, on the full record: togo's synthesis at reports/synthesize/instrument-design.md, the seven legs whole, landed 0114c72): THE CATEGORY'S STANDING LAW — instruments are test-named suite fixtures at tests/ under the floors whole (ruff, pyright, the suite — no category ignore row ever; the instrument's class IS the test class), the verdict asserted IN the instrument (accept_measure reused, the pass the proof — no channel-held text, no human hand, the -s lane dead), the datum paired at the two-way byte bond (the docstring ↔ the record's header), the taught skip the ONE exception with its reason in the bytes (the absence + the datum's home + the skip-vs-fail distinction; a present-but-malformed record still raises at the count gate). THE BLOCKING ITEMS RULED SETTLED: F1 the fence-count fork TOLD at all four surfaces (local 547 / CI '546 passed, 1 skipped — RUN-0008's record absent' — never smoothed); F2 the skip's reason the taught form; F7 the τ-b VALUE DURABLE at the emit-to-file form (the instrument writes its own value record at the IMMUTABLE BIRTH — write-if-absent, never overwrite, after the floor assertion; the re-run the drift-guard, assert-equal at the recorded decimal); F8 the verdict TRUTHED (a machinery refusal the FOURTH honest outcome, never REFUTED; below-floor ⇒ BOUNDED by default; REFUTED banked behind a designed interval instrument); F9 the pairing's two-way bond; F10 the 11-class row narrowed to the one frozen file (the category license dead, the dated retirement note). THE BY-PATH FORM banked never refused (suisen's condition: deliberate-only firing semantics AND versioned inputs; the plural-instruments future re-prices the dir's earn). THE SUCCESSOR'S SHAPE (the build's ground): tests/test_replay_run0008.py — the taught skip first, the count gate 320/319, the reference at full-v1, the reduced at spine-sampled-v1 (the 15 recounted, tie_carried == the record's four), accept_measure reused at the tied-reference form, R13's 0.8 floor asserted (the truthed three-way derived in-instrument), the denominator re-traced at the realized count, the value record's birth/drift-guard branch, the print block dead. THE BUILD LANE FIRES: the brief at G-INSTRUMENT-BRIEF (togo), the build at G-INSTRUMENT (jikko — the piece law + the bytes-at-synthesis law carried: togo authors the exact bytes, jikko applies verbatim; kensho verifying), G-REFIRE closing on the designed instrument — the earn's verdict delivered at the seats.",
           "ruled_at": "2026-12-02",
           "actor": "shinko"
         }

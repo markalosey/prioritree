@@ -1,7 +1,7 @@
 <!-- regen: uv run python scripts/generation/kumi_views.py -->
 # Packet Report — build/refire
 
-**Route:** prioritree-decision-optimization (executing) | **Events:** 2 | **Reports:** 1
+**Route:** prioritree-decision-optimization (executing) | **Events:** 3 | **Reports:** 2
 
 ## The packet's chain (ledger order)
 
@@ -9,6 +9,7 @@
 |---|---|---|---|
 | 1 | dispatch | shinko | 2026-12-02T06:13:02Z |
 | 2 | report | keisan | 2026-12-02T06:25:55Z |
+| 3 | report | keisan | 2026-12-02T16:56:50Z |
 ## Reported by keisan — 2026-12-02T06:25:55Z
 
 THE RE-FIRE AT THE CURED TREE — the packet's whole record (keisan; packet build/refire; route prioritree-decision-optimization; 2026-12-02).
@@ -45,3 +46,20 @@ The tie-cure brief §8(4)'s frame, the traces re-fired at the calculate instrume
 ---the authored datum ends---
 
 §6 THE FRICTIONS FILED: FR-MEM-0073 (the emission's text channel-held — the test act's verdict-shaped channel vs the print-tier capture; high) + FR-MEM-0074 (the patch verb absent at the datum's landing — FR-MEM-0060's class at keisan's seat; medium) — both open at the ledger. THE STOP CONDITION MET at the honest form: the re-fire fired and certified whole (1 passed — the reduced tally EMITTING where it refused, the validator green at both arms); the emission's text and the realized counts channel-held (the projections 124 / 1.2580645161290323× / the tie-carried 4 carried as projections with traces, the four's identity the record's read); the datum uncreated from this seat (the content authored whole at §5, the landing lane named); this report the filing.
+## Reported by keisan — 2026-12-02T16:56:50Z
+
+# re-fire's earn arithmetic — the recording close (keisan, at the calculate instrument)
+
+The realized form's numbers re-derived at the calculate surface, every trace carried whole (the value record: .junro/evidence/Q-decision-optimization/re-fire-emission.md — the instrument's recorded values; the recompute agrees line-for-line, the drift-guard holds).
+
+## The owed arithmetic (trace lines whole)
+
+- The realized counted universe's vote demand: {"op": "multiply", "args": {"a": "47", "b": "2"}, "result": 94} — 47 pairs × 2 floor-classes = 94 votes the reduced form demands.
+- The full-schedule floor-min: {"op": "multiply", "args": {"a": "78", "b": "2"}, "result": 156} — 78 pairs × 2 = 156.
+- THE EARN at the realized count: {"op": "divide", "args": {"a": "156", "b": "94"}, "result": 1.6595744680851063} — 156 / 94 = 1.6595744680851063×. Honest label: the floor-min frame over the counted universe's vote demand — the earn real at the realized count and carried by a BOUNDED verdict (τ-b 0.771258303783603 below R13's 0.8 floor), never a floor-cleared claim.
+- The earn against the design-era band (1.5576× / 1.6596×): {"op": "subtract", "args": {"a": "1.6596", "b": "1.6595744680851063"}, "result": 2.5531914893628382e-05} — INSIDE the band, 0.0000255319148937 below the upper end (1.5576× lower end cleared far above).
+- The tie-carried share: {"op": "proportion", "args": {"part": "2", "whole": "78"}, "result": 0.02564102564102564} — 2/78 ≈ 2.6% (the record's rounding).
+
+## The projections retired (named — superseded by the realized form)
+
+- The 124 denominator: {"op": "divide", "args": {"a": "156", "b": "124"}, "result": 1.2580645161290323} — the design-era projection's 1.2580645161290323× haircut, the projected form the realized 47-pair counts superseded (the realized counts the truth, any divergence named never assumed).

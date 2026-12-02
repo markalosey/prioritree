@@ -23,7 +23,7 @@ jobs:
           enable-cache: auto
       - name: lint — ruff zero-findings
         run: make lint
-      - name: test — pytest, the 546-suite
+      - name: "test — pytest, the 547-suite (clone: 546 passed, 1 skipped — RUN-0008's record absent; local: 547 passed, the measurement's proof)"
         run: make test
       - name: typecheck — pyright 0/0/0
         run: make typecheck

@@ -308,7 +308,18 @@ select = ["ALL"]
 #     strict 0/0/0 outright — no lane exists, the replay proved it meetable. The floor/CI
 #     never scan .plans (correct: records, never product); the hook the bar-bearer by design.
 #     The ignores ARE the rulings.
-".plans/ideation/*/.junro/evidence/*/*.py" = ["INP001", "TRY003", "EM101", "EM102", "COM812", "S101", "PLR2004", "T201", "TC001", "TRY004", "PT018"]
+# NARROWED (the successor instrument's build, 2026-12-02, Q-instrument-home THE DESIGN ADOPTED,
+# F10 — the dated-records law: the ruling above stands AS WRITTEN, this note the narrowing): the
+# category license DEAD — the category's first designed member lands at tests/test_replay_run0008.py
+# under the floors whole (the tests/** row its only cover — S101 the assert form, PLR2004 the
+# measured literals ARE the datum; no category ignore row ever); the row below narrowed from the
+# category-wide glob to the ONE frozen file, the improvised form's cover (its bytes standing
+# append-only as the refused datum's provenance, never run again) — a future evidence .py meets
+# the hook's bar raw, the honest refusal. The costs named: a store move orphans the cover (priced
+# low — the store's path git-tracked, the record home append-only); the ruling above's own "one
+# category glob, designed once" reversed by this narrowing — this note the reversal's honest
+# record at the config tier.
+".plans/ideation/2026-11-29-prioritree-decision-optimization/.junro/evidence/Q-decision-optimization/replay_run0008.py" = ["INP001", "TRY003", "EM101", "EM102", "COM812", "S101", "PLR2004", "T201", "TC001", "TRY004", "PT018"]
 
 # RULING (the voter-session spec §4, G-VOTERSESSIONSPEC-BRIEF approved 2026-11-26): S603 — the
 # strength-check arc's subprocess.run IS the no-shell law's own form (sys.executable + "-c" +
