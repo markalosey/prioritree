@@ -80,9 +80,10 @@ def missing_classes(class_counts: Mapping[str, int]) -> frozenset[str]:
     the predicate itself UNCHANGED -- the pure per-pair law stands; the
     coverage re-scopes the UNIVERSE the consumers iterate, never the
     predicate: the counted pairs (the spine's asked pairs WITH the
-    verify-samples) carry the per-pair law whole, the closure-licensed
-    skips WAIVED and told so, audited at the s-sample -- the "WITH"
-    form, never "iff".
+    verify-samples AND the tie-cure's converted pairs -- the strict
+    counted, the tie-carried marked at the emission) carry the per-pair
+    law whole, the closure-licensed skips WAIVED and told so, audited
+    at the s-sample -- the "WITH" form, never "iff".
     Refuses when: never -- a pure predicate; the HALT is the tally gate's
     own act (TallyRefusedError there, never a second grammar here); class
     vocabulary membership a CITED PRECONDITION (cast_vote's write gate the

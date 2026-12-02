@@ -54,7 +54,8 @@ demands annotated returns, and a `dict | JSONResponse` annotation cannot build F
 response model at import — the ruled wire bytes ride byte-exact inside the uniform
 envelope); and the tally body's coverage.pair_counts keyed by the pair-string form
 (a Pair dataclass key cannot ride a JSON object — asdict's whole held everywhere the
-wire permits). The tree's FIRST runtime deps (fastapi, pydantic) live at THIS tier
+wire permits, the additive tie_carried datum alone elided at the rank route — the
+consumer lift a future earned act). The tree's FIRST runtime deps (fastapi, pydantic) live at THIS tier
 alone — the core and CLI stay zero-dep (the tier fence). Five-field docstrings on every
 public symbol; content-in-configuration (the route paths and every body key named
 constants); no asserts, no prints — the wire replaces stdout.
@@ -668,8 +669,11 @@ def census(request: Request, run_id: str, record: _StateDoor) -> JSONResponse:
 # The tally body's coverage-block keys (tally.py's own field names, cited
 # verbatim — the one place the face unit reads TallyResult's nested shape: the
 # pair_counts reconciliation's own vocabulary, content-in-configuration).
+# The elided additive datum's key rides the same discipline: tie_carried never
+# crosses the wire (tie-cure.md §3d — the consumer lift a future earned act).
 COVERAGE: Final[str] = "coverage"
 PAIR_COUNTS: Final[str] = "pair_counts"
+TIE_CARRIED: Final[str] = "tie_carried"
 
 
 @app.get(_TALLY_PATH)
@@ -682,7 +686,9 @@ def rank(request: Request, run_id: str, record: _TallyDoor) -> JSONResponse:
     by Pair (a frozen dataclass) — a JSON object's keys must be strings, so those
     keys render as the "item_a|item_b" string form (each pair's ids verbatim, the
     canonical order, the bar the separator); every other field rides asdict's
-    faithful whole (the ruled form held everywhere the wire permits).
+    faithful whole EXCEPT the additive tie_carried datum — elided at this route
+    (tie-cure.md §3d: the field rides unserialized at the wire, the consumer
+    lift a future earned act; the body's key set unchanged).
     Refuses when: never by this hand — the seam's refusals ride through BY TYPE:
     StoreRefusedError => 404, VotesRefusedError => 422, TallyRefusedError => 409
     (the SAFE HALT, never swallowed).
@@ -704,6 +710,7 @@ def rank(request: Request, run_id: str, record: _TallyDoor) -> JSONResponse:
         return JSONResponse(status_code=409, content=render_refusal(refusal))
     stripped = replace(result, coverage=replace(result.coverage, pair_counts={}))
     whole = asdict(stripped)
+    del whole[TIE_CARRIED]
     _counts = {f"{pair.item_a}|{pair.item_b}": pair_count for pair, pair_count in result.coverage.pair_counts.items()}
     whole[COVERAGE][PAIR_COUNTS] = _counts
     return JSONResponse(status_code=200, content=whole)

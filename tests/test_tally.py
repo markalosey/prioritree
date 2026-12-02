@@ -599,9 +599,10 @@ def test_validator_catches_dressed_license() -> None:
         _manifest(["a", "b", "c", "d", "e", "f", "g", "h"]),
         ask_policy={"kind": "binary-insertion-spine", "s": 10, "seed": 11},
     )
-    # The spine's eleven probe votes settle the chain a > b > c > d > h > e > f > g
-    # — h placed left of e by the deterministic tie law (its last two probes
-    # unvoted), so h carries no counted edge out while the never-asked pair
+    # The spine's eleven in-run probe votes settle the chain a > b > c > d > h > e > f > g
+    # — h placed left of f by the (f, h) probe's foreign-run verdict and left of e by
+    # the tie law (its last probe unvoted), so h's lone license-time edge out rides the
+    # foreign-run record the counted graph never carries while the never-asked pair
     # (g, h) survives the seed-11 draw closure-licensed: a dressed license.
     votes = (
         _vote("VOTE-0001", _AB_PAIR, PREFER_A),
@@ -615,10 +616,14 @@ def test_validator_catches_dressed_license() -> None:
         _vote("VOTE-0009", Pair(item_a="d", item_b="g"), PREFER_A),
         _vote("VOTE-0010", Pair(item_a="f", item_b="g"), PREFER_A),
         _vote("VOTE-0011", Pair(item_a="d", item_b="h"), PREFER_A),
+        dataclasses.replace(_vote("VOTE-0012", Pair(item_a="f", item_b="h"), PREFER_B), run_id="RUN-0002"),
     )
     with pytest.raises(TallyRefusedError) as exc_info:
         tally_votes(manifest, votes)
-    assert exc_info.value.expected == "every closure-licensed pair pathed in the counted graph"
+    assert exc_info.value.expected == (
+        "every closure-licensed pair pathed in the counted graph and no tie-carried pair pathed "
+        "(the license's assertion direction — the chain-earlier reaches the chain-later)"
+    )
     assert exc_info.value.found == "dressed licenses (unpathed): (g, h)"
     assert exc_info.value.next_action == "a validator failure is a derivation bug — never cured by voting"
 
@@ -672,3 +677,379 @@ def test_gate_rescoped_universe() -> None:
         _BD_PAIR: 2,
         _CD_PAIR: 2,
     }
+
+
+def test_validator_catches_pathed_tie_carried() -> None:
+    """A tie-carried pair the counted graph paths — the mis-classed arm's refusal, the pair named."""
+    ids = ("a", "b", "c", "d")
+    manifest = dataclasses.replace(
+        _manifest(ids),
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
+    )
+    # The crafted shape: the spine's (a, b) tie places b left of a (the tie ⇒
+    # no-edge law), so b reaches nothing at the license-time graph — its two
+    # unprobed pairs convert, never license: (b, c) rides a strict verdict
+    # ("counted" — its record RE-ENTERING counting, the edge real at the
+    # tally's own graph), (b, d) rides a counted 2-2 ("tie-carried", the
+    # fourth class).
+    votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _AB_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0003", _AC_PAIR, PREFER_A),
+        _vote("VOTE-0004", _AD_PAIR, PREFER_A),
+        _vote("VOTE-0005", _CD_PAIR, PREFER_A),
+        _vote("VOTE-0006", _BC_PAIR, PREFER_A),
+        _vote("VOTE-0007", _BD_PAIR, PREFER_A),
+        _vote("VOTE-0008", _BD_PAIR, PREFER_B, comparator_class="llm"),
+    )
+    policy = AskPolicy(kind="binary-insertion-spine", s=1, seed=7, manifest_order=ids)
+    vote_dicts = [
+        {
+            "vote_id": record.vote_id,
+            "run_id": record.run_id,
+            "pair": (record.pair.item_a, record.pair.item_b),
+            "winner": record.winner,
+            "comparator_id": record.comparator_id,
+            "comparator_class": record.comparator_class,
+            "supersedes": record.supersedes,
+        }
+        for record in votes
+    ]
+    derived = derive(frozenset(ids), 7, policy, vote_dicts)
+    assert derived.license_classes[("b", "c")] == "counted"
+    assert derived.license_classes[("b", "d")] == "tie-carried"
+    assert "closure-licensed" not in set(derived.license_classes.values())
+    # The bidirectional arm's catch: the converted (b, c) edge paths b to d
+    # at the chain direction — the emission may not mark (b, d)
+    # "indistinguishable" while the counted graph carries its precedence.
+    with pytest.raises(TallyRefusedError) as exc_info:
+        tally_votes(manifest, votes)
+    assert exc_info.value.expected == (
+        "every closure-licensed pair pathed in the counted graph and no tie-carried pair pathed "
+        "(the license's assertion direction — the chain-earlier reaches the chain-later)"
+    )
+    assert exc_info.value.found == "mis-classed tie-carried pairs (pathed): (b, d)"
+    assert exc_info.value.next_action == "a validator failure is a derivation bug — never cured by voting"
+
+
+def test_validator_demand_assertion_direction() -> None:
+    """The demand at the chain's order — the id-inverted license passes where the old canonical bytes refused."""
+    ids = ("a", "b", "c", "d", "e")
+    manifest = dataclasses.replace(
+        _manifest(ids),
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
+    )
+    # The (w12, w13)-shaped case: every record unanimous for the canonical
+    # pair's lex-later item — the chain settles fully inverted (e, d, c, b, a),
+    # the never-probed (a, e) licensed at the CHAIN direction (the chain-earlier
+    # e reaching a over the probes' counted edges) while its canonical
+    # id-sorted form reads (a, e) — a's reach a alone; the seed-7 s=1 draw takes
+    # (a, d), (a, e) surviving closure-licensed, its own unanimous record
+    # (e beats a, both classes) carried in the log, waived at the count.
+    votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_B),
+        _vote("VOTE-0002", _AB_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0003", _AC_PAIR, PREFER_B),
+        _vote("VOTE-0004", _AC_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0005", _AD_PAIR, PREFER_B),
+        _vote("VOTE-0006", _AD_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0007", Pair(item_a="a", item_b="e"), PREFER_B),
+        _vote("VOTE-0008", Pair(item_a="a", item_b="e"), PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0009", _BC_PAIR, PREFER_B),
+        _vote("VOTE-0010", _BC_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0011", _BD_PAIR, PREFER_B),
+        _vote("VOTE-0012", _BD_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0013", Pair(item_a="b", item_b="e"), PREFER_B),
+        _vote("VOTE-0014", Pair(item_a="b", item_b="e"), PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0015", _CD_PAIR, PREFER_B),
+        _vote("VOTE-0016", _CD_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0017", Pair(item_a="c", item_b="e"), PREFER_B),
+        _vote("VOTE-0018", Pair(item_a="c", item_b="e"), PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0019", Pair(item_a="d", item_b="e"), PREFER_B),
+        _vote("VOTE-0020", Pair(item_a="d", item_b="e"), PREFER_B, comparator_class="llm"),
+    )
+    policy = AskPolicy(kind="binary-insertion-spine", s=1, seed=7, manifest_order=ids)
+    vote_dicts = [
+        {
+            "vote_id": record.vote_id,
+            "run_id": record.run_id,
+            "pair": (record.pair.item_a, record.pair.item_b),
+            "winner": record.winner,
+            "comparator_id": record.comparator_id,
+            "comparator_class": record.comparator_class,
+            "supersedes": record.supersedes,
+        }
+        for record in votes
+    ]
+    derived = derive(frozenset(ids), 7, policy, vote_dicts)
+    assert derived.chain == ("e", "d", "c", "b", "a")
+    assert derived.license_classes[("a", "e")] == "closure-licensed"
+    assert derived.license_classes[("a", "d")] == "verify-sampled"
+    assert derived.re_asks == ()
+    # THE GATE PASSES at the assertion's direction — the chain-earlier e's
+    # counted path to a real; the OLD canonical demand (a reaches e) would
+    # have refused on these same bytes: a's zero counted wins leave its
+    # reach a alone, the licensed pair's unanimous record waived, never
+    # counted.
+    result = tally_votes(manifest, votes)
+    assert result.coverage.done is True
+    assert result.ranked_groups == (("e",), ("d",), ("c",), ("b",), ("a",))
+    assert result.per_item_wins["a"] == 0
+    # The unanimous record carried in the log, never counted (the waiver) —
+    # the licensed pair absent from the coverage's own maps.
+    assert Pair(item_a="a", item_b="e") not in result.coverage.pair_counts
+
+
+def test_emission_marks_tie_carried_pairs() -> None:
+    """The tie-carried marking rides the additive datum — the groups native, the legacy emission's field empty."""
+    ids = ("a", "b", "c", "d")
+    manifest = dataclasses.replace(
+        _manifest(ids),
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
+    )
+    # The crafted shape: the (a, b) probe's counted 1-1 tie places b left of
+    # a (the tie ⇒ no-edge law) and b's every pair rides a 1-1 split — no
+    # strict verdict leaves b, its two unprobed pairs convert "tie-carried"
+    # (the record's own "indistinguishable"), both unpathed at the chain
+    # direction, the validator's arms green.
+    votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _AB_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0003", _AC_PAIR, PREFER_A),
+        _vote("VOTE-0004", _AC_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0005", _AD_PAIR, PREFER_A),
+        _vote("VOTE-0006", _AD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0007", _CD_PAIR, PREFER_A),
+        _vote("VOTE-0008", _CD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0009", _BC_PAIR, PREFER_A),
+        _vote("VOTE-0010", _BC_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0011", _BD_PAIR, PREFER_A),
+        _vote("VOTE-0012", _BD_PAIR, PREFER_B, comparator_class="llm"),
+    )
+    policy = AskPolicy(kind="binary-insertion-spine", s=1, seed=7, manifest_order=ids)
+    vote_dicts = [
+        {
+            "vote_id": record.vote_id,
+            "run_id": record.run_id,
+            "pair": (record.pair.item_a, record.pair.item_b),
+            "winner": record.winner,
+            "comparator_id": record.comparator_id,
+            "comparator_class": record.comparator_class,
+            "supersedes": record.supersedes,
+        }
+        for record in votes
+    ]
+    derived = derive(frozenset(ids), 7, policy, vote_dicts)
+    assert derived.chain == ("b", "a", "c", "d")
+    assert derived.license_classes[("b", "c")] == "tie-carried"
+    assert derived.license_classes[("b", "d")] == "tie-carried"
+    assert "closure-licensed" not in set(derived.license_classes.values())
+    result = tally_votes(manifest, votes)
+    assert result.coverage_form == "spine-sampled-v1"
+    # The marking's datum: the marked pairs canonical id-sorted within, the
+    # list id-sorted — each pair counted at the record, its scoped verdict
+    # the 1-1 "indistinguishable" (tied ON EVIDENCE — distinct from a bare
+    # score-tie never asked).
+    assert result.tie_carried == (("b", "c"), ("b", "d"))
+    # The native form UNCHANGED — the marking rides the datum, never an
+    # imposed group: (b, c) marked yet sitting INSIDE one equal-score run
+    # (the symmetric 3/3 contributions equal scores), (b, d) marked and
+    # split across groups.
+    assert result.ranked_groups == (("a",), ("b", "c"), ("d",))
+    assert result.per_item_wins == {"a": 5, "b": 3, "c": 3, "d": 1}
+    assert result.per_item_losses == {"a": 1, "b": 3, "c": 3, "d": 5}
+    assert result.coverage.done is True
+    legacy = tally_votes(_manifest(ids), votes)
+    # The legacy emission's field EMPTY — the same twelve records at the
+    # full-v1 form mark NOTHING, every native field byte-identical: the
+    # marking additive, the lone difference the empty datum.
+    assert legacy.coverage_form == "full-v1"
+    assert legacy.tie_carried == ()
+    assert legacy.ranked_groups == result.ranked_groups
+    assert legacy.per_item_wins == result.per_item_wins
+    assert legacy.per_item_losses == result.per_item_losses
+
+
+def test_converted_records_recounted() -> None:
+    """The converted pairs' records re-enter counting — the coverage's datum maps carry them at full weight."""
+    ids = ("a", "b", "c", "d")
+    manifest = dataclasses.replace(
+        _manifest(ids),
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
+    )
+    # The crafted shape: the (a, b) probe rides a counted 1-1 — the tie ⇒
+    # no-edge law leaves b edge-less at the license-time graph — and d's
+    # strict win over c places d left of it, the chain settling
+    # (b, a, d, c): b's two unprobed pairs NEVER path, never license, and
+    # enter the ask-set instead — (b, c) at a strict scoped verdict (the
+    # conversion's "counted", its record already carried), (b, d) at a
+    # counted 1-1 ("tie-carried", the fourth class), both riding re_asks
+    # with their four records carried in the log. The pre-cure law
+    # licensed both and waived their records (the record-override); the
+    # re-scoped expected universe recounts them.
+    votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _AB_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0003", _AC_PAIR, PREFER_A),
+        _vote("VOTE-0004", _AC_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0005", _AD_PAIR, PREFER_A),
+        _vote("VOTE-0006", _AD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0007", _CD_PAIR, PREFER_B),
+        _vote("VOTE-0008", _CD_PAIR, PREFER_B, comparator_class="llm"),
+        _vote("VOTE-0009", _BC_PAIR, PREFER_A),
+        _vote("VOTE-0010", _BC_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0011", _BD_PAIR, PREFER_A),
+        _vote("VOTE-0012", _BD_PAIR, PREFER_B, comparator_class="llm"),
+    )
+    policy = AskPolicy(kind="binary-insertion-spine", s=1, seed=7, manifest_order=ids)
+    vote_dicts = [
+        {
+            "vote_id": record.vote_id,
+            "run_id": record.run_id,
+            "pair": (record.pair.item_a, record.pair.item_b),
+            "winner": record.winner,
+            "comparator_id": record.comparator_id,
+            "comparator_class": record.comparator_class,
+            "supersedes": record.supersedes,
+        }
+        for record in votes
+    ]
+    derived = derive(frozenset(ids), 7, policy, vote_dicts)
+    assert derived.chain == ("b", "a", "d", "c")
+    assert derived.ask_order == (("a", "b"), ("a", "c"), ("a", "d"), ("c", "d"))
+    assert derived.re_asks == (("b", "c"), ("b", "d"))
+    assert derived.license_classes[("b", "c")] == "counted"
+    assert derived.license_classes[("b", "d")] == "tie-carried"
+    assert derived.sampled == frozenset()
+    assert "closure-licensed" not in set(derived.license_classes.values())
+    # THE RECOUNT AT THE DATUM (the record-override cured): the two
+    # converted pairs sit INSIDE the expected universe — their four
+    # records counted at full weighted 2, both classes carried — nothing
+    # licensed, nothing waived: the coverage's own maps the whole
+    # six-pair universe.
+    result = tally_votes(manifest, votes)
+    assert result.coverage_form == "spine-sampled-v1"
+    assert result.coverage.done is True
+    assert result.coverage.pair_counts == {
+        _AB_PAIR: 2,
+        _AC_PAIR: 2,
+        _AD_PAIR: 2,
+        _BC_PAIR: 2,
+        _BD_PAIR: 2,
+        _CD_PAIR: 2,
+    }
+    assert result.coverage.pair_class_counts == {
+        "a|b": {"human": 1, "llm": 1},
+        "a|c": {"human": 1, "llm": 1},
+        "a|d": {"human": 1, "llm": 1},
+        "b|c": {"human": 1, "llm": 1},
+        "b|d": {"human": 1, "llm": 1},
+        "c|d": {"human": 1, "llm": 1},
+    }
+    # The marked pair's recount honest — the 1-1's two opposite verdicts
+    # the symmetric contributions (one win and one loss each), never a
+    # TIE verdict: the tie_carried pair counted at the record, inside
+    # the datum maps above.
+    assert result.tie_carried == (("b", "d"),)
+    assert result.per_item_ties == {"a": 0, "b": 0, "c": 0, "d": 0}
+    # The strict converted verdict's real edges at the score layer: b's
+    # two (b, c) wins and c's six losses recounted, c ranked last — the
+    # recount the score's own input.
+    assert result.per_item_wins == {"a": 5, "b": 4, "c": 0, "d": 3}
+    assert result.per_item_losses == {"a": 1, "b": 2, "c": 6, "d": 3}
+    assert result.ranked_groups == (("a",), ("b",), ("d",), ("c",))
+
+
+def test_reduced_tally_emits_at_tie_structure() -> None:
+    """The end-to-end cure at a RUN-0008-shaped miniature — the reduced tally emits where the old form refused."""
+    ids = ("a", "b", "c", "d", "e")
+    manifest = dataclasses.replace(
+        _manifest(ids),
+        ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
+    )
+    # The RUN-0008-shaped miniature, whole: the spine settles (a, c, e, b, d)
+    # at seven probes — (a, b), (b, c), (a, c), (c, d), (b, d), (b, e),
+    # (c, e) — the counted 1-1s (b, c) and (b, e) tie-placing c and e left
+    # of b, neither 1-1 contributing a license-time edge (the tie ⇒
+    # no-edge law). That graph paths (a, d) and (a, e), the seed-7 s=1
+    # draw sampling (a, d) (verify-sampled, its agreeing record recounted)
+    # while (a, e) stays closure-licensed (its unanimous record waived —
+    # the waiver covers the closure-licensed class ALONE). The
+    # never-probed (d, e) — e's license-graph reach e alone, no strict
+    # verdict leaving it — never licenses and converts "tie-carried" (the
+    # record's own "indistinguishable"), riding re_asks. The pre-cure law
+    # licensed the unpathed pair and waived its record — a dressed license
+    # the old form refused; the cure converts it into the ask-set and the
+    # tally EMITS.
+    votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _AB_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0003", _AC_PAIR, PREFER_A),
+        _vote("VOTE-0004", _AC_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0005", _BD_PAIR, PREFER_A),
+        _vote("VOTE-0006", _BD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0007", _CD_PAIR, PREFER_A),
+        _vote("VOTE-0008", _CD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0009", Pair(item_a="c", item_b="e"), PREFER_A),
+        _vote("VOTE-0010", Pair(item_a="c", item_b="e"), PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0011", _AD_PAIR, PREFER_A),
+        _vote("VOTE-0012", _AD_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0013", Pair(item_a="a", item_b="e"), PREFER_A),
+        _vote("VOTE-0014", Pair(item_a="a", item_b="e"), PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0015", _BC_PAIR, PREFER_B),
+        _vote("VOTE-0016", _BC_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0017", Pair(item_a="b", item_b="e"), PREFER_B),
+        _vote("VOTE-0018", Pair(item_a="b", item_b="e"), PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0019", Pair(item_a="d", item_b="e"), PREFER_A),
+        _vote("VOTE-0020", Pair(item_a="d", item_b="e"), PREFER_B, comparator_class="llm"),
+    )
+    policy = AskPolicy(kind="binary-insertion-spine", s=1, seed=7, manifest_order=ids)
+    vote_dicts = [
+        {
+            "vote_id": record.vote_id,
+            "run_id": record.run_id,
+            "pair": (record.pair.item_a, record.pair.item_b),
+            "winner": record.winner,
+            "comparator_id": record.comparator_id,
+            "comparator_class": record.comparator_class,
+            "supersedes": record.supersedes,
+        }
+        for record in votes
+    ]
+    derived = derive(frozenset(ids), 7, policy, vote_dicts)
+    assert derived.chain == ("a", "c", "e", "b", "d")
+    assert derived.ask_order == (("a", "b"), ("b", "c"), ("a", "c"), ("c", "d"), ("b", "d"), ("b", "e"), ("c", "e"))
+    assert derived.license_classes[("a", "e")] == "closure-licensed"
+    assert derived.license_classes[("a", "d")] == "verify-sampled"
+    assert derived.license_classes[("b", "c")] == "counted"
+    assert derived.license_classes[("b", "e")] == "counted"
+    assert derived.license_classes[("c", "d")] == "counted"
+    assert derived.license_classes[("d", "e")] == "tie-carried"
+    assert derived.sampled == frozenset({("a", "d")})
+    assert derived.re_asks == (("d", "e"),)
+    # THE EMISSION — the reduced tally emits whole where the pre-cure law
+    # refused: the closure-licensed (a, e) pathed at the chain direction
+    # (arm i green), the tie-carried pair unpathed (arm ii green).
+    result = tally_votes(manifest, votes)
+    assert result.coverage_form == "spine-sampled-v1"
+    assert result.coverage.done is True
+    assert result.tie_carried == (("d", "e"),)
+    # The closure-licensed pair's record WAIVED — the waiver's re-scoped
+    # law — never inside the coverage's own counts.
+    assert Pair(item_a="a", item_b="e") not in result.coverage.pair_counts
+    assert result.coverage.pair_counts == {
+        _AB_PAIR: 2,
+        _AC_PAIR: 2,
+        _AD_PAIR: 2,
+        _BC_PAIR: 2,
+        _BD_PAIR: 2,
+        Pair(item_a="b", item_b="e"): 2,
+        _CD_PAIR: 2,
+        Pair(item_a="c", item_b="e"): 2,
+        Pair(item_a="d", item_b="e"): 2,
+    }
+    assert result.per_item_wins == {"a": 6, "b": 4, "c": 5, "d": 1, "e": 2}
+    assert result.per_item_losses == {"a": 0, "b": 4, "c": 3, "d": 7, "e": 4}
+    assert result.per_item_ties == {"a": 0, "b": 0, "c": 0, "d": 0, "e": 0}
+    assert result.ranked_groups == (("a",), ("c",), ("b",), ("e",), ("d",))
+    assert result.coverage.cycle == ()

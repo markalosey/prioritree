@@ -316,9 +316,10 @@ class Session:
             counted = sum(1 for kind in derived.license_classes.values() if kind != "closure-licensed")
             raise ExhaustedQueue(
                 expected=(
-                    f"all {counted} counted pairs (the spine's asked pairs WITH the verify-samples) at quorum "
-                    f"k={manifest.quorum} AND corroborated (>=1 human AND >=1 llm per pair); the licensed "
-                    "skips waived at the floor's per-pair law, audited at the s-sample"
+                    f"all {counted} counted pairs (the spine's asked pairs WITH the verify-samples "
+                    f"AND the converted pairs) at quorum k={manifest.quorum} AND corroborated "
+                    "(>=1 human AND >=1 llm per pair); the licensed skips waived at the floor's "
+                    "per-pair law, audited at the s-sample"
                 ),
                 found=(
                     "the queue is exhausted — the walk fell through with no under-quorum or "

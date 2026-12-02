@@ -281,9 +281,9 @@ def test_done_signal_rescoped_string() -> None:
     with pytest.raises(ExhaustedQueue) as exc_info:
         session.next_pair(run_id)
     assert exc_info.value.expected == (
-        "all 5 counted pairs (the spine's asked pairs WITH the verify-samples) at quorum k=1 AND "
-        "corroborated (>=1 human AND >=1 llm per pair); the licensed skips waived at the floor's "
-        "per-pair law, audited at the s-sample"
+        "all 5 counted pairs (the spine's asked pairs WITH the verify-samples AND the converted "
+        "pairs) at quorum k=1 AND corroborated (>=1 human AND >=1 llm per pair); the licensed "
+        "skips waived at the floor's per-pair law, audited at the s-sample"
     )
     # The WITH form's proof: 8 votes over the 4 spine-asked pairs — the 5th
     # counted pair (the verify-sample) never asked, the waived skip never served.
@@ -291,7 +291,7 @@ def test_done_signal_rescoped_string() -> None:
 
 
 def test_serve_walk_spine_order() -> None:
-    """The spine-policy walk serves the derivation's ask_order — the spine's probes, never the id-sorted schedule."""
+    """The spine-policy walk serves ask_order then re_asks (the converted pair) — never the id-sorted schedule."""
     session = _session()
     run_id, _manifest, _count = session.register_run(
         [("a", "one"), ("b", "two"), ("c", "three"), ("d", "four")],
@@ -309,8 +309,18 @@ def test_serve_walk_spine_order() -> None:
         session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="human")
         assert session.next_pair(run_id) == (pair[0], pair[1], 1)
         session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="llm")
+    # The path-certificate law's conversion (tie-cure.md §1c): the all-tie
+    # probes contribute no edge, so the unprobed ("a", "d") never paths —
+    # never licensed, never drawn; it enters the ask-set riding re_asks and
+    # the walk serves it after the spine's probes (the live ask owed).
+    assert session.next_pair(run_id) == ("a", "d", 0)
+    session.cast_vote(run_id, ("a", "d"), "tie", comparator_id="x", comparator_class="human")
+    assert session.next_pair(run_id) == ("a", "d", 1)
+    session.cast_vote(run_id, ("a", "d"), "tie", comparator_id="x", comparator_class="llm")
     with pytest.raises(ExhaustedQueue):
         session.next_pair(run_id)
-    # Never the id-sorted full schedule: its third pair ("a", "d") is never
-    # served — closure-licensed, drawn as the s=1 verify-sample, zero votes.
-    assert session.read_vote_state(run_id).per_pair_counts[Pair(item_a="a", item_b="d")] == 0
+    # Never the id-sorted full schedule: its third pair ("a", "d") rides the
+    # conversion alone — the dressed license dead (the closure-licensed pool
+    # empty at the tie probes, no verify-sample drawn), the pair served and
+    # corroborated at its two tie votes.
+    assert session.read_vote_state(run_id).per_pair_counts[Pair(item_a="a", item_b="d")] == 2
