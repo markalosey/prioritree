@@ -1,0 +1,197 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "prioritree-ux-loop",
+    "title": "Prioritree UX Loop — the progressive-experience collaboration: the collect-call-seam-build-re-experience cycle (the collaborator's ruling 2026-12-02: UX work needs a different way of us collaborating, a loop for progressively improving the experience); the FR-UX collection the standing intake (the collaborator's lived hands the measurement instrument); the five rulings the loop's standing law (the flow-cluster unit; obvious-proceed with product seams presented; the Shoelace + HTMX + Web Components form at touched pages, the collaborator's URLs the pinned source; the floor hard on every fix; the lived verify the experience's verdict); the cycles as increments, the loop standing open",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "prioritree",
+    "inputs": [],
+    "composition_factors": {
+      "complexity": "medium"
+    },
+    "members": {
+      "route_author": "keikaku",
+      "build": "jikko",
+      "verify": "kensho",
+      "assess": "hyoka",
+      "dispatch": "shinko"
+    },
+    "structure": [
+      {
+        "id": "build",
+        "purpose": "THE CYCLES' HOME — each called flow-cluster a build increment (the piece law + the author-apply chain the build form: togo authors the exact bytes, jikko applies verbatim, the floor green, the land); the brief gates ride the pipeline stamps; the walk gates the lived verify, the collaborator's browser the instrument; the loop standing open — no close stage, the cycles continuing at the collaborator's calls",
+        "entry_condition": "Q-ux-loop open with the five rulings recorded — the loop's law standing, the collection the intake, the collaborator's call the cycle's fire",
+        "increments": [
+          {
+            "id": "build/cycle-1",
+            "owner": "jikko",
+            "gate": "G-CYCLE-1",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "urls-pinned",
+                "member": "shinko",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "brief-authored",
+                "member": "togo",
+                "verification": "assessment"
+              },
+              {
+                "executor": "semantic",
+                "id": "pieces-applied",
+                "member": "jikko",
+                "verification": "assessment"
+              },
+              {
+                "executor": "deterministic",
+                "id": "floor-green",
+                "member": "jikko",
+                "tool": "test",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "lint-typecheck-green",
+                "member": "jikko",
+                "tool": "lint",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "walk-convened",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "purpose": "THE PER-UNIT PIPELINE (engine-stamped, amendment 19): each build unit's discover → understand → synthesize before its build — discover/understand ride ungated packets; the synthesis is the gated increment here closing its own G-<UNIT>-BRIEF; THE PRECEDENCE: no build unit's dispatch fires until its brief gate is green",
+        "entry_condition": "the route is composed through the engine's post-amendment-19 machinery — each unit's pipeline precedes its build; no build dispatch fires until its unit's brief gate is green",
+        "increments": [
+          {
+            "id": "synthesize/cycle-1",
+            "owner": "togo",
+            "gate": "G-CYCLE-1-BRIEF",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "synthesize",
+                "executor": "semantic",
+                "member": "togo",
+                "verification": "gate"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "G-CYCLE-1": {
+        "type": "deterministic-check",
+        "conditions": [
+          "the cycle's patch landed per the brief (the ruled scope's fixes at their surfaces, the files list verbatim)",
+          "the floor green: the suite at the moved count verbatim, ruff zero findings, pyright 0 errors 0 warnings 0 informations",
+          "the touched pages in the Shoelace + HTMX + Web Components form, the collaborator's URLs pinned at the record and cited in the brief"
+        ]
+      },
+      "G-CYCLE-1-WALK": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "the collaborator's lived walk green: the arc walked birth-to-advance (the landing's register → the sitting → the second pair served), the fixes felt at the collaborator's own browser, the verdict GREEN at the collaborator's hand",
+          "any new bites landed in the FR-UX collection as the next cycle's intake — the loop continuing at the collaborator's call"
+        ]
+      },
+      "G-CYCLE-1-BRIEF": {
+        "type": "collaborator-ruling",
+        "conditions": [
+          "THE BUILD BRIEF for the unit cycle-1 LANDED and APPROVED: togo's synthesis over the unit's discovery census (discover/cycle-1) + mechanism analysis (understand/cycle-1) — the brief carrying the banked shapes, the scope fence, and the return forms — the dispatches cite this brief",
+          "THE COLLABORATOR'S APPROVAL: the brief judged ready-to-build; the unit's dispatches fire only after"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "add-question {\"question\": \"Q-ux-loop\", \"text\": \"What is the prioritree UX loop's standing law — the progressive-experience collaboration (the collaborator's ruling, 2026-12-02, the message verbatim: \\\"UX work needs a different way of us collaborating... We need a loop for progressively improving the experience\\\"): the COLLECT-CALL-SEAM-BUILD-RE-EXPERIENCE cycle's grammar (the collection the standing intake at the FR-UX ledger namespace, the collaborator's lived hands the measurement instrument; the call the collaborator's, ending collection-mode for the called item and carrying taste-shaping with it; the seam rulings at the experience's choices only — the obvious proceeds, the product seams presented; the build at the piece law and the author-apply chain, the floor hard on every fix; the re-experience the lived verify, the collaborator's walk the experience's verdict); the standing laws carried (solved problems stay solved — Shoelace + HTMX + Web Components the UI form at touched pages, the collaborator's shared URLs the pinned source of truth fetched and cited at the record, never a standalone migration cycle; the ledger's lands green with provenance; the loop standing open, the cycles as increments, each cycle's walk surfacing the next cycle's intake)?\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T20:08:28Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the cycle's patch landed per the brief (the ruled scope's fixes at their surfaces, the files list verbatim)\\\", \\\"the floor green: the suite at the moved count verbatim, ruff zero findings, pyright 0 errors 0 warnings 0 informations\\\", \\\"the touched pages in the Shoelace + HTMX + Web Components form, the collaborator's URLs pinned at the record and cited in the brief\\\"]\", \"gate\": \"G-CYCLE-1\", \"type\": \"deterministic-check\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T20:08:46Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the collaborator's lived walk green: the arc walked birth-to-advance (the landing's register → the sitting → the second pair served), the fixes felt at the collaborator's own browser, the verdict GREEN at the collaborator's hand\\\", \\\"any new bites landed in the FR-UX collection as the next cycle's intake — the loop continuing at the collaborator's call\\\"]\", \"gate\": \"G-CYCLE-1-WALK\", \"type\": \"collaborator-ruling\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T20:08:55Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"Q-ux-loop open with the five rulings recorded — the loop's law standing, the collection the intake, the collaborator's call the cycle's fire\", \"purpose\": \"THE CYCLES' HOME — each called flow-cluster a build increment (the piece law + the author-apply chain the build form: togo authors the exact bytes, jikko applies verbatim, the floor green, the land); the brief gates ride the pipeline stamps; the walk gates the lived verify, the collaborator's browser the instrument; the loop standing open — no close stage, the cycles continuing at the collaborator's calls\", \"stage\": \"build\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T20:09:10Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"G-CYCLE-1\", \"increment\": \"build/cycle-1\", \"owner\": \"jikko\", \"pipeline\": {\"brief_gate\": \"G-CYCLE-1-BRIEF\", \"packets\": [\"discover/cycle-1\", \"understand/cycle-1\"], \"synthesize_increment\": \"synthesize/cycle-1\"}, \"stage\": \"build\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"urls-pinned\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"brief-authored\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"pieces-applied\\\", \\\"member\\\": \\\"jikko\\\", \\\"verification\\\": \\\"assessment\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"floor-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"test\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"lint-typecheck-green\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"lint\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"walk-convened\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T20:09:28Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-ux-loop\", \"ruling\": \"THE FIVE RECOMMENDATIONS RULED WHOLE (the collaborator, 2026-12-02, verbatim: \\\"proceed with all of the recommendations\\\"): (1) THE LOOP'S UNIT — the flow-cluster: a cycle carries the called item plus the collection items sharing its flow region (the re-experience walk covers the arc once; fixes in the same region ride the shared build; the confound risk only at cross-region batching — clusters, never batches); (2) THE SEAM'S BREADTH — obvious-proceed: the seat proceeds without asking when the collection's datum plus the standing laws leave one defensible form; it STOPS AND PRESENTS whenever multiple defensible answers exist AND the choice shapes the experience's feel (the product seams the collaborator's rulings, the craft the seat's); (3) CYCLE ONE'S SCOPE — the opening-flow cluster: FR-UX-0001 (the per-item ids minted from the labels at the register), FR-UX-0004 (the identity carried: the register route writes the session), FR-UX-0005 (the corroboration wall, cured at THE CLASS TOGGLE), FR-UX-0006 (folded into 0005 — its cure IS the flow advancing, the entry standing as the record), FR-UX-0003 (the probe's read-back names the switch: the Makefile's start message carrying \\\"AUTH=off -> make start AUTH=off\\\"); FR-UX-0002 (the auth wall / user management) DELIBERATELY ITS OWN CYCLE — the design act with real size, sequenced next after the flow works at AUTH=off (the collaborator's earn); (4) THE SHOELACE DEPTH — touched pages get the form: cycle one's build (touching the landing and sitting pages) lands them in the Shoelace + HTMX + Web Components form, the collaborator's shared URLs the pinned source of truth (fetched, extracted, cited at the record; the build cites them); untouched pages stand until their item arrives — never a standalone migration cycle; the standing law: touched UI rides the library form; (5) THE PRODUCT SEAM RULED — THE CLASS TOGGLE at the judge card: small, visible, human by default, the session remembering the last choice; the collaborator casts the human judgment then the llm judgment, both theirs, both recorded, the floor staying whole; the alternatives priced and rejected (the policy-divergence form: a run's behavior never dependent on server state — the floor the run's declared standing, not the server's mood; the auto-twin: fake corroboration, a system-written vote defeating the floor's meaning); at AUTH=on the story stands as designed — the llm class rides the operator's key at the service tier, the toggle the auth-off experience's lane. THE LOOP OPENS: cycle one's build fires on the URLS' PINNING (the collaborator's Shoelace sources for the opening-flow components — the one input owed from the collaborator's hand).\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T20:09:47Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-12-02",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-02T20:09:53Z",
+        "op": "set-route-status"
+      }
+    ]
+  },
+  "open_questions": [
+    {
+      "id": "Q-ux-loop",
+      "question": "What is the prioritree UX loop's standing law — the progressive-experience collaboration (the collaborator's ruling, 2026-12-02, the message verbatim: \"UX work needs a different way of us collaborating... We need a loop for progressively improving the experience\"): the COLLECT-CALL-SEAM-BUILD-RE-EXPERIENCE cycle's grammar (the collection the standing intake at the FR-UX ledger namespace, the collaborator's lived hands the measurement instrument; the call the collaborator's, ending collection-mode for the called item and carrying taste-shaping with it; the seam rulings at the experience's choices only — the obvious proceeds, the product seams presented; the build at the piece law and the author-apply chain, the floor hard on every fix; the re-experience the lived verify, the collaborator's walk the experience's verdict); the standing laws carried (solved problems stay solved — Shoelace + HTMX + Web Components the UI form at touched pages, the collaborator's shared URLs the pinned source of truth fetched and cited at the record, never a standalone migration cycle; the ledger's lands green with provenance; the loop standing open, the cycles as increments, each cycle's walk surfacing the next cycle's intake)?",
+      "status": "open",
+      "rulings": [
+        {
+          "text": "THE FIVE RECOMMENDATIONS RULED WHOLE (the collaborator, 2026-12-02, verbatim: \"proceed with all of the recommendations\"): (1) THE LOOP'S UNIT — the flow-cluster: a cycle carries the called item plus the collection items sharing its flow region (the re-experience walk covers the arc once; fixes in the same region ride the shared build; the confound risk only at cross-region batching — clusters, never batches); (2) THE SEAM'S BREADTH — obvious-proceed: the seat proceeds without asking when the collection's datum plus the standing laws leave one defensible form; it STOPS AND PRESENTS whenever multiple defensible answers exist AND the choice shapes the experience's feel (the product seams the collaborator's rulings, the craft the seat's); (3) CYCLE ONE'S SCOPE — the opening-flow cluster: FR-UX-0001 (the per-item ids minted from the labels at the register), FR-UX-0004 (the identity carried: the register route writes the session), FR-UX-0005 (the corroboration wall, cured at THE CLASS TOGGLE), FR-UX-0006 (folded into 0005 — its cure IS the flow advancing, the entry standing as the record), FR-UX-0003 (the probe's read-back names the switch: the Makefile's start message carrying \"AUTH=off -> make start AUTH=off\"); FR-UX-0002 (the auth wall / user management) DELIBERATELY ITS OWN CYCLE — the design act with real size, sequenced next after the flow works at AUTH=off (the collaborator's earn); (4) THE SHOELACE DEPTH — touched pages get the form: cycle one's build (touching the landing and sitting pages) lands them in the Shoelace + HTMX + Web Components form, the collaborator's shared URLs the pinned source of truth (fetched, extracted, cited at the record; the build cites them); untouched pages stand until their item arrives — never a standalone migration cycle; the standing law: touched UI rides the library form; (5) THE PRODUCT SEAM RULED — THE CLASS TOGGLE at the judge card: small, visible, human by default, the session remembering the last choice; the collaborator casts the human judgment then the llm judgment, both theirs, both recorded, the floor staying whole; the alternatives priced and rejected (the policy-divergence form: a run's behavior never dependent on server state — the floor the run's declared standing, not the server's mood; the auto-twin: fake corroboration, a system-written vote defeating the floor's meaning); at AUTH=on the story stands as designed — the llm class rides the operator's key at the service tier, the toggle the auth-off experience's lane. THE LOOP OPENS: cycle one's build fires on the URLS' PINNING (the collaborator's Shoelace sources for the opening-flow components — the one input owed from the collaborator's hand).",
+          "ruled_at": "2026-12-02",
+          "actor": "shinko"
+        }
+      ]
+    }
+  ]
+}
