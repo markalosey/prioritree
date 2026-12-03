@@ -519,9 +519,9 @@ def _capped_halt(refusal: TallyRefusedError, run_id: str) -> InvalidInput:
         touched.update((record.pair.item_a, record.pair.item_b))
     shortfalls = [(pair, pair_counts[pair]) for pair in pairs if pair_counts[pair] < manifest.quorum]
     missing_class_pairs = [
-        (pair, tuple(sorted(missing_classes(pair_class_counts[pair]))))
+        (pair, tuple(sorted(missing_classes(pair_class_counts[pair], manifest.judge_classes))))
         for pair in pairs
-        if missing_classes(pair_class_counts[pair])
+        if missing_classes(pair_class_counts[pair], manifest.judge_classes)
     ]
     if len(shortfalls) <= _HALT_CAP and len(missing_class_pairs) <= _HALT_CAP:
         return InvalidInput(_render_three_part(refusal.expected, refusal.found, refusal.next_action))

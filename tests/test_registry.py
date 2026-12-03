@@ -11,12 +11,15 @@ from typing import cast
 import pytest
 
 from prioritree.registry import (
+    DEFAULT_JUDGE_CLASSES,
+    JUDGE_CLASS_VOCABULARY,
     WEAK_ORDER_TRIPLE,
     ItemRow,
     OperatorDeclaration,
     Registry,
     RegistryRefusedError,
 )
+from prioritree.votes import COMPARATOR_CLASSES
 
 
 def _declaration(
@@ -202,3 +205,49 @@ def test_pairs_and_triples_both_coerce() -> None:
     ]
     # ItemRow's additive default — every standing two-field construction back-compat.
     assert ItemRow(id="d", label="four").description == ""
+
+
+def test_judge_classes_default_lands_as_data() -> None:
+    """Omitted — the two-class default AT THE MANIFEST; declared — sorted then frozen."""
+    registry = Registry()
+    _run_id, manifest, _count = registry.register_run([("a", "one"), ("b", "two")], operator=_declaration())
+    assert manifest.judge_classes == DEFAULT_JUDGE_CLASSES
+    assert manifest.judge_classes == ("human", "llm")
+    _run_id, manifest, _count = registry.register_run(
+        [("a", "one"), ("b", "two")],
+        operator=_declaration(),
+        judge_classes=["human"],
+    )
+    assert manifest.judge_classes == ("human",)
+    _run_id, manifest, _count = registry.register_run(
+        [("a", "one"), ("b", "two")],
+        operator=_declaration(),
+        judge_classes=["llm", "human"],
+    )
+    assert manifest.judge_classes == ("human", "llm")
+
+
+@pytest.mark.parametrize(
+    ("declared", "found"),
+    [
+        pytest.param([], "judge_classes got []", id="empty"),
+        pytest.param(["human", "robot"], "judge_classes got ['human', 'robot']", id="unknown-class"),
+        pytest.param(["human", "human"], "judge_classes got ['human', 'human']", id="duplicate"),
+    ],
+)
+def test_judge_classes_refusals_grammar(declared: list[str], found: str) -> None:
+    """Each malformed declared set refuses with the three fields verbatim — nothing lands."""
+    registry = Registry()
+    with pytest.raises(RegistryRefusedError) as exc_info:
+        registry.register_run([("a", "one"), ("b", "two")], operator=_declaration(), judge_classes=declared)
+    assert exc_info.value.expected == "judge_classes a non-empty list of distinct classes from ['human', 'llm']"
+    assert exc_info.value.found == found
+    assert exc_info.value.next_action == (
+        "omit judge_classes for the two-class default, or declare a subset of the classes"
+    )
+    assert registry.read_manifest_count() == 0
+
+
+def test_judge_class_vocabulary_pinned() -> None:
+    """The fork-guard: registry's JUDGE_CLASS_VOCABULARY == votes.COMPARATOR_CLASSES — the drift caught here."""
+    assert JUDGE_CLASS_VOCABULARY == COMPARATOR_CLASSES

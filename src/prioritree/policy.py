@@ -21,10 +21,8 @@ from __future__ import annotations
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Final
 
-from prioritree.votes import COMPARATOR_CLASSES
-
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Collection, Mapping
 
 __all__ = ["ROLES", "ROLE_SCOPES", "granted_scopes", "missing_classes"]
 
@@ -66,16 +64,20 @@ def granted_scopes(role: str) -> frozenset[str]:
     return ROLE_SCOPES.get(role, frozenset())
 
 
-def missing_classes(class_counts: Mapping[str, int]) -> frozenset[str]:
-    """Missing classes -- the required classes a pair's counted rollup lacks.
+def missing_classes(class_counts: Mapping[str, int], judge_classes: Collection[str]) -> frozenset[str]:
+    """Missing classes -- the declared classes a pair's counted rollup lacks.
 
     Purpose: F8's per-class quorum floor as a pure predicate -- the
-    corroboration law (>=1 human AND >=1 llm) over one pair's per-class
-    counted-vote rollup (the weighted set's own accumulation: the run
-    filter and the exclusion set E already applied upstream -- a
-    superseded vote's class never corroborates); the missing set = the
-    vocabulary minus the classes with count >= 1; EMPTY when the pair
-    corroborates (the gate's pass form).
+    corroboration law over one pair's per-class counted-vote rollup (the
+    weighted set's own accumulation: the run filter and the exclusion set E
+    already applied upstream -- a superseded vote's class never
+    corroborates) at the run's DECLARED judge classes, the second param
+    REQUIRED (the declared set is RUN DATA, never an ambient vocabulary
+    default -- a silent default would re-plant the exact bug this
+    parameterization cures; the two-class form ">=1 human AND >=1 llm" the
+    standing default, a solo run's ">=1 human" honest at its own declared
+    set); the missing set = the declared set minus the classes with count
+    >= 1; EMPTY when the pair corroborates (the gate's pass form).
     The floor's told re-scope (the pilot's spine-sampled-v1 coverage):
     the predicate itself UNCHANGED -- the pure per-pair law stands; the
     coverage re-scopes the UNIVERSE the consumers iterate, never the
@@ -85,13 +87,17 @@ def missing_classes(class_counts: Mapping[str, int]) -> frozenset[str]:
     law whole, the closure-licensed skips WAIVED and told so, audited
     at the s-sample -- the "WITH" form, never "iff".
     Refuses when: never -- a pure predicate; the HALT is the tally gate's
-    own act (TallyRefusedError there, never a second grammar here); class
-    vocabulary membership a CITED PRECONDITION (cast_vote's write gate the
-    authority, never re-policed).
+    own act (TallyRefusedError there, never a second grammar here); the
+    declared set's vocabulary membership a CITED PRECONDITION (the door's
+    register check the authority -- the declared set arrives validated,
+    sorted, frozen; the rollup's class keys likewise the write gate's,
+    never re-policed).
     Re-run: deterministic -- a pure set difference over frozen data.
     Touches: nothing -- pure over its argument.
     Provenance: the auth design brief §1 (F8 ruled in), the policy-layer
     unit brief §1.1 (the law in ONE home) and §2a (the conjunction), the
-    exact-task spec synthesize/policylayerspec §1 (this fence).
+    exact-task spec synthesize/policylayerspec §1 (this fence); the
+    fourth ruling (the declared judge_classes key) + cycle-1-correction-2
+    §3 (the required second param -- run data, never an ambient default).
     """
-    return COMPARATOR_CLASSES - {cls for cls, count in class_counts.items() if count >= 1}
+    return frozenset(judge_classes) - {cls for cls, count in class_counts.items() if count >= 1}

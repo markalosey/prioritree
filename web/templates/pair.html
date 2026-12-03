@@ -3,8 +3,10 @@
   <sl-animation name="fadeIn" duration="300" iterations="1" play>
   <form hx-post="/ui/runs/{{ stem }}/vote" hx-target="#ack-region" hx-swap="innerHTML" hx-sync="this:drop">
     {% if not remembered_name %}
+    <div class="plain-form">
     <label for="comparator-id">Your name for yourself as a judge — it stamps your votes. Asked once; remembered for every judgment from this device.</label>
     <input id="comparator-id" name="comparator_id" required minlength="1">
+    </div>
     {% endif %}
     <input type="hidden" name="item_a" value="{{ item_a }}">
     <input type="hidden" name="item_b" value="{{ item_b }}">
@@ -13,13 +15,15 @@
     {% if chain %}<input type="hidden" name="chain" value="{{ chain }}">{% endif %}
     {% if deliberate %}<input type="hidden" name="deliberate" value="{{ deliberate }}">{% endif %}
     {% if supersedes %}<input type="hidden" name="supersedes" value="{{ supersedes }}">{% endif %}
-    <button type="button" class="class-toggle" id="class-toggle" aria-label="judging as {{ comparator_class }} — click to flip">
-      <sl-avatar class="toggle-face" label="judging as {{ comparator_class }} — click to flip" style="--size: 2rem;">
+    {% if 'llm' in judge_classes %}
+    <button type="button" class="class-toggle" id="class-toggle" aria-label="walking the {{ comparator_class }} pass — click to switch">
+      <sl-avatar class="toggle-face" label="walking the {{ comparator_class }} pass — click to switch" style="--size: 2rem;">
         <sl-icon slot="icon" name="{{ 'cpu' if comparator_class == 'llm' else 'person' }}"></sl-icon>
       </sl-avatar>
-      <span class="toggle-word">judging as: {{ comparator_class }}</span>
+      <span class="toggle-word">the {{ comparator_class }} pass — click to switch</span>
     </button>
     <input type="hidden" name="comparator_class" id="comparator-class" value="{{ comparator_class }}">
+    {% endif %}
     <fieldset class="pair-fieldset">
       <legend>{{ question }}</legend>
       <div class="cards">

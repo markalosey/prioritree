@@ -59,17 +59,17 @@ def test_end_to_end_fixture_register_vote_done_tally() -> None:
     )
     assert count == 1
     assert [row.id for row in manifest.items] == ["a", "b", "c"]
-    assert session.next_pair(run_id) == ("a", "b", 0)
+    assert session.next_pair(run_id, "x", "human") == ("a", "b", 0)
     session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
     session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="llm")
-    assert session.next_pair(run_id) == ("a", "c", 0)
+    assert session.next_pair(run_id, "x", "human") == ("a", "c", 0)
     session.cast_vote(run_id, ("a", "c"), "prefer-a", comparator_id="x", comparator_class="human")
     session.cast_vote(run_id, ("a", "c"), "prefer-a", comparator_id="x", comparator_class="llm")
-    assert session.next_pair(run_id) == ("b", "c", 0)
+    assert session.next_pair(run_id, "x", "human") == ("b", "c", 0)
     session.cast_vote(run_id, ("b", "c"), "tie", comparator_id="x", comparator_class="human")
     session.cast_vote(run_id, ("b", "c"), "tie", comparator_id="x", comparator_class="llm")
     with pytest.raises(ExhaustedQueue):
-        session.next_pair(run_id)
+        session.next_pair(run_id, "x", "human")
     result = session.tally_rank(run_id)
     assert result.ranked_groups == (("a",), ("b", "c"))
     assert result.per_item_wins == {"a": 4, "b": 0, "c": 0}
@@ -84,17 +84,17 @@ def test_end_to_end_fixture_register_vote_done_tally() -> None:
 
 
 def test_done_signal_caught_by_type_three_fields() -> None:
-    """The DONE signal is caught BY TYPE and carries the corroboration-aware field bytes verbatim."""
+    """The DONE signal is caught BY TYPE and carries the judge-pass field bytes verbatim."""
     session = _session()
     run_id = _registered(session, [("a", "one"), ("b", "two"), ("c", "three")])
     _cast_all(session, run_id)
     with pytest.raises(ExhaustedQueue) as exc_info:
-        session.next_pair(run_id)
+        session.next_pair(run_id, "x", "human")
     assert exc_info.value.expected == (
-        "all 3 scheduled pairs at quorum k=1 AND corroborated (>=1 human AND >=1 llm per pair)"
+        "all 3 scheduled pairs judged by this judge (x as human) — their pass complete"
     )
-    assert exc_info.value.found.startswith("the queue is exhausted")
-    assert exc_info.value.next_action.startswith("call tally_rank")
+    assert exc_info.value.found.startswith("the judge's pass is complete")
+    assert exc_info.value.next_action.startswith("the tally path when the run completes")
     assert not issubclass(ExhaustedQueue, VotesRefusedError)
     assert not issubclass(ExhaustedQueue, TallyRefusedError)
 
@@ -206,15 +206,17 @@ def test_quorum_two_partial_returns_count_one() -> None:
 
 
 def test_uncorroborated_pair_served_at_raw_quorum() -> None:
-    """RUN-0008's shape: a pair at quorum with llm votes only stays SERVED until a human corroborates."""
+    """RUN-0008's shape re-based: the llm-only pair never blocks judge z's own pass — the walk decoupled."""
     session = _session()
     run_id = _registered(session, [("a", "one"), ("b", "two")])
     session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="llm")
     session.cast_vote(run_id, ("a", "b"), "prefer-b", comparator_id="y", comparator_class="llm")
-    assert session.next_pair(run_id) == ("a", "b", 2)  # at quorum k=1 on the census, uncorroborated -> SERVED
+    # The llm-only census (2 votes, uncorroborated on the counted set) never
+    # blocks judge z's own pass — the pair SERVED at census count 2, the walk decoupled.
+    assert session.next_pair(run_id, "z", "human") == ("a", "b", 2)
     session.cast_vote(run_id, ("a", "b"), "tie", comparator_id="z", comparator_class="human")
     with pytest.raises(ExhaustedQueue):
-        session.next_pair(run_id)
+        session.next_pair(run_id, "z", "human")
 
 
 def test_corroboration_reads_the_counted_set() -> None:
@@ -231,11 +233,13 @@ def test_corroboration_reads_the_counted_set() -> None:
         comparator_class="human",
         supersedes="VOTE-0002",
     )
-    # The llm vote superseded by a human correction: the counted set is human+human — uncorroborated.
-    assert session.next_pair(run_id) == ("a", "b", 3)
+    # The llm vote superseded by a human correction: the counted set human+human —
+    # the walk decoupled from it; judge y's llm pass SERVED the same pair (their own
+    # unjudged), the census count 3 riding — never x's progress, never corroboration.
+    assert session.next_pair(run_id, "y", "llm") == ("a", "b", 3)
     session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="y", comparator_class="llm")
     with pytest.raises(ExhaustedQueue):
-        session.next_pair(run_id)
+        session.next_pair(run_id, "y", "llm")
 
 
 def _cast_all(session: Session, run_id: str) -> None:
@@ -263,7 +267,7 @@ def test_swapped_cast_delegation_maps_canonical() -> None:
 
 
 def test_done_signal_rescoped_string() -> None:
-    """The spine-policy DONE's expected carries the WITH form — the derived counted set, never the queue's length."""
+    """The spine-policy DONE's expected — the judge's pass over the derived counted set, never the queue's length."""
     session = _session()
     run_id, _manifest, _count = session.register_run(
         [("a", "one"), ("b", "two"), ("c", "three"), ("d", "four")],
@@ -272,26 +276,29 @@ def test_done_signal_rescoped_string() -> None:
         ask_policy={"kind": "binary-insertion-spine", "s": 1, "seed": 7},
     )
     # The spine's four asked pairs as the walk serves them (the prefer-a
-    # stream settles the chain a > b > c > d); the fifth counted pair is
-    # the s=1 verify-sample drawn from the closure-licensed skips.
+    # stream settles the chain a > b > c > d) — the walk rides ask_order +
+    # re_asks alone; the s=1 verify-sample drawn from the closure-licensed
+    # skips never rides the sequence (never served, never owed by the pass).
     for pair in (("a", "b"), ("b", "c"), ("b", "d"), ("c", "d")):
-        assert session.next_pair(run_id) == (pair[0], pair[1], 0)
+        assert session.next_pair(run_id, "x", "human") == (pair[0], pair[1], 0)
         session.cast_vote(run_id, pair, "prefer-a", comparator_id="x", comparator_class="human")
         session.cast_vote(run_id, pair, "prefer-a", comparator_id="x", comparator_class="llm")
+    # The fifth call IS the DONE — the judge's pass serves only the asks +
+    # the re-asks they haven't judged, and their four asks judged, the walk
+    # falls through; the expected string's count the derived counted set
+    # (the four asked pairs + the verify-sample's class), never the queue's six.
     with pytest.raises(ExhaustedQueue) as exc_info:
-        session.next_pair(run_id)
+        session.next_pair(run_id, "x", "human")
     assert exc_info.value.expected == (
-        "all 5 counted pairs (the spine's asked pairs WITH the verify-samples AND the converted "
-        "pairs) at quorum k=1 AND corroborated (>=1 human AND >=1 llm per pair); the licensed "
-        "skips waived at the floor's per-pair law, audited at the s-sample"
+        "all 5 counted pairs judged by this judge (x as human) — their pass complete"
     )
-    # The WITH form's proof: 8 votes over the 4 spine-asked pairs — the 5th
-    # counted pair (the verify-sample) never asked, the waived skip never served.
+    # The judge's-pass proof: 8 votes — the four spine-asked pairs judged
+    # (human + llm each); the verify-sample never served, never judged.
     assert len(session.read_vote_state(run_id).vote_log) == 8
 
 
 def test_serve_walk_spine_order() -> None:
-    """The spine-policy walk serves ask_order then re_asks (the converted pair) — never the id-sorted schedule."""
+    """The spine-policy walk serves ask_order then re_asks at the judge's own pass — never the id-sorted schedule."""
     session = _session()
     run_id, _manifest, _count = session.register_run(
         [("a", "one"), ("b", "two"), ("c", "three"), ("d", "four")],
@@ -303,22 +310,21 @@ def test_serve_walk_spine_order() -> None:
     # stays fixed across calls — the served sequence IS the spine's probe
     # order: ("a", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "d").
     for pair in (("a", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "d")):
-        assert session.next_pair(run_id) == (pair[0], pair[1], 0)
-        # The census-aware pick preserved at the spine's head: the human-only
-        # cast leaves the pair at raw quorum yet UNCORROBORATED — re-served.
+        assert session.next_pair(run_id, "x", "human") == (pair[0], pair[1], 0)
+        # The judge's own pass: the human cast advances x whole — the
+        # uncorroborated re-serve dance DEAD (the walk decoupled; the llm vote
+        # rides the run's completeness, never x's progress).
         session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="human")
-        assert session.next_pair(run_id) == (pair[0], pair[1], 1)
         session.cast_vote(run_id, pair, "tie", comparator_id="x", comparator_class="llm")
     # The path-certificate law's conversion (tie-cure.md §1c): the all-tie
     # probes contribute no edge, so the unprobed ("a", "d") never paths —
     # never licensed, never drawn; it enters the ask-set riding re_asks and
     # the walk serves it after the spine's probes (the live ask owed).
-    assert session.next_pair(run_id) == ("a", "d", 0)
+    assert session.next_pair(run_id, "x", "human") == ("a", "d", 0)
     session.cast_vote(run_id, ("a", "d"), "tie", comparator_id="x", comparator_class="human")
-    assert session.next_pair(run_id) == ("a", "d", 1)
     session.cast_vote(run_id, ("a", "d"), "tie", comparator_id="x", comparator_class="llm")
     with pytest.raises(ExhaustedQueue):
-        session.next_pair(run_id)
+        session.next_pair(run_id, "x", "human")
     # Never the id-sorted full schedule: its third pair ("a", "d") rides the
     # conversion alone — the dressed license dead (the closure-licensed pool
     # empty at the tie probes, no verify-sample drawn), the pair served and
@@ -364,3 +370,91 @@ def test_corroboration_state_empty_run_zero_of_total() -> None:
     }
     assert state.judged == 0
     assert state.total == 3
+
+
+def test_solo_run_one_vote_advances() -> None:
+    """THE CURE: a ["human"] run at quorum 1 — the serve, ONE cast, the SECOND pair served."""
+    session = _session()
+    run_id, _manifest, _count = session.register_run(
+        [("a", "one"), ("b", "two"), ("c", "three")],
+        operator=_declaration(),
+        quorum=1,
+        judge_classes=["human"],
+    )
+    assert session.next_pair(run_id) == ("a", "b", 0)
+    session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
+    # ONE vote advances — the judge's own pass at the solo floor (FR-UX-0011's block
+    # cured: the standing two-class law would re-serve the pair here, never advancing).
+    assert session.next_pair(run_id, "x", "human") == ("a", "c", 0)
+
+
+def test_next_pair_tracks_the_judges_own_pass() -> None:
+    """The two-class run: A's cast advances A; B served the same pair; another's votes never block a judge."""
+    session = _session()
+    run_id = _registered(session, [("a", "one"), ("b", "two"), ("c", "three")])
+    # The anonymous serve — the queue's first (the empty id matches no record).
+    assert session.next_pair(run_id) == ("a", "b", 0)
+    # Judge A's own pass — the same first pair, their unjudged set empty.
+    assert session.next_pair(run_id, "x", "human") == ("a", "b", 0)
+    session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
+    # A's cast advances A — the judge's own pass, never the run's completeness.
+    assert session.next_pair(run_id, "x", "human") == ("a", "c", 0)
+    # Judge B served the SAME pair — their own pass, A's vote never B's progress.
+    assert session.next_pair(run_id, "y", "human") == ("a", "b", 1)
+    # Another judge's votes never block a judge: B casts too, A stays advanced, B advances.
+    session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="y", comparator_class="human")
+    assert session.next_pair(run_id, "x", "human") == ("a", "c", 0)
+    assert session.next_pair(run_id, "y", "human") == ("a", "c", 0)
+
+
+def test_next_pair_done_the_judges_pass_complete() -> None:
+    """The judge's every pair judged — the NEW three fields; ANOTHER judge's serve still returns."""
+    session = _session()
+    run_id = _registered(session, [("a", "one"), ("b", "two"), ("c", "three")])
+    for pair, winner in _SCRIPT:
+        session.cast_vote(run_id, pair, winner, comparator_id="x", comparator_class="human")
+    with pytest.raises(ExhaustedQueue) as exc_info:
+        session.next_pair(run_id, "x", "human")
+    assert exc_info.value.expected == (
+        "all 3 scheduled pairs judged by this judge (x as human) — their pass complete"
+    )
+    assert exc_info.value.found == (
+        "the judge's pass is complete — the walk fell through with no pair left unjudged by them "
+        "(the run's own completeness the tally gate's law, never the walk's)"
+    )
+    assert exc_info.value.next_action == (
+        "the tally path when the run completes (tally_rank) — the preview op "
+        "(preview_rank) shows the ranked-so-far meanwhile"
+    )
+    # ANOTHER judge's serve still returns — the signal per-judge, never a run latch.
+    assert session.next_pair(run_id, "y", "human") == ("a", "b", 1)
+
+
+def test_corroboration_state_scoped_and_my_pass() -> None:
+    """The solo run's judged leg rides ("human",) alone; my_judged the judge axis; the default byte-identical."""
+    session = _session()
+    solo_id, _manifest, _count = session.register_run(
+        [("a", "one"), ("b", "two")],
+        operator=_declaration(),
+        quorum=1,
+        judge_classes=["human"],
+    )
+    session.cast_vote(solo_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
+    solo = session.corroboration_state(solo_id, "x", "human")
+    # The judged leg scoped to the declared set alone — the human vote corroborates at ("human",).
+    assert solo.pair_class_counts == {"a|b": {"human": 1, "llm": 0}}
+    assert solo.judged == 1
+    assert solo.total == 1
+    assert solo.my_judged == 1
+    # my_judged the judge axis — the anonymous reads 0; x's llm pass reads 0 (the class axis separate).
+    assert session.corroboration_state(solo_id).my_judged == 0
+    assert session.corroboration_state(solo_id, "x", "llm").my_judged == 0
+    # THE DEFAULT RUN byte-identical — the same single human vote: the maps identical, the
+    # two-class conjunction's judged 0 (llm missing), my_judged the same 1.
+    default_id = _registered(session, [("a", "one"), ("b", "two")])
+    session.cast_vote(default_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
+    default_state = session.corroboration_state(default_id, "x", "human")
+    assert default_state.pair_class_counts == solo.pair_class_counts
+    assert default_state.judged == 0
+    assert default_state.my_judged == 1
+    assert default_state.total == 1

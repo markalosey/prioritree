@@ -46,12 +46,12 @@
 </section>
 <section class="card">
   <h2>Resume</h2>
-  <form method="get" action="/" data-pt-path="/runs/{stem}">
+  <form method="get" action="/" class="plain-form" data-pt-path="/runs/{stem}">
     <label>Have a run id? Resume its sitting. <input name="stem" required placeholder="RUN-0001"></label>
     <button type="submit">Resume the sitting</button>
   </form>
   <p class="quiet">The run id looks like RUN-0001 — it was shown when the run was registered.</p>
-  <form method="get" action="/" data-pt-path="/runs/{stem}/result">
+  <form method="get" action="/" class="plain-form" data-pt-path="/runs/{stem}/result">
     <label>Have a run id? See its result. <input name="stem" required placeholder="RUN-0001"></label>
     <button type="submit">See the result</button>
   </form>

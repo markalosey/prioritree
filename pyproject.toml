@@ -121,7 +121,16 @@ select = ["ALL"]
 # — the probe's instrument additive, the frozen wrapper contract; the votes.py/session.py PLR0913/PLR0917 rulings re-cited at
 # the wrapper tier, Q-cli-shape's own 1:1 mapping). PLR0913/PLR0917 fire on exactly that
 # ruled surface; the ignore IS the ruling, named.
-"src/prioritree/run_store.py" = ["PLR0913", "PLR0917"]
+# RULING (the lane-c ride-back at the piece-2 apply, packet synthesize/cycle-1-correction-2,
+# route prioritree-ux-loop, 2026-12-03): PLR0915 — load's statement count (51 past the rule's
+# 50) IS the one-body loader's size: the store's single load act (run-store-brief §3-§4's ruled
+# pre-pass — read the whole file, refuse the corrupt tail, parse and validate every line,
+# reconstruct the run — ONE body by design); the piece's one pre-pass judge_classes read the
+# overshoot (load stood at exactly 50 pre-apply; the finding fires on the whole pre-existing
+# function, never the authored line alone); the split refused — extracting/folding the pre-pass
+# reads would thin the one-body pre-pass the brief ruled (the derivation.py PLR0915 one-body
+# precedent re-carried at the loader tier). The ignore IS the ruling, named.
+"src/prioritree/run_store.py" = ["PLR0913", "PLR0915", "PLR0917"]
 
 # RULING (command-face-brief §3 + Q-cli-io, G-COMMAND-FACE-BRIEF approved 2026-11-21): T201 —
 # print IS the command face's ruled instrument (the report language's two render points,
@@ -197,7 +206,16 @@ select = ["ALL"]
 # rule's bar — the 401/403 branches before the fold branch ARE the ruled surface);
 # C901 — result's complexity likewise the ruled lane's branches (11 past the rule's 10).
 # The ignores ARE the rulings, named.
-"src/prioritree/web.py" = ["BLE001", "S105", "PLR0911", "C901"]
+# RULING (the lane-c ride-back at the piece-6a apply, packet synthesize/cycle-1-correction-2,
+# route prioritree-ux-loop, 2026-12-03): PLR0913/PLR0917 — _corroboration_context's argument
+# count (6 past the rule's 5) IS the context helper's arg budget: the six-parameter form the
+# brief's own spec (the fifth ruling's declared-set param, judge_classes — the declared
+# corroborating classes the scoped wanted_classes + the teachings read, the piece-6a landing);
+# the param-bundle restructure refused mid-chain as churn (a signature the brief itself
+# specced, regrouped at the lint's asking — never a defect the fold cures; the votes.py
+# PLR0913/PLR0917 signature precedent re-carried at the context-helper tier). It retires
+# only if the helper's own signature is re-ruled. The ignore IS the ruling, named.
+"src/prioritree/web.py" = ["BLE001", "S105", "PLR0911", "C901", "PLR0913", "PLR0917"]
 
 # RULING (mcp-server-brief SS2 + the spec reports/synthesize/mcpserverspec.md SS2(g),
 # G-MCPSERVER approved 2026-11-22): D205 -- the five tool docstrings ARE the tool

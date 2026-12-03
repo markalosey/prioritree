@@ -12,7 +12,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import cast
+from typing import Final, cast
 
 from prioritree.refusal_record import record_refusal
 
@@ -20,6 +20,15 @@ from prioritree.refusal_record import record_refusal
 # frozenset constant (content-in-configuration: the vocabulary is data, never
 # inline logic).
 WEAK_ORDER_TRIPLE: frozenset[str] = frozenset({"prefer-a", "prefer-b", "tie"})
+
+# The judge-class vocabulary (the fourth ruling's additive judge_classes key):
+# registry CANNOT import votes.COMPARATOR_CLASSES — votes imports registry (the
+# cycle); the fork is named here, the pin rides the test tier's fork-guard arc
+# (test_registry.py, the MCP's ComparatorClass precedent).
+JUDGE_CLASS_VOCABULARY: Final[frozenset[str]] = frozenset({"human", "llm"})
+
+# The manifest's declared-set default (sorted — the standing two-class floor).
+DEFAULT_JUDGE_CLASSES: Final[tuple[str, ...]] = ("human", "llm")
 
 # Structural constants (named, per the zero-magic-value-in-src discipline).
 _MIN_ITEM_ROWS = 2
@@ -73,7 +82,8 @@ class RunManifest:
     """RunManifest — the frozen ground of one registered run.
 
     Purpose: hold the run's handle, its frozen rows (payload order preserved),
-    the operator declaration, the quorum, and the registration stamp — the
+    the operator declaration, the quorum, the registration stamp, and the
+    declared judge classes — the
     immutable record downstream units cite by run_id.
     Refuses when: never at construction — register_run validates the payload
     and mints the manifest; there is no edit or delete verb for it.
@@ -89,6 +99,8 @@ class RunManifest:
     quorum: int
     registered_at: str
     ask_policy: dict[str, int | str] | None = None
+
+    judge_classes: tuple[str, ...] = DEFAULT_JUDGE_CLASSES
 
 
 class RegistryRefusedError(Exception):
@@ -300,6 +312,45 @@ def _require_quorum(quorum: object) -> int:
     return quorum
 
 
+def _check_judge_classes(judge_classes: object) -> tuple[str, ...]:
+    """Validate the declared judge classes; return them sorted then frozen.
+
+    Purpose: enforce the declared set's form — None lands the two-class default
+    (DEFAULT_JUDGE_CLASSES, the default AT THE MANIFEST); a declared sequence
+    must be non-empty, every member a string, no duplicates, every member in
+    JUDGE_CLASS_VOCABULARY; the validated set is returned sorted then frozen
+    (the canonical order downstream units read directly, never a branch).
+    Refuses when: a declared judge_classes is not a sequence of strings, is
+    empty, repeats a member, or names a class outside the vocabulary.
+    Re-run: deterministic.
+    Touches: nothing (raises before any store write).
+    Provenance: the fourth ruling (the additive judge_classes key), the
+    cycle-1-correction-2 brief §2 (the door's vocabulary check — the fork:
+    registry cannot import votes.COMPARATOR_CLASSES, the cycle; the pin rides
+    the test tier's fork-guard arc), the _require_quorum precedent
+    (registry-brief §3 validation step 5).
+    """
+    if judge_classes is None:
+        return DEFAULT_JUDGE_CLASSES
+    _expected = f"judge_classes a non-empty list of distinct classes from {sorted(JUDGE_CLASS_VOCABULARY)}"
+    _found = f"judge_classes got {judge_classes!r}"
+    _action_head = "omit judge_classes for the two-class default, or declare a subset "
+    if (
+        not isinstance(judge_classes, Sequence)
+        or isinstance(judge_classes, str)
+        or not judge_classes
+        or any(not isinstance(member, str) for member in cast("Sequence[object]", judge_classes))
+        or len(set(cast("Sequence[object]", judge_classes))) != len(cast("Sequence[object]", judge_classes))
+        or any(member not in JUDGE_CLASS_VOCABULARY for member in cast("Sequence[object]", judge_classes))
+    ):
+        raise RegistryRefusedError(
+            expected=_expected,
+            found=_found,
+            next_action=(_action_head + "of the classes"),
+        )
+    return tuple(sorted(cast("Sequence[str]", judge_classes)))
+
+
 class Registry:
     """Registry — hold the run manifests; the in-memory manifest store.
 
@@ -336,6 +387,7 @@ class Registry:
         operator: OperatorDeclaration,
         quorum: int = 1,
         ask_policy: dict[str, int | str] | None = None,
+        judge_classes: Sequence[str] | None = None,
     ) -> tuple[str, RunManifest, int]:
         """Register the run: validate the payload, mint RUN-{####}, freeze it.
 
@@ -363,6 +415,7 @@ class Registry:
         _check_duplicates(rows)
         op_id, op_question, op_verdicts = _check_operator(operator)
         quorum_value = _require_quorum(quorum)
+        declared_classes = _check_judge_classes(judge_classes)
         # The mint + the copy-in freeze, in one synchronous act.
         run_id = _mint_run_id(len(self._manifests))
         frozen_rows = tuple(
@@ -375,6 +428,7 @@ class Registry:
             quorum=quorum_value,
             registered_at=datetime.now(UTC).isoformat(timespec="microseconds"),
             ask_policy=ask_policy,
+            judge_classes=declared_classes,
         )
         self._manifests[run_id] = manifest
         return run_id, manifest, len(self._manifests)

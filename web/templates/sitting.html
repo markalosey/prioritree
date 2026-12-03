@@ -16,7 +16,7 @@
   <sl-drawer label="The sitting's state" class="state-drawer">
     <div id="state-home">{% include "state-home.html" %}</div>
   </sl-drawer>
-  {% if quorum > 1 %}<p class="quiet">Each pair needs {{ quorum }} judgments AND corroboration — one human AND one llm behind it; you may see pairs you already judged until every pair has both.</p>{% endif %}
+  {% if 'llm' in judge_classes %}<p class="quiet">Each pair wants a human judgment and an llm judgment behind it{% if quorum > 1 %} — {{ quorum }} judgments in all{% endif %}. The toggle switches your pass between human and llm.</p>{% elif quorum > 1 %}<p class="quiet">Each pair needs {{ quorum }} judgments — your pass is one of them; the rest come from other judges.</p>{% endif %}
   <sl-progress-bar id="journey-meter" value="{{ meter_value }}" label="pairs judged">{{ judged }} of {{ total }} pairs judged</sl-progress-bar>
   {% include "pair.html" %}
   <div id="ack-region" aria-live="polite"></div>

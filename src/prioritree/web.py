@@ -136,6 +136,13 @@ _SLUG_DASHES: Final[re.Pattern[str]] = re.compile(r"[^a-z0-9]+")
 # rows simply absent, never keyed "").
 _ROW_TRIPLE_LENGTH: Final[int] = 3
 
+# The solo default (the fifth ruling — every web-registered run a solo run,
+# one pass completes it, the ranked list final; FR-UX-0011's cure): the
+# declared-set value the register payload writes — ["human"], the
+# vocabulary checked at the register (an unknown class 422s at the door,
+# "422 exclusively the door's" held).
+_SOLO_JUDGE_CLASSES: Final[list[str]] = ["human"]
+
 
 def _slug(label: str) -> str:
     """Slug the label — the mint's root: trimmed, lowercased, non-alphanumerics to dashes, dash-trimmed.
@@ -386,6 +393,7 @@ _SERVICE_LANES: Final[tuple[str, ...]] = (
     "GET /runs/{run_id}/state",
     "GET /runs/{run_id}/tally",
     "GET /runs/{run_id}/manifest",
+    "GET /runs/{run_id}/preview",
 )
 UNION_LANES: Final[str] = "address a legal route — " + ", ".join(_WEB_LANES + _SERVICE_LANES)
 
@@ -517,25 +525,73 @@ def _scheduled_pairs(manifest: dict[str, Any]) -> list[tuple[str, str]]:
     return [(pair.item_a, pair.item_b) for pair in schedule_pairs(ids)]
 
 
+async def _pass_complete_context(stem: str) -> dict[str, Any]:
+    """Compose the pass-complete page's context — the preview's own data, degraded honestly.
+
+    Purpose: the done route + the sitting's done arm's shared compose: the
+    /preview consult + the /manifest consult (the labels map), the page's
+    context — ranked (the ranked groups with labels), wanted_classes,
+    pairs_waiting, provisional; the manifest's judge_classes never needed
+    (the preview's own stamp carries the run's wants); a non-200 consult
+    degrades to the three-field form (the _corroboration_context
+    precedent, never a silent empty state).
+    Refuses when: never — the consult's any-status response IS the datum.
+    Re-run: deterministic given the store state (pure between casts).
+    Touches: nothing — the in-process service reads alone.
+    Provenance: cycle-1-correction-2 §4 (the pass-complete page's render),
+    the fifth ruling (the provisional stamp), _corroboration_context (the
+    degrade precedent).
+    """
+    preview = await _service("GET", f"/runs/{stem}/preview")
+    if preview.status_code != _OK:
+        return {"degrade": _fields(preview.json())}
+    manifest = await _service("GET", f"/runs/{stem}/manifest")
+    if manifest.status_code != _OK:
+        return {"degrade": _fields(manifest.json())}
+    preview_body = preview.json()
+    labels = _labels(manifest.json())
+    return {
+        "ranked": [
+            [labels.get(str(item), str(item)) for item in group]
+            for group in preview_body["ranked_groups"]
+        ],
+        "wanted_classes": list(preview_body["wanted_classes"]),
+        "pairs_waiting": int(preview_body["pairs_waiting"]),
+        "provisional": bool(preview_body["provisional"]),
+    }
+
+
 async def _corroboration_context(
     request: Request, stem: str, item_a: str, item_b: str, quorum: int,
+    judge_classes: list[str], comparator_id: str, comparator_class: str,
 ) -> dict[str, Any]:
     """Consult the corroboration route once — the honest state lane's render context.
 
-    Purpose: read the corroboration route's three-key body once and compose the
-    voter-facing context — pair_classes (the current pair's counted rollup at
-    the canonical "a|b" key), wanted_classes (sorted missing_classes over the
-    pair's rollup — the ack's teaching), judged, total, meter_value
-    (round(100 * judged / total); total >= 1 by the >= 2-items floor), quorum,
-    run_id, sitting_url; a non-200 consult degrades to the _fields three-field
-    form (the family grammar at the region — never a silent empty state).
+    Purpose: read the corroboration route's four-key body once and compose the
+    voter-facing context — the judge axis riding the consult's query params
+    (comparator_id + comparator_class, the remembered name + the session's
+    class the callers pass — my_judged's identity), pair_classes (the
+    current pair's counted rollup at the canonical "a|b" key),
+    wanted_classes (sorted missing_classes over the declared set — the
+    pair's rollup), judge_classes, my_judged (the judge's own judged
+    count over the queue — the drawer's my-pass line, never the current
+    pair's count: the no-anchoring law held), judged, total, meter_value
+    (round(100 * judged / total); total >= 1 by the >= 2-items floor),
+    quorum, run_id, sitting_url; a non-200 consult degrades to the
+    _fields three-field form (the family grammar at the region — never a
+    silent empty state).
     Refuses when: never — the consult's any-status response IS the datum.
     Re-run: deterministic given the store state (pure between casts).
     Touches: nothing — the in-process service read alone.
     Provenance: cycle-1 §3d (FR-UX-0005+0006 — the web's consults + contexts),
-    policy.missing_classes (the ONE home, the MCP's own import precedent).
+    cycle-1-correction-2 §5 (the judge axis + my_judged — the fifth ruling's
+    per-voter progress, the drawer's my-pass line), policy.missing_classes
+    (the ONE home, the MCP's own import precedent).
     """
-    consult = await _service("GET", f"/runs/{stem}/corroboration")
+    consult = await _service(
+        "GET",
+        f"/runs/{stem}/corroboration?comparator_id={comparator_id}&comparator_class={comparator_class}",
+    )
     if consult.status_code != _OK:
         return {"degrade": _fields(consult.json())}
     body = consult.json()
@@ -543,9 +599,12 @@ async def _corroboration_context(
     pair_classes = counts.get("|".join(sorted((item_a, item_b))), {})
     judged = int(body["judged"])
     total = int(body["total"])
+    my_judged = int(body["my_judged"])
     return {
         "pair_classes": pair_classes,
-        "wanted_classes": sorted(missing_classes(pair_classes)),
+        "wanted_classes": sorted(missing_classes(pair_classes, judge_classes)),
+        "judge_classes": judge_classes,
+        "my_judged": my_judged,
         "judged": judged,
         "total": total,
         "meter_value": round(100 * judged / total),
@@ -813,10 +872,11 @@ async def sitting(request: Request, stem: str, *, swap: bool = False) -> Respons
         )
     body = nxt.json()
     if body.get("done"):
+        complete = await _pass_complete_context(stem)
         return templates.TemplateResponse(
             request,
             "done.html",
-            {"stem": stem, "fields": _fields(body)},
+            {**complete, "stem": stem},
             status_code=_OK,
         )
     manifest_body = manifest.json()
@@ -825,7 +885,10 @@ async def sitting(request: Request, stem: str, *, swap: bool = False) -> Respons
     quorum = int(manifest_body["quorum"])
     corroborated = await _corroboration_context(
         request, stem, str(body["item_a"]), str(body["item_b"]), quorum,
+        list(manifest_body["judge_classes"]), _remembered(request),
+        str(request.session.get(_SESSION_CLASS, "human")),
     )
+
     return templates.TemplateResponse(
         request,
         "sitting.html",
@@ -892,10 +955,11 @@ async def done(request: Request, stem: str) -> Response:
     body = nxt.json()
     if not body.get("done"):
         return RedirectResponse(f"/runs/{stem}", status_code=_FOUND)
+    complete = await _pass_complete_context(stem)
     return templates.TemplateResponse(
         request,
         "done.html",
-        {"stem": stem, "fields": _fields(body)},
+        {**complete, "stem": stem},
         status_code=_OK,
     )
 
@@ -1015,7 +1079,10 @@ async def judge(
     presented_a, presented_b = (item_b, item_a) if swap else (item_a, item_b)
     corroborated = await _corroboration_context(
         request, stem, presented_a, presented_b, quorum,
+        list(manifest_body["judge_classes"]), _remembered(request),
+        str(request.session.get(_SESSION_CLASS, "human")),
     )
+
     return templates.TemplateResponse(
         request,
         "sitting.html",
@@ -1255,6 +1322,7 @@ async def register(request: Request) -> Response:
         "operator_id": str(form.get("operator_id", "")),
         "question": str(form.get("question", "")),
         "quorum": quorum,
+        "judge_classes": _SOLO_JUDGE_CLASSES,
     }
     outcome = await _service("POST", "/runs", json=payload)
     if outcome.status_code == _CREATED:
@@ -1329,7 +1397,10 @@ async def pair(request: Request, stem: str, item_a: str = "", item_b: str = "", 
         presentation = str(served["presentation_order"])
     corroborated = await _corroboration_context(
         request, stem, presented_a, presented_b, int(manifest_body["quorum"]),
+        list(manifest_body["judge_classes"]), _remembered(request),
+        str(request.session.get(_SESSION_CLASS, "human")),
     )
+
     return templates.TemplateResponse(
         request,
         "pair.html",
@@ -1445,7 +1516,9 @@ async def vote(request: Request, stem: str) -> Response:
     labels = _labels(manifest_body)
     corroborated = await _corroboration_context(
         request, stem, payload["pair"][0], payload["pair"][1], int(manifest_body["quorum"]),
+        list(manifest_body["judge_classes"]), name, str(payload["comparator_class"]),
     )
+
     chain = str(form.get("chain", "")).strip()
     deliberate = str(form.get("deliberate", "")).strip()
     next_url = ""

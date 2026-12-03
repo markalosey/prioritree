@@ -7,8 +7,12 @@
   <dt>Next action</dt><dd>{{ degrade.next_action }}</dd>
 </dl>
 {% else %}
-<p><sl-icon name="{{ 'check2-circle' if pair_classes.get('human', 0) >= 1 else 'circle' }}"></sl-icon> human: {{ 'judged' if pair_classes.get('human', 0) >= 1 else 'waiting' }}</p>
-<p><sl-icon name="{{ 'check2-circle' if pair_classes.get('llm', 0) >= 1 else 'circle' }}"></sl-icon> llm: {{ 'judged' if pair_classes.get('llm', 0) >= 1 else 'waiting' }}</p>
-<p>{{ judged }} of {{ total }} pairs judged — quorum {{ quorum }} per pair, corroboration from both classes.</p>
+{% if 'llm' in judge_classes %}
+{% for cls in judge_classes %}
+<p><sl-icon name="{{ 'check2-circle' if pair_classes.get(cls, 0) >= 1 else 'circle' }}"></sl-icon> {{ cls }}: {{ 'judged' if pair_classes.get(cls, 0) >= 1 else 'waiting' }}</p>
+{% endfor %}
+{% endif %}
+<p>your pass: {{ my_judged }} of {{ total }} pairs judged</p>
+<p>{{ judged }} of {{ total }} pairs complete{% if 'llm' in judge_classes %} — each pair wants its {{ judge_classes|join(' and ') }} judgments{% endif %}.</p>
 <p class="quiet">The run id: <strong>{{ run_id }}</strong> — the shareable sitting URL: <code>{{ sitting_url }}</code></p>
 {% endif %}

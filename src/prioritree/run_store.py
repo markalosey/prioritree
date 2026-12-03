@@ -52,7 +52,7 @@ if TYPE_CHECKING:
 
     from prioritree.registry import ItemRow, RunManifest
     from prioritree.scheduler import Pair
-    from prioritree.session import CorroborationState
+    from prioritree.session import CorroborationState, PreviewResult
     from prioritree.tally import TallyResult
     from prioritree.votes import VoteCensus, VoteRecord
 
@@ -381,6 +381,52 @@ def _read_ask_policy_field(
     return {"kind": kind_value, "s": s_value, "seed": seed_value}
 
 
+def _read_judge_classes_field(
+    line: Mapping[str, object],
+    position: int,
+    run_file: Path,
+) -> list[str] | None:
+    """Read the manifest's judge_classes — the absent field None, the present field grammar-checked.
+
+    Purpose: the additive key's honest read — the ABSENT field returns None
+    (the legacy line's own form: the registry's DEFAULT_JUDGE_CLASSES lands
+    at the reconstruction — the both-forms law, every pre-key run file
+    loads byte-identically); the PRESENT field must be a JSON array of
+    strings, non-empty, distinct, every member in COMPARATOR_CLASSES
+    (votes' ONE home — run_store's own standing import), a malformed set
+    refusing ThreePart-shaped naming the line (StoreRefusedError, the load
+    refuses the corrupt file whole).
+    Refuses when: the field is present but not a JSON array of strings,
+    empty, repeats a member, or names a class outside the vocabulary.
+    Re-run: deterministic — the same line raises the same refusal or
+    returns the same classes.
+    Touches: nothing — a pure validation over its arguments.
+    Provenance: the fourth ruling (the additive judge_classes key),
+    cycle-1-correction-2 §2 (the loader's both-forms law — the absent key
+    the registry's default at the reconstruction), the _read_ask_policy_field
+    precedent (run-store-brief §4 triggers 3-4, the form-check school).
+    """
+    if "judge_classes" not in line:
+        return None
+    value = line["judge_classes"]
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(not isinstance(member, str) for member in cast("list[object]", value))
+        or len(set(cast("list[str]", value))) != len(cast("list[str]", value))
+        or any(member not in COMPARATOR_CLASSES for member in cast("list[str]", value))
+    ):
+        _expected = (
+            f"the 'judge_classes' field a non-empty JSON array of distinct classes from {sorted(COMPARATOR_CLASSES)}"
+        )
+        raise StoreRefusedError(
+            expected=_expected,
+            found=f"line {position}: {value!r}",
+            next_action=_repair_path(run_file),
+        )
+    return cast("list[str]", value)
+
+
 def _require_items_field(line: Mapping[str, object], position: int, run_file: Path) -> list[tuple[str, str, str]]:
     """Return the manifest's items as (id, label, description) triples, payload order preserved.
 
@@ -646,6 +692,7 @@ class Persist:
         operator: OperatorDeclaration,
         quorum: int = 1,
         ask_policy: dict[str, int | str] | None = None,
+        judge_classes: Sequence[str] | None = None,
     ) -> Persist:
         """Register the run at the door and write its manifest line.
 
@@ -670,7 +717,7 @@ class Persist:
         spaces), Q-cli-persistence, G-RUN-STORE condition 2.
         """
         session = Session(Registry())
-        run_id, manifest, _count = session.register_run(items, operator, quorum, ask_policy)
+        run_id, manifest, _count = session.register_run(items, operator, quorum, ask_policy, judge_classes)
         store_home.mkdir(parents=True, exist_ok=True)
         run_file = store_home / f"{_RUN_FILE_PREFIX}{cls._scan_next_run_number(store_home):04d}{_RUN_FILE_SUFFIX}"
         persist = cls(session, run_id, run_file, manifest)
@@ -698,6 +745,12 @@ class Persist:
             if "seed" not in ask_policy:
                 ask_policy["seed"] = derive_seed(run_id)
             manifest_line["ask_policy"] = ask_policy
+        if judge_classes is not None:
+            # The declared set's key (the fourth ruling): written ONLY when
+            # the caller declared — a sorted array (the door froze the
+            # canonical order at the manifest); the default writes nothing
+            # (the loader's both-forms law, the byte-identical back-compat).
+            manifest_line["judge_classes"] = list(manifest.judge_classes)
         persist._append_line(
             manifest_line,
             expected="the manifest line durable on disk at register_run's return (the single write, once)",
@@ -779,6 +832,7 @@ class Persist:
         manifest_line = lines[0]
         manifest_position = 1
         ask_policy = _read_ask_policy_field(manifest_line, manifest_position, run_file)
+        judge_classes = _read_judge_classes_field(manifest_line, manifest_position, run_file)
         manifest_run_id = _require_str_field(manifest_line, "run_id", manifest_position, run_file)
         manifest_items = _require_items_field(manifest_line, manifest_position, run_file)
         operator_object = _require_operator_field(manifest_line, manifest_position, run_file)
@@ -827,7 +881,9 @@ class Persist:
             question=operator_question,
             verdicts=declared_verdicts_set,
         )
-        _new_run_id, manifest, _count = session.register_run(manifest_items, operator, quorum_value, ask_policy)
+        _new_run_id, manifest, _count = session.register_run(
+            manifest_items, operator, quorum_value, ask_policy, judge_classes,
+        )
         # The in-order re-casts through the door — the dedup index rebuilt BY
         # the re-casts themselves (the key's members are the eight fields,
         # neither stamp nor id; the file never carries it); a doubled line
@@ -987,7 +1043,7 @@ class Persist:
         Provenance: run-store-brief §1 (the serve verb), Q-cli-shape (each
         cast its own process), G-RUN-STORE condition 2.
         """
-        return self._session.next_pair(self._handle, seed)
+        return self._session.next_pair(self._handle, seed=seed)
 
     def census(self) -> VoteCensus:
         """Census the run's vote state.
@@ -1031,7 +1087,7 @@ class Persist:
         own mint, load's reconstruction — the clock-free fields re-derived
         identically at every load, the stamp named and excluded from any
         equality claim). The sixth query's store-tier read: the face route's
-        five-key body builds from this whole, the elisions (the operator id,
+        six-key body builds from this whole, the elisions (the operator id,
         the registration stamp) riding at the FACE alone — the store tier
         returns the frozen whole, never projecting.
         Refuses when: never — the record IS the container's own holding (the
@@ -1047,14 +1103,16 @@ class Persist:
         """
         return self._manifest
 
-    def corroboration_state(self) -> CorroborationState:
+    def corroboration_state(self, comparator_id: str = "", comparator_class: str = "human") -> CorroborationState:
         """corroboration_state — the run's honest state read, delegated whole.
 
         Purpose: delegate to the door's corroboration_state verbatim — the
         fresh frozen CorroborationState (the per-pair per-class counted
         rollup over the full scheduled queue in the "a|b" keyed form, the
-        judged/total counts — the drawer's, the meter's, and the ack's
-        teaching datum, one read); the census verb's own delegation shape
+        judged/total counts, my_judged the (comparator_id,
+        comparator_class) judge's own count over the queue — the
+        drawer's, the meter's, and the ack's teaching datum, one read);
+        the census verb's own delegation shape
         (the reads delegate through the door — no store-tier state of its
         own, the fence held by construction).
         Refuses when: the door refuses (VotesRefusedError, BY TYPE) — never
@@ -1064,10 +1122,31 @@ class Persist:
         re-reads new (the session op's fresh per-call consult).
         Touches: nothing — a read through the door.
         Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
-        the census verb's shape), run-store-brief §1 (the verb tail),
-        G-RUN-STORE condition 2.
+        the census verb's shape), the fifth ruling (the judge axis — the
+        drawer's my-pass line), cycle-1-correction-2 §5 (the my_judged
+        spec), run-store-brief §1 (the verb tail), G-RUN-STORE
+        condition 2.
         """
-        return self._session.corroboration_state(self._handle)
+        return self._session.corroboration_state(self._handle, comparator_id, comparator_class)
+
+    def preview(self) -> PreviewResult:
+        """Preview the run's ranked-so-far — the gate bypassed, delegated whole.
+
+        Purpose: delegate to the door's preview_rank verbatim — the frozen
+        PreviewResult (the ranked-so-far, the provisional stamp, the run's
+        wants); the rank verb's own delegation shape (the reads delegate
+        through the door — no store-tier state of its own, the fence held by
+        construction).
+        Refuses when: the door refuses (VotesRefusedError, BY TYPE) — never
+        on coverage (the gate bypassed: the manifest-only file previews the
+        empty trailing group with every pair waiting — a VALUE).
+        Re-run: pure — same store state yields the byte-identical emission.
+        Touches: nothing — a read through the door.
+        Provenance: cycle-1-correction-2 §4 (the preview verb),
+        run-store-brief §1 (the verb tail), the rank verb's shape (the
+        delegation precedent), G-RUN-STORE condition 2.
+        """
+        return self._session.preview_rank(self._handle)
 
     @property
     def run_id(self) -> str:

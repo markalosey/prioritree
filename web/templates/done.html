@@ -2,11 +2,27 @@
 {% block title %}Priori-tree — done{% endblock %}
 {% block content %}
 <section class="card">
-  <h1>The sitting is complete.</h1>
-  <sl-badge variant="success">done</sl-badge>
-  <p class="coverage">{{ fields.expected }}</p>
-  <p>Every pair has its judgments, and each one is corroborated — at least one human and one llm judgment stand behind every comparison. The tally can rank the whole.</p>
+  {% if degrade %}
+  <h1>The page could not be read — the service's own three fields:</h1>
+  <dl class="three-part">
+    <dt>Expected</dt><dd>{{ degrade.expected }}</dd>
+    <dt>Found</dt><dd>{{ degrade.found }}</dd>
+    <dt>Next action</dt><dd>{{ degrade.next_action }}</dd>
+  </dl>
+  {% else %}
+  <h1>Your pass is complete — every pair has your judgment.</h1>
+  <sl-badge variant="success">pass complete</sl-badge>
+  <ol class="ranked-list">
+    {% for group in ranked %}<li>{% for item in group %}{{ item }}{% if not loop.last %} tied with {% endif %}{% endfor %}</li>{% endfor %}
+  </ol>
+  {% if provisional %}
+  <p class="quiet">provisional — the run wants its {{ wanted_classes|join(' and ') }} votes ({{ pairs_waiting }} pairs waiting).</p>
+  <p class="quiet">This is the ranking from the judgments so far — it firms up as the other votes land; the certified result arrives at the result page once the run completes.</p>
+  {% else %}
+  <p class="quiet">The list is final.</p>
+  {% endif %}
   <sl-button variant="primary" href="/runs/{{ stem }}/result">See the result</sl-button>
   <a href="/runs/{{ stem }}/pairs">Judge a pair deliberately</a>
+  {% endif %}
 </section>
 {% endblock %}

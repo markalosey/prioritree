@@ -79,6 +79,7 @@ _MANIFEST_BODY = {
     "verdicts": ["prefer-a", "prefer-b", "tie"],
     "quorum": 1,
     "items": _ITEMS,
+    "judge_classes": ["human", "llm"],
 }
 _ALL = ("register", "next", "cast", "state", "tally", "manifest")
 _REFUSAL_KEYS = frozenset({"expected", "found", "next_action"})
@@ -92,6 +93,7 @@ _GATED_PATHS = frozenset(
         "/runs/{run_id}/tally",
         "/runs/{run_id}/manifest",
         "/runs/{run_id}/corroboration",
+        "/runs/{run_id}/preview",
     },
 )
 
@@ -161,6 +163,7 @@ def _assert_same_401(body: dict[str, str]) -> None:
         ("get", f"/runs/{_RUN_ID}/tally", None),
         ("get", f"/runs/{_RUN_ID}/manifest", None),
         ("get", f"/runs/{_RUN_ID}/corroboration", None),
+        ("get", f"/runs/{_RUN_ID}/preview", None),
     ],
 )
 def test_no_key_refused_401_at_every_route(
@@ -169,7 +172,7 @@ def test_no_key_refused_401_at_every_route(
     path: str,
     body: dict[str, object] | None,
 ) -> None:
-    """No key at the door => 401 at all seven routes, the SAME ThreePart bytes (the oracle never fed)."""
+    """No key at the door => 401 at all eight routes, the SAME ThreePart bytes (the oracle never fed)."""
     response = client.post(path, json=body) if method == "post" else client.get(path)
     assert response.status_code == 401
     _assert_same_401(response.json())
@@ -422,9 +425,10 @@ def test_fence_route_table_walk_every_service_route_gated() -> None:
     never touches it (any mount beneath it — static included — lives in the
     child's own table); the docs trio is stripped at construction
     (docs_url=None, redoc_url=None, openapi_url=None — absent from the table
-    whole, its 404s arc 16's own); no eighth APIRoute exists — the walk pins
-    the seven gated and ONLY the seven (the corroboration route reusing the
-    state door — six doors, seven routes, cycle-1 §8c).
+    whole, its 404s arc 16's own); no ninth APIRoute exists — the walk pins
+    the eight gated and ONLY the eight (the corroboration route reusing the
+    state door, the preview route reusing the tally door — six doors, eight
+    routes, cycle-1-correction-2 §4).
     """
     gated: set[str] = set()
     for route in app.routes:
@@ -440,7 +444,7 @@ def test_fence_route_table_walk_every_service_route_gated() -> None:
 
 
 def test_fence_source_scan_six_door_tokens() -> None:
-    """The fence's kin — six door tokens, one per door (the corroboration route reuses the state door)."""
+    """The fence's kin — six door tokens, one per door (corroboration and preview reuse the state and tally doors)."""
     module_path = Path(__file__).resolve().parents[1] / "src" / "prioritree" / "service.py"
     source = module_path.read_text(encoding="utf-8")
     assert source.count("Depends(require_key(") == 6

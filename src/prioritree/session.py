@@ -14,7 +14,9 @@ corroboration leg's rollup over the run's COUNTED votes with
 policy.missing_classes the ONE home, cited; distinguishable from error BY
 TYPE, hence suffix-free — the StopIteration kin). The fence held by
 construction: no scores, no rankings, no coverage verdicts (U4's alone —
-tally_votes called, its frozen TallyResult returned whole); the pair set
+tally_votes AND preview_votes called from tally.py, their frozen emissions
+returned whole — the computations' ONE home, this layer composing, never
+re-implementing); the pair set
 CITED never re-derived (schedule_pairs called); the census consulted AS-IS
 at the quorum leg, never re-weighted (the census-vs-weighted seam NAMED and
 carried, never reconciled; the corroboration leg's own consult built over
@@ -43,7 +45,13 @@ from prioritree.registry import (
     RunManifest,
 )
 from prioritree.scheduler import Pair, derive_seed, schedule_pairs
-from prioritree.tally import TallyRefusedError, TallyResult, tally_votes
+from prioritree.tally import (
+    PreviewResult,
+    TallyRefusedError,
+    TallyResult,
+    preview_votes,
+    tally_votes,
+)
 from prioritree.votes import (
     COMPARATOR_CLASSES,
     PRESENTATION_CANONICAL,
@@ -56,8 +64,10 @@ from prioritree.votes import (
 __all__ = [
     "CorroborationState",
     "ExhaustedQueue",
+    "PreviewResult",
     "Session",
     "TallyRefusedError",
+    "preview_votes",
 ]
 
 
@@ -116,9 +126,13 @@ class CorroborationState:
     class never corroborating, the counted set the one datum), the judged
     count (the pairs at quorum on the census's AS-IS counts AND
     corroborated on the counted rollup — the walk's own open-pair law
-    complemented, the same conjunction next_pair walks), and the total
-    (the full scheduled queue's length — the same universe the legacy
-    walk walks and the picker lists).
+    complemented, the same conjunction next_pair walks), the total (the
+    full scheduled queue's length — the same universe the legacy walk
+    walks and the picker lists), and my_judged (the judge axis's own
+    count — the universe's pairs the (comparator_id, comparator_class)
+    judge has judged; the anonymous defaults read 0, the empty id
+    matching no record; the drawer's my-pass line, never the current
+    pair's count).
     Refuses when: never at construction — a frozen value type; the
     unknown run is the op's one refusal (the wrap), never the value's.
     Re-run: pure — a fresh frozen value per call; the same store state
@@ -126,15 +140,19 @@ class CorroborationState:
     Touches: nothing — a pure value; built by the op's one pass, read by
     the wrappers' state lane (the drawer, the meter, the ack's teaching).
     Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
-    the census lane's shape mirrored), tally.py's CoverageDatum (the
-    "a|b" string-keyed form, every vocabulary class 0-included), the
-    walk's standing law (next_pair — the quorum AND corroboration
-    conjunction; the serve walk untouched, this the read beside it).
+    the census lane's shape mirrored), the fifth ruling (the judge axis —
+    the drawer's my-pass line), cycle-1-correction-2 §5 (the my_judged
+    spec), _judged_pairs (the serving walk's ONE datum, cited never
+    re-derived), tally.py's CoverageDatum (the "a|b" string-keyed form,
+    every vocabulary class 0-included), the walk's standing law
+    (next_pair — the quorum AND corroboration conjunction; the serve
+    walk untouched, this the read beside it).
     """
 
     pair_class_counts: Mapping[str, Mapping[str, int]]
     judged: int
     total: int
+    my_judged: int
 
 
 def _counted_class_counts(run_id: str, vote_log: Sequence[VoteRecord]) -> dict[Pair, dict[str, int]]:
@@ -167,6 +185,47 @@ def _counted_class_counts(run_id: str, vote_log: Sequence[VoteRecord]) -> dict[P
         rollup = rollups.setdefault(record.pair, {})
         rollup[record.comparator_class] = rollup.get(record.comparator_class, 0) + 1
     return rollups
+
+
+def _judged_pairs(
+    run_id: str,
+    vote_log: Sequence[VoteRecord],
+    comparator_id: str,
+    comparator_class: str,
+) -> frozenset[Pair]:
+    """Return the judged pairs — one (judge, class)'s voted set, the serving walk's one datum.
+
+    Purpose: the serving law's ONE datum — the per-(judge, class) voted
+    set over the run-filtered log (the census/vote-log idiom: the run
+    filter first — _counted_class_counts' own form — then the identity
+    match, record.comparator_id == comparator_id AND
+    record.comparator_class == comparator_class), the matched records'
+    Pair set; the walk serves the first pair THIS judge has not judged
+    (the fifth ruling — serving tracks the voter's own progress; the
+    anonymous default, the empty id matching no record, yields the empty
+    set: the queue's first pair, the web's pre-identification serve).
+    THE PAIR-SET INVARIANT: a supersede cites the SAME pair (the
+    ledger's write gate) — the set identical counted or uncounted, the
+    exclusion pass never needed here (unlike the corroboration rollup's
+    counted set: a superseded vote still marks its pair judged by its
+    caster).
+    Refuses when: never — a pure set build; pair legality and class
+    membership are CITED PRECONDITIONS (U3's write gate the authority,
+    never re-policed).
+    Re-run: deterministic — the same log yields the same set,
+    order-independent.
+    Touches: nothing — pure over its arguments.
+    Provenance: the fifth ruling (Q-ux-loop, 2026-12-03 — serving
+    tracks the voter's own progress), cycle-1-correction-2 §1 (the
+    helper's spec, the pair-set invariant), the _counted_class_counts
+    precedent (the run-filter idiom, the helper family's neighbor).
+    """
+    in_run = [record for record in vote_log if record.run_id == run_id]
+    return frozenset(
+        record.pair
+        for record in in_run
+        if record.comparator_id == comparator_id and record.comparator_class == comparator_class
+    )
 
 
 class Session:
@@ -243,6 +302,7 @@ class Session:
         operator: OperatorDeclaration,
         quorum: int = 1,
         ask_policy: dict[str, int | str] | None = None,
+        judge_classes: Sequence[str] | None = None,
     ) -> tuple[str, RunManifest, int]:
         """Register the run — verbatim delegation to the registry, wrapped.
 
@@ -262,7 +322,7 @@ class Session:
         delegation), the five-op interface.
         """
         try:
-            return self._registry.register_run(items, operator, quorum, ask_policy)
+            return self._registry.register_run(items, operator, quorum, ask_policy, judge_classes)
         except RegistryRefusedError as refusal:
             raise VotesRefusedError(
                 expected=refusal.expected,
@@ -270,7 +330,13 @@ class Session:
                 next_action=refusal.next_action,
             ) from refusal
 
-    def next_pair(self, run_id: str, seed: int | None = None) -> tuple[str, str, int]:
+    def next_pair(
+        self,
+        run_id: str,
+        comparator_id: str = "",
+        comparator_class: str = "human",
+        seed: int | None = None,
+    ) -> tuple[str, str, int]:
         """Next servable pair — the composed loop: manifest, queue, census, corroboration.
 
         Purpose: per call, pure between calls — (1) read the manifest (the
@@ -311,7 +377,7 @@ class Session:
         resolved = derive_seed(run_id) if seed is None else seed
         queue = schedule_pairs([row.id for row in manifest.items], seed=resolved)
         census = self._ledger.read_vote_state(run_id)
-        corroborations = _counted_class_counts(manifest.run_id, census.vote_log)
+        judged = _judged_pairs(manifest.run_id, census.vote_log, comparator_id, comparator_class)
         # The policy branch — the manifest's ask_policy present: the derivation's
         # ask-order drives the walk (the spine's order, the census-aware pick
         # preserved — the first pair in ask_order + re_asks under quorum or
@@ -345,44 +411,40 @@ class Session:
             )
             for pair in derived.ask_order + derived.re_asks:
                 canon = Pair(pair[0], pair[1])
-                count = census.per_pair_counts[canon]
-                if count < manifest.quorum or missing_classes(corroborations.get(canon, {})):
-                    return (pair[0], pair[1], count)
+                if canon not in judged:
+                    return (pair[0], pair[1], census.per_pair_counts[canon])
             counted = sum(1 for kind in derived.license_classes.values() if kind != "closure-licensed")
             raise ExhaustedQueue(
                 expected=(
-                    f"all {counted} counted pairs (the spine's asked pairs WITH the verify-samples "
-                    f"AND the converted pairs) at quorum k={manifest.quorum} AND corroborated "
-                    "(>=1 human AND >=1 llm per pair); the licensed skips waived at the floor's "
-                    "per-pair law, audited at the s-sample"
+                    f"all {counted} counted pairs judged by this judge "
+                    f"({comparator_id} as {comparator_class}) — their pass complete"
                 ),
                 found=(
-                    "the queue is exhausted — the walk fell through with no under-quorum or "
-                    "uncorroborated pair (every pair at quorum on the census's AS-IS counts AND "
-                    "corroborated on the counted votes' per-class rollup)"
+                    "the judge's pass is complete — the walk fell through with no pair left "
+                    "unjudged by them (the run's own completeness the tally gate's law, never "
+                    "the walk's)"
                 ),
                 next_action=(
-                    "call tally_rank(run_id) — the tally path (R12's DONE; a standing correction "
-                    "can still SAFE HALT it — the census-vs-weighted seam, named and carried)"
+                    "the tally path when the run completes (tally_rank) — the preview op "
+                    "(preview_rank) shows the ranked-so-far meanwhile"
                 ),
             )
         for pair in queue:
-            count = census.per_pair_counts[pair]
-            if count < manifest.quorum or missing_classes(corroborations.get(pair, {})):
-                return (pair.item_a, pair.item_b, count)
+            if pair not in judged:
+                return (pair.item_a, pair.item_b, census.per_pair_counts[pair])
         raise ExhaustedQueue(
             expected=(
-                f"all {len(queue)} scheduled pairs at quorum k={manifest.quorum} AND corroborated "
-                "(>=1 human AND >=1 llm per pair)"
+                f"all {len(queue)} scheduled pairs judged by this judge "
+                f"({comparator_id} as {comparator_class}) — their pass complete"
             ),
             found=(
-                "the queue is exhausted — the walk fell through with no under-quorum or "
-                "uncorroborated pair (every pair at quorum on the census's AS-IS counts AND "
-                "corroborated on the counted votes' per-class rollup)"
+                "the judge's pass is complete — the walk fell through with no pair left "
+                "unjudged by them (the run's own completeness the tally gate's law, never "
+                "the walk's)"
             ),
             next_action=(
-                "call tally_rank(run_id) — the tally path (R12's DONE; a standing correction "
-                "can still SAFE HALT it — the census-vs-weighted seam, named and carried)"
+                "the tally path when the run completes (tally_rank) — the preview op "
+                "(preview_rank) shows the ranked-so-far meanwhile"
             ),
         )
 
@@ -470,7 +532,39 @@ class Session:
         census = self._ledger.read_vote_state(run_id)
         return tally_votes(manifest, census.vote_log)
 
-    def corroboration_state(self, run_id: str) -> CorroborationState:
+    def preview_rank(self, run_id: str) -> PreviewResult:
+        """Preview the run's ranked-so-far — the composed read, the gate bypassed.
+
+        Purpose: read the manifest (the miss wrapped), read the census, and
+        return preview_votes(manifest, census.vote_log) — the frozen
+        PreviewResult whole, the computation's home tally.py (the Parnas
+        form: the preview computed at its one home, this layer composing —
+        the tally_rank idiom, never re-implemented); the five-op frozen
+        interface additive (the five PRESENT, never ONLY five, the
+        corroboration_state precedent); the session computes nothing of its
+        own beyond the composition.
+        Refuses when: the run is unknown (the wrap) — NEVER on coverage (the
+        coverage gate bypassed by construction: the preview a VALUE at every
+        coverage prefix, the provisional stamp the honesty).
+        Re-run: pure — same store state ⇒ byte-identical emission.
+        Touches: nothing — the reads ride the registry and the ledger; the
+        projection is pure.
+        Provenance: the fifth ruling (the provisional preview ruled),
+        cycle-1-correction-2 §4 (the composed op), PIECE 5a REWORK (the
+        computation home at tally.py — the private citation cured by the
+        move, the session layer composes), tally_rank's shape (the
+        composition precedent), the naming law.
+        """
+        manifest = self._read_manifest(run_id)
+        census = self._ledger.read_vote_state(run_id)
+        return preview_votes(manifest, census.vote_log)
+
+    def corroboration_state(
+        self,
+        run_id: str,
+        comparator_id: str = "",
+        comparator_class: str = "human",
+    ) -> CorroborationState:
         """corroboration_state — the honest state read: the counted rollup, judged/total over the full queue.
 
         Purpose: compose the run's corroboration facts as one frozen read —
@@ -483,7 +577,14 @@ class Session:
         lists); (5) the state — every pair's class map the "a|b" key,
         every vocabulary class 0-included with the counted counts riding,
         judged the pairs at quorum AND corroborated (the walk's own
-        open-pair law complemented), total the queue's length. The
+        open-pair law complemented), total the queue's length; (6) THE
+        JUDGE'S OWN PASS — _judged_pairs over the (comparator_id,
+        comparator_class) axis (the serving walk's own datum cited,
+        never re-derived), my_judged the universe's pairs THIS judge has
+        judged (the anonymous defaults — the empty id matching no
+        record — read 0, the web's pre-identification serve; the
+        drawer's my-pass line, never the current pair's count: the
+        no-anchoring law). The
         residual named: policy-keyed runs (CLI/MCP-registered; the web
         form carries no policy knob) meter over the full queue — the
         licensed skips never close it; the policy runs' web meter is the
@@ -498,26 +599,35 @@ class Session:
         state of its own; the serve walk untouched (the read beside it,
         never an edit to it).
         Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
-        the census lane's shape mirrored), the walk's standing law
-        (next_pair's quorum-AND-corroboration conjunction, mirrored at
-        the read), tally.py's CoverageDatum (the "a|b" string-keyed
-        form), votes.py's COMPARATOR_CLASSES + policy.py's
-        missing_classes (the one homes, cited).
+        the census lane's shape mirrored), the fifth ruling (the judge
+        axis — the drawer's my-pass line), cycle-1-correction-2 §5 (the
+        my_judged spec), _judged_pairs (the serving walk's ONE datum,
+        cited never re-derived), the walk's standing law (next_pair's
+        quorum-AND-corroboration conjunction, mirrored at the read),
+        tally.py's CoverageDatum (the "a|b" string-keyed form),
+        votes.py's COMPARATOR_CLASSES + policy.py's missing_classes
+        (the one homes, cited).
         """
         manifest = self._read_manifest(run_id)
         census = self._ledger.read_vote_state(run_id)
         rollups = _counted_class_counts(manifest.run_id, census.vote_log)
+        judged_pairs = _judged_pairs(manifest.run_id, census.vote_log, comparator_id, comparator_class)
         universe = schedule_pairs([row.id for row in manifest.items], seed=derive_seed(run_id))
         pair_class_counts: dict[str, dict[str, int]] = {}
         judged = 0
+        my_judged = 0
         for pair in universe:
             classes = dict.fromkeys(sorted(COMPARATOR_CLASSES), 0)
             classes.update(rollups.get(pair, {}))
             pair_class_counts[f"{pair.item_a}|{pair.item_b}"] = classes
-            if census.per_pair_counts[pair] >= manifest.quorum and not missing_classes(rollups.get(pair, {})):
+            if pair in judged_pairs:
+                my_judged += 1
+            missing = missing_classes(rollups.get(pair, {}), manifest.judge_classes)
+            if census.per_pair_counts[pair] >= manifest.quorum and not missing:
                 judged += 1
         return CorroborationState(
             pair_class_counts=pair_class_counts,
             judged=judged,
             total=len(universe),
+            my_judged=my_judged,
         )

@@ -1,20 +1,20 @@
-/* app.css — the web tier's stylesheet (web-brief §3d; the design §5 — authored source per R9/R10) */
-:root { --pt-gap: 0.75rem; }
+/* app.css — the web tier's stylesheet (web-brief §3d; the design §5 — authored source per R9/R10; the squeeze cure — the spacing re-based on the library's --sl-spacing-* tokens, cycle-1-correction-2 §6) */
 body { margin: 0; font-family: system-ui, sans-serif; background: #fafafa; color: #1a1a1a; }
-.wrap { max-width: 40rem; margin: 0 auto; padding: var(--pt-gap); }
-.card { background: white; border-radius: 0.5rem; padding: var(--pt-gap); margin-bottom: var(--pt-gap); }
-label { display: block; margin: 0.5rem 0; }
-input { display: block; width: 100%; box-sizing: border-box; padding: 0.4rem; margin-top: 0.2rem; }
-/* the Shoelace form controls (cycle-1 §6 — the register form whole): the fields stack, the rows' label + description full-width per row */
-sl-input, sl-textarea { display: block; margin: 0.5rem 0; }
+.wrap { max-width: 40rem; margin: 0 auto; padding: var(--sl-spacing-small); }
+.card { background: white; border-radius: 0.5rem; padding: var(--sl-spacing-small); margin-bottom: var(--sl-spacing-small); }
+/* the bare form surfaces scoped to their own class (cycle-1-correction-2 §6 — a global element rule never again reaches a library surface's light DOM) */
+.plain-form label { display: block; margin: var(--sl-spacing-x-small) 0; }
+.plain-form input { display: block; width: 100%; box-sizing: border-box; padding: var(--sl-spacing-x-small); margin-top: var(--sl-spacing-3x-small); }
+/* the Shoelace form controls (cycle-1 §6 — the register form whole): the docs' own stacking idiom (the pinned form-controls extraction :166) — the fields stack on the library's rhythm, never a hand-rolled margin */
+sl-input, sl-textarea { display: block; margin-bottom: var(--sl-spacing-medium); }
 /* the docs' data-user-invalid discipline (the pinned form-controls extraction :162-166 — the attribute applied after the user's interaction, the tier paints the border) */
 [data-user-invalid]::part(base) { border-color: var(--sl-color-danger-600); }
-.cards { display: flex; gap: var(--pt-gap); margin: var(--pt-gap) 0; }
+.cards { display: flex; gap: var(--sl-spacing-small); margin: var(--sl-spacing-small) 0; }
 .card-label { font-size: 1.1rem; }
-.verdicts { display: flex; gap: var(--pt-gap); flex-wrap: wrap; }
-button.verdict { padding: 0.6rem 1.2rem; min-height: 24px; }
+.verdicts { display: flex; gap: var(--sl-spacing-small); flex-wrap: wrap; }
+button.verdict { padding: var(--sl-spacing-small) var(--sl-spacing-large); min-height: 24px; }
 /* the class toggle (cycle-1 §3a — small and visible, never decoration): a bare inline-flex row, no chrome */
-.class-toggle { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
+.class-toggle { display: inline-flex; align-items: center; gap: var(--sl-spacing-2x-small); background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
 /* the card-as-button forms (the cardspec; the journey design 1.1/1.5 — the submit-styled-as-card, the 24px floor, the operator display-only, the focus ring) */
 fieldset.pair-fieldset { border: none; margin: 0; padding: 0; }
 fieldset.pair-fieldset legend { padding: 0; }
@@ -29,30 +29,30 @@ button.cast-card {
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
+  gap: var(--sl-spacing-2x-small);
   font: inherit;
   min-height: 4.5rem;
-  padding: var(--pt-gap);
+  padding: var(--sl-spacing-small);
   text-align: left;
 }
 .operator { align-self: center; color: #666; }
 button.cast-card:focus-visible, button.verdict:focus-visible, button.undo:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
-table.ranked { border-collapse: collapse; width: 100%; margin: var(--pt-gap) 0; }
-table.ranked th, table.ranked td { border: 1px solid #ddd; padding: 0.4rem; text-align: left; }
+table.ranked { border-collapse: collapse; width: 100%; margin: var(--sl-spacing-small) 0; }
+table.ranked th, table.ranked td { border: 1px solid #ddd; padding: var(--sl-spacing-x-small); text-align: left; }
 table.ranked th { background: #f0f0f0; }
 .coverage-strip { color: #666; }
-.three-part dt { font-weight: bold; margin-top: 0.5rem; }
+.three-part dt { font-weight: bold; margin-top: var(--sl-spacing-x-small); }
 .three-part dd { margin: 0; }
-.wire-found { font-family: monospace; background: #f4f4f4; padding: 0.5rem; border-radius: 0.3rem; }
+.wire-found { font-family: monospace; background: #f4f4f4; padding: var(--sl-spacing-x-small); border-radius: 0.3rem; }
 .quiet { color: #666; }
-.share { background: #eef6ff; padding: 0.5rem; border-radius: 0.3rem; }
-.refusal { background: #fff7f0; border-left: 3px solid #e67e22; padding: var(--pt-gap); }
-#state-strip { background: #f4f4f4; padding: var(--pt-gap); border-radius: 0.3rem; }
-.involvement { columns: 2; margin: 0.5rem 0; }
+.share { background: #eef6ff; padding: var(--sl-spacing-x-small); border-radius: 0.3rem; }
+.refusal { background: #fff7f0; border-left: 3px solid #e67e22; padding: var(--sl-spacing-small); }
+#state-strip { background: #f4f4f4; padding: var(--sl-spacing-small); border-radius: 0.3rem; }
+.involvement { columns: 2; margin: var(--sl-spacing-x-small) 0; }
 .ack-line { font-size: 1.1rem; }
-footer { color: #666; margin-top: var(--pt-gap); }
-.picker { margin-bottom: var(--pt-gap); }
+footer { color: #666; margin-top: var(--sl-spacing-small); }
+.picker { margin-bottom: var(--sl-spacing-small); }
 .picker summary { cursor: pointer; }
-.picker-list { list-style: none; padding: 0; margin: var(--pt-gap) 0; }
-.picker-list li { display: flex; gap: var(--pt-gap); flex-wrap: wrap; padding: 0.25rem 0; border-bottom: 1px solid #eee; }
+.picker-list { list-style: none; padding: 0; margin: var(--sl-spacing-small) 0; }
+.picker-list li { display: flex; gap: var(--sl-spacing-small); flex-wrap: wrap; padding: var(--sl-spacing-3x-small) 0; border-bottom: 1px solid #eee; }
 .picker-pair { min-width: 12rem; }

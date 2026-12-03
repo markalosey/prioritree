@@ -40,7 +40,7 @@ if TYPE_CHECKING:
 
     from prioritree.registry import ItemRow, OperatorDeclaration, RunManifest
     from prioritree.scheduler import Pair
-    from prioritree.session import CorroborationState
+    from prioritree.session import CorroborationState, PreviewResult
     from prioritree.tally import TallyResult
     from prioritree.votes import VoteCensus, VoteRecord
 
@@ -109,6 +109,7 @@ class Serialize:
         operator: OperatorDeclaration,
         quorum: int = 1,
         ask_policy: dict[str, int | str] | None = None,
+        judge_classes: Sequence[str] | None = None,
     ) -> str:
         """Register the run under the file lock outermost — the whole mkdir-scan-mint-write in one acquire.
 
@@ -131,7 +132,7 @@ class Serialize:
         G-SERVICE-STORE.
         """
         with Lock(self._store_home), self._lock:
-            return Persist.register(self._store_home, items, operator, quorum, ask_policy).run_id
+            return Persist.register(self._store_home, items, operator, quorum, ask_policy, judge_classes).run_id
 
     def serve(self, run_id: str, seed: int | None = None) -> tuple[str, str, int]:
         """Serve the next open pair under the file lock outermost — the load and the read in one acquire.
@@ -257,15 +258,18 @@ class Serialize:
         with Lock(self._store_home), self._lock:
             return Persist.load(self._store_home, run_id).manifest()
 
-    def corroboration_state(self, run_id: str) -> CorroborationState:
+    def corroboration_state(
+        self, run_id: str, comparator_id: str = "", comparator_class: str = "human",
+    ) -> CorroborationState:
         """corroboration_state — the run's honest state read under the file lock outermost.
 
         Purpose: serialize the corroboration-state act — load the run file
         INSIDE the lock, delegate to the container's corroboration_state,
         return the frozen state WHOLE VERBATIM (the per-pair per-class
         counted rollup over the full scheduled queue, the judged/total
-        counts — the honest state lane's one read). The read locks too: a
-        corroboration read concurrent with a cast would catch the
+        counts, my_judged the (comparator_id, comparator_class) judge's
+        own count — the honest state lane's one read). The read locks
+        too: a corroboration read concurrent with a cast would catch the
         mid-append tail and fire the crash-tail refusal spuriously on a
         healthy run — inside the lock the read never sees a half-state.
         The load is the FULL pre-pass (every public verb rides it — the
@@ -279,8 +283,32 @@ class Serialize:
         the door's re-run semantics ride through unchanged).
         Touches: only the run file (a read) — through Persist only.
         Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
-        the census verb's shape verbatim), service-store-brief §2-§3,
+        the census verb's shape verbatim), the fifth ruling (the judge
+        axis — the drawer's my-pass line), cycle-1-correction-2 §5 (the
+        my_judged spec), service-store-brief §2-§3, Q-service-concurrency
+        (the read-locks-too law), G-SERVICE-STORE.
+        """
+        with Lock(self._store_home), self._lock:
+            return Persist.load(self._store_home, run_id).corroboration_state(comparator_id, comparator_class)
+
+    def preview(self, run_id: str) -> PreviewResult:
+        """Preview the run under the file lock outermost — the load and the read in one acquire.
+
+        Purpose: serialize the preview act — load the run file INSIDE the
+        lock, delegate to the container's preview, return the frozen
+        PreviewResult WHOLE VERBATIM. The read locks too: a preview
+        concurrent with a cast would catch the mid-append tail and fire the
+        crash-tail refusal spuriously on a healthy run — inside the lock the
+        read never sees a half-state.
+        Refuses when: never its own refusal — the store's own
+        (StoreRefusedError) and the door's (VotesRefusedError) ride through
+        verbatim BY TYPE; never the coverage gate's (TallyRefusedError
+        impossible at this lane — the gate bypassed).
+        Re-run: deterministic given the store state (pure between casts).
+        Touches: only the run file (a read) — through Persist only.
+        Provenance: cycle-1-correction-2 §4 (the seam verb — the load + the
+        delegate under the lock), service-store-brief §2-§3,
         Q-service-concurrency (the read-locks-too law), G-SERVICE-STORE.
         """
         with Lock(self._store_home), self._lock:
-            return Persist.load(self._store_home, run_id).corroboration_state()
+            return Persist.load(self._store_home, run_id).preview()

@@ -3,7 +3,7 @@
   <sl-animation name="heartBeat" duration="1000" iterations="1" play>
     <sl-alert variant="success" open>
       <sl-icon slot="icon" name="check2-circle"></sl-icon>
-      <span class="ack-line">{% if winner == 'prefer-a' %}You preferred {{ label_a }} (A) over {{ label_b }} (B).{% elif winner == 'prefer-b' %}You preferred {{ label_b }} (B) over {{ label_a }} (A).{% else %}Tie: {{ label_a }} (A) and {{ label_b }} (B) stand equal.{% endif %} Recorded as {{ comparator_class }}{% if wanted_classes %} — the pair wants its {{ wanted_classes|join(' and ') }} judgment too: flip the toggle and judge again{% endif %}.</span>
+      <span class="ack-line">{% if winner == 'prefer-a' %}You preferred {{ label_a }} (A) over {{ label_b }} (B).{% elif winner == 'prefer-b' %}You preferred {{ label_b }} (B) over {{ label_a }} (A).{% else %}Tie: {{ label_a }} (A) and {{ label_b }} (B) stand equal.{% endif %}{% if 'llm' in judge_classes %} Recorded on your {{ comparator_class }} pass{% if wanted_classes %} — this pair still wants its {{ wanted_classes|join(' and ') }} judgment too (the toggle switches your pass){% endif %}.{% endif %}</span>
     </sl-alert>
   </sl-animation>
   {% if acknowledged %}<p class="quiet">This pair was already recorded with the same answer — it stands once.</p>{% endif %}

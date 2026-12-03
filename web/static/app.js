@@ -82,10 +82,10 @@ document.addEventListener("click", (event) => {
   field.value = nextClass;
   const face = toggle.querySelector("sl-icon");
   face.setAttribute("name", nextClass === "llm" ? "cpu" : "person");
-  const ariaLabel = `judging as ${nextClass} — click to flip`;
+  const ariaLabel = `walking the ${nextClass} pass — click to switch`;
   toggle.setAttribute("aria-label", ariaLabel);
   toggle.querySelector("sl-avatar").setAttribute("label", ariaLabel);
-  toggle.querySelector(".toggle-word").textContent = `judging as: ${nextClass}`;
+  toggle.querySelector(".toggle-word").textContent = `the ${nextClass} pass — click to switch`;
 });
 
 // The sitting's state drawer (cycle-1 §3f, FR-UX-0005+0006 — the drawer the

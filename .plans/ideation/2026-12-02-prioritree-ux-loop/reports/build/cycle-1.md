@@ -1,7 +1,7 @@
 <!-- regen: uv run python scripts/generation/kumi_views.py -->
 # Packet Report — build/cycle-1
 
-**Route:** prioritree-ux-loop (executing) | **Events:** 30 | **Reports:** 29
+**Route:** prioritree-ux-loop (executing) | **Events:** 33 | **Reports:** 30
 
 ## The packet's chain (ledger order)
 
@@ -37,6 +37,9 @@
 | 28 | report | jikko | 2026-12-03T01:39:44Z |
 | 29 | report | jikko | 2026-12-03T01:52:07Z |
 | 30 | report | kensho | 2026-12-03T01:54:44Z |
+| 31 | result | shinko | 2026-12-03T01:54:55Z |
+| 32 | gate | shinko | 2026-12-03T01:55:03Z |
+| 33 | report | shinko | 2026-12-03T19:06:44Z |
 ## Reported by jikko — 2026-12-02T20:40:55Z
 
 PIECE 1 of 13 — apply record. Source: togo's PIECE 1 authoring report (reports/synthesize/cycle-1.md, 2026-12-02T20:34:39Z): the description lane at the door, src/prioritree/registry.py, the 8-hunk unified diff — read whole, each hunk's context verified against the landed bytes, then applied byte-exact verbatim via the patch tool (root /Users/marklosey/projects/prioritree). Verdict: REFUSED — the patch tool's refusal, verbatim: "Error (parse_error): hunk at line 218 count checksum mismatch: header says -7,+7 but the body carries 6 pre-image and 6 post-image lines" — the fifth hunk (@@ -218,7 +229,7 @@, the _check_duplicates signature hunk); a parse-level refusal, nothing landed on disk, src/prioritree/registry.py untouched. The fix rides back to the author; no probe run (the piece map names none for this piece).
@@ -362,3 +365,6 @@ The cycle-one unit's green confirmed at MY OWN HAND, independent of the build's 
 ## THE VERDICT
 
 **GREEN** — zero errors, zero warnings, the suite at 566, every named seam confirmed at the bytes. No findings. The build's claims independently confirmed at this seat's own hand.
+## Reported by shinko — 2026-12-03T19:06:44Z
+
+THE WINDOW'S REST RECORD (the collaborator's ruling 2026-12-03: rest, fresh window — FR-UX-0012's question answered): THE CORRECTION ~95% BUILT, ALL LANDED WORK GREEN AT ITS PROBES. LANDED WHOLE (pieces 1-7 + 8a + 8b + the fence moves): the judge_classes key down the door/store/wire; the floor parameterized (missing_classes' declared-set param, the gate scoped, the halt teachings honest); THE SERVING LAW RE-BASED (session's walk: the first-unjudged-pair law per judge+class, the open-pair law retired, the DONE = the judge's pass complete); THE PROVISIONAL PREVIEW (the computation at tally.py public — the Parnas fold, the private-citation smell cured by the move; the verbs; the route over the tally door; the pass-complete page with the stamp); THE WEB'S LEG (the register payload's ["human"] solo default, the scoped toggle, the silent teachings, the drawer's two states, the judge-axis chain [my_judged], app.js's pass words); THE SQUEEZE CURE (app.css on --sl-spacing tokens, the .plain-form companions); THE ARCS: the library whole (policy 12, registry 18, run_store 27, session 20, tally 35 — ALL GREEN), the service whole (service_face 25, service_auth 27 — ALL GREEN), the pyproject ruling rows (run_store's PLR0915 grown; web.py's PLR0913/PLR0917 grown — both the dated-comment precedent's form, my mid-window correction error [the pre-license] named and restored honestly). THE REMAINDER (the fresh window's standing ground, precisely): (1) PIECE 8c-1 REWORK — the web_face arcs (tests/test_web_face.py: the seven new solo/preview/selector arcs + the toggle/dance family's 12-for-12 re-base + the done-page family's communication-law re-base) — the five diagnosed defects at the ride-back named (the phantom pre-image at hunk 4, the truncation at hunk 5, the 3-item-world arcs against the 2-item fixture at (20)(21)); the pre-image-first discipline at its hardest (QUOTE every region, verify the fixtures' worlds: the web register's solo default vs the service POST's two-class); (2) PIECE 8c-2 — test_cli.py + test_mcp_server_face.py's fence moves + THE COUNT MOVE (the four surfaces at 594: 566 + 28 arcs — the trace: policy +2, registry +3, run_store +3, session +4, tally +2, service_face +4, service_auth +1, web_face +7, the two named dead arcs excluded); (3) THE FLOOR (the suite whole at 594, ruff zero, pyright 0/0/0), KENSHO'S INDEPENDENT VERIFY, THE LAND; (4) THE WALK (G-CYCLE-1-WALK: the collaborator's browser — register, one pass, the pass-complete page, the ranked list; the bites filing as the next cycle's intake). THE OUT-OF-FENCE NOTES carried: service.py:869's stale "seven routes" tail comment (the source tier's one-line true), the serve route's judge-param seam (§10-class, the 8b-2a precedent — priced for the fresh window's assessment), mcp_server.py:472's hard-coded halt renderer (the pointer standing). THE WINDOW'S LEDGER: FR-UX-0009 (the advance blocker — superseded by the fifth ruling's model), 0010 (the squeeze — CURED), 0011 (the solo wall — CURED at the bytes, the communication law standing), 0012 (the window's collapse — the rest ruled).

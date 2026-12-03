@@ -159,7 +159,7 @@ def test_tally_success(client: TestClient) -> None:
 
 
 def test_manifest_200(client: TestClient) -> None:
-    """GET manifest after register => 200, the five-key body, the stamps elided."""
+    """GET manifest after register => 200, the six-key body, the stamps elided."""
     client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
     response = client.get(f"/runs/{_RUN_ID}/manifest")
     assert response.status_code == 200
@@ -169,6 +169,7 @@ def test_manifest_200(client: TestClient) -> None:
         "verdicts": ["prefer-a", "prefer-b", "tie"],
         "quorum": 1,
         "items": [["a", "one"], ["b", "two"], ["c", "three"]],
+        "judge_classes": ["human", "llm"],
     }
 
 
@@ -297,8 +298,15 @@ def test_refusal_method_not_allowed_405(client: TestClient) -> None:
     assert "POST /ui/register" in body["next_action"]
 
 
-def test_done_200(client: TestClient) -> None:
-    """The exhausted two-item run => 200 DONE, the tally pointer riding in next_action."""
+def test_serve_exhausted_run_anonymous_never_done(client: TestClient) -> None:
+    """Serve the exhausted run anonymously => the first pair re-served, the DONE never minted.
+
+    The arc re-based (fence (e) at the landed divergence): the walk serves the
+    JUDGE'S own pass, and the wire's serve is the ANONYMOUS judge by construction
+    (the empty id matches no record — their pass empty forever); the DONE lane
+    is unreachable over the wire, the run's completeness the tally gate's law
+    alone — asserted green at the same run (the decoupling at the wire).
+    """
     client.post(_RUNS, json={"items": [["a", "alpha"], ["b", "bravo"]], **_OPERATOR})
     client.post(
         f"/runs/{_RUN_ID}/votes",
@@ -320,10 +328,11 @@ def test_done_200(client: TestClient) -> None:
     )
     response = client.get(f"/runs/{_RUN_ID}/next")
     assert response.status_code == 200
-    body = response.json()
-    assert body["done"] is True
-    assert set(body) == _REFUSAL_KEYS | {"done"}
-    assert "tally" in body["next_action"]
+    # The anonymous judge's pass is empty by construction — the first pair
+    # re-served with the census count riding, the DONE never minted.
+    assert response.json() == {"item_a": "a", "item_b": "b", "count": 2, "presentation_order": "canonical"}
+    # The run's completeness the tally gate's law alone — the tally green here.
+    assert client.get(f"/runs/{_RUN_ID}/tally").status_code == 200
 
 
 def test_crash_envelope_500() -> None:
@@ -435,7 +444,7 @@ def test_vote_presentation_refusals(client: TestClient) -> None:
 
 
 def test_corroboration_route_body_state_scope(client: TestClient, tmp_path: Path) -> None:
-    """GET corroboration after register + one vote => 200, the three-key body; the state door's own scope."""
+    """GET corroboration after register + one vote => 200, the four-key body; the state door's own scope."""
     client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
     client.post(
         f"/runs/{_RUN_ID}/votes",
@@ -456,6 +465,7 @@ def test_corroboration_route_body_state_scope(client: TestClient, tmp_path: Path
         },
         "judged": 0,
         "total": 3,
+        "my_judged": 0,
     }
     # THE STATE SCOPE — the census read's own door reused, no new scope minted:
     # a state-only key passes; a next-only key is denied (the default deny).
@@ -476,3 +486,99 @@ def test_corroboration_route_unknown_run_404(client: TestClient) -> None:
     body = response.json()
     assert set(body) == _REFUSAL_KEYS
     assert "RUN-9999" in body["found"]
+
+
+def test_register_judge_classes_wire(client: TestClient) -> None:
+    """POST /runs with judge_classes declared => the manifest's sixth key both forms over the wire."""
+    solo = client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR, "judge_classes": ["human"]})
+    assert solo.status_code == 201
+    assert solo.json() == {"run_id": _RUN_ID}
+    solo_manifest = client.get(f"/runs/{_RUN_ID}/manifest")
+    assert solo_manifest.status_code == 200
+    # The declared solo set carried whole — the door's sorted order on the wire.
+    assert solo_manifest.json()["judge_classes"] == ["human"]
+    # The absent body => the door's two-class default at the manifest (the additive wire).
+    default = client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    assert default.status_code == 201
+    assert default.json() == {"run_id": "RUN-0002"}
+    default_manifest = client.get("/runs/RUN-0002/manifest")
+    assert default_manifest.status_code == 200
+    assert default_manifest.json()["judge_classes"] == ["human", "llm"]
+
+
+def test_register_judge_classes_unknown_class_422(client: TestClient) -> None:
+    """POST /runs with an unknown judge class => 422 the door's vocabulary refusal, the class named in found."""
+    response = client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR, "judge_classes": ["robot"]})
+    assert response.status_code == 422
+    body = response.json()
+    assert set(body) == _REFUSAL_KEYS
+    assert body["expected"] == "judge_classes a non-empty list of distinct classes from ['human', 'llm']"
+    assert body["found"] == "judge_classes got ['robot']"
+    assert "omit judge_classes" in body["next_action"]
+
+
+def test_corroboration_judge_axis(client: TestClient) -> None:
+    """GET corroboration with the judge query params => my_judged the judge's own count, both forms."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    client.post(
+        f"/runs/{_RUN_ID}/votes",
+        json={
+            "pair": ["a", "b"],
+            "winner": "prefer-a",
+            "comparator_id": "x",
+            "comparator_class": "human",
+        },
+    )
+    mine = client.get(f"/runs/{_RUN_ID}/corroboration?comparator_id=x&comparator_class=human")
+    assert mine.status_code == 200
+    # The judge's own pass — the (id, class) axis alone; the run's counts unchanged.
+    assert mine.json()["my_judged"] == 1
+    other = client.get(f"/runs/{_RUN_ID}/corroboration?comparator_id=x&comparator_class=llm")
+    assert other.json()["my_judged"] == 0
+    # The absent params the anonymous defaults — the empty id matches no record.
+    anonymous = client.get(f"/runs/{_RUN_ID}/corroboration")
+    assert anonymous.json()["my_judged"] == 0
+
+
+def test_preview_route_read_only(client: TestClient, tmp_path: Path) -> None:
+    """GET preview at the incomplete run => 200 the provisional whole; the tally still 409, the file untouched."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    client.post(
+        f"/runs/{_RUN_ID}/votes",
+        json={
+            "pair": ["a", "b"],
+            "winner": "prefer-a",
+            "comparator_id": "x",
+            "comparator_class": "human",
+        },
+    )
+    run_file = tmp_path / f"{_RUN_ID}.jsonl"
+    before = run_file.read_bytes()
+    response = client.get(f"/runs/{_RUN_ID}/preview")
+    assert response.status_code == 200
+    assert response.json() == {
+        "ranked_groups": [["a"], ["b"], ["c"]],
+        "per_item_wins": {"a": 1, "b": 0, "c": 0},
+        "per_item_losses": {"a": 0, "b": 1, "c": 0},
+        "per_item_ties": {"a": 0, "b": 0, "c": 0},
+        "provisional": True,
+        "wanted_classes": ["human", "llm"],
+        "pairs_waiting": 3,
+        "algorithm_version": "win-rate-v1",
+    }
+    # THE DECOUPLING AT THE WIRE: the preview a VALUE at the incomplete run —
+    # the tally lane still halts (the gate never bypassed at the final lane).
+    assert client.get(f"/runs/{_RUN_ID}/tally").status_code == 409
+    # READ-ONLY asserted: the consult never touched the run file's bytes.
+    assert run_file.read_bytes() == before
+    # THE TALLY DOOR'S SCOPE — the route rides the tally door, no new scope minted.
+    app.state.auth = "on"
+    app.state.keys = KeyStore(tmp_path / "keys.jsonl")
+    tally_key, _digest = app.state.keys.mint("holder", "human", ("tally",), "service")
+    passed = client.get(f"/runs/{_RUN_ID}/preview", headers={AUTH_HEADER_DEFAULT: tally_key})
+    assert passed.status_code == 200
+    state_key, _digest = app.state.keys.mint("web-tier", "human", ("state",), "service")
+    denied = client.get(f"/runs/{_RUN_ID}/preview", headers={AUTH_HEADER_DEFAULT: state_key})
+    assert denied.status_code == 403
+    # The keys' mint touched the keys file alone — the run file still byte-identical.
+    assert run_file.read_bytes() == before

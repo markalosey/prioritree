@@ -64,17 +64,35 @@ def test_comparator_manifest_hole_closed() -> None:
 
 def test_missing_classes_both_present_empty() -> None:
     """Both classes counted -> nothing missing: the floor's pass form."""
-    assert missing_classes({"human": 1, "llm": 1}) == frozenset()
-    assert missing_classes({"human": 3, "llm": 2}) == frozenset()
+    assert missing_classes({"human": 1, "llm": 1}, COMPARATOR_CLASSES) == frozenset()
+    assert missing_classes({"human": 3, "llm": 2}, COMPARATOR_CLASSES) == frozenset()
 
 
 def test_missing_classes_names_the_absent_class() -> None:
     """The single-class rollup names its absent class; the empty rollup names the whole vocabulary."""
-    assert missing_classes({"human": 2}) == frozenset({"llm"})
-    assert missing_classes({"llm": 1}) == frozenset({"human"})
-    assert missing_classes({}) == COMPARATOR_CLASSES
+    assert missing_classes({"human": 2}, COMPARATOR_CLASSES) == frozenset({"llm"})
+    assert missing_classes({"llm": 1}, COMPARATOR_CLASSES) == frozenset({"human"})
+    assert missing_classes({}, COMPARATOR_CLASSES) == COMPARATOR_CLASSES
 
 
 def test_missing_classes_zero_count_not_present() -> None:
     """The >=1 law: a zero count does not corroborate -- the class named despite the key present."""
-    assert missing_classes({"human": 0, "llm": 3}) == frozenset({"human"})
+    assert missing_classes({"human": 0, "llm": 3}, COMPARATOR_CLASSES) == frozenset({"human"})
+
+
+def test_missing_classes_declared_set_solo() -> None:
+    """The solo run's declared set ("human",) alone -- the human vote corroborates, an llm vote never."""
+    assert missing_classes({"human": 1}, ("human",)) == frozenset()
+    assert missing_classes({"human": 4, "llm": 0}, ("human",)) == frozenset()
+    assert missing_classes({"llm": 2}, ("human",)) == frozenset({"human"})
+    assert missing_classes({}, ("human",)) == frozenset({"human"})
+
+
+def test_missing_classes_declared_set_two_class() -> None:
+    """The standing law's asserts at the explicit ("human", "llm") -- the default named as data."""
+    assert missing_classes({"human": 1, "llm": 1}, ("human", "llm")) == frozenset()
+    assert missing_classes({"human": 3, "llm": 2}, ("human", "llm")) == frozenset()
+    assert missing_classes({"human": 2}, ("human", "llm")) == frozenset({"llm"})
+    assert missing_classes({"llm": 1}, ("human", "llm")) == frozenset({"human"})
+    assert missing_classes({"human": 0, "llm": 3}, ("human", "llm")) == frozenset({"human"})
+    assert missing_classes({}, ("human", "llm")) == frozenset({"human", "llm"})

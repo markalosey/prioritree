@@ -110,6 +110,8 @@ NEXT_ACTION: Final[str] = "next_action"
 PRESENTATION_ORDER: Final[str] = "presentation_order"
 PAIR_CLASS_COUNTS: Final[str] = "pair_class_counts"
 JUDGED: Final[str] = "judged"
+JUDGE_CLASSES: Final[str] = "judge_classes"
+MY_JUDGED: Final[str] = "my_judged"
 
 _UNAUTHORIZED: Final[int] = 401
 _FORBIDDEN: Final[int] = 403
@@ -130,6 +132,7 @@ _BOOT_LOG_CHANNEL: Final[str] = "uvicorn.error"
 # The route paths (content-in-configuration): the REST resource hierarchy named
 # once, cited by the decorators (Q-service-routes' REST 1:1).
 _RUNS_PATH: Final[str] = "/runs"
+_PREVIEW_PATH: Final[str] = "/runs/{run_id}/preview"
 _NEXT_PATH: Final[str] = "/runs/{run_id}/next"
 _VOTES_PATH: Final[str] = "/runs/{run_id}/votes"
 _STATE_PATH: Final[str] = "/runs/{run_id}/state"
@@ -188,7 +191,10 @@ class RegisterRunRequest(BaseModel):
     never the wire's), operator_id and
     question (the OperatorDeclaration built from the two at the route — the verdicts
     field the dataclass default's triple, the CLI's own construction re-carried),
-    and quorum (default 1, the door's own default).
+    and quorum (default 1, the door's own default), and judge_classes (default
+    None — the door's two-class default at the manifest; the vocabulary the
+    DOOR's: an unknown class passes the model and 422s at the door — 422
+    exclusively the door's, held).
     Refuses when: never in Python — the VALIDATION is the model's own: a body missing
     a field or carrying a mistyped value raises RequestValidationError at FastAPI's
     door, re-badged to 400 by the app-level handler (the malformed request's own
@@ -207,6 +213,7 @@ class RegisterRunRequest(BaseModel):
     question: str
     quorum: int = 1
     ask_policy: AskPolicyBody | None = None
+    judge_classes: list[str] | None = None
 
 
 class CastVoteRequest(BaseModel):
@@ -318,6 +325,12 @@ _CastDoor = Annotated[KeyRecord, Depends(require_key("cast"))]
 _StateDoor = Annotated[KeyRecord, Depends(require_key("state"))]
 _TallyDoor = Annotated[KeyRecord, Depends(require_key("tally"))]
 _ManifestDoor = Annotated[KeyRecord, Depends(require_key("manifest"))]
+# The tally door's reuse (the fifth ruling's provisional preview lane: the
+# preview IS the ranked read's class of act — a read-only projection over
+# the run's votes; the tally's own door guards it, NO new scope minted —
+# six doors, eight routes; 409 impossible at this lane by construction,
+# the gate bypassed).
+_PREVIEW_DOOR = _TallyDoor
 
 
 def render_refusal(
@@ -504,6 +517,7 @@ _ROUTE_TABLE: Final[str] = "address a legal route — " + ", ".join(
         f"GET {_TALLY_PATH}",
         f"GET {_MANIFEST_PATH}",
         f"GET {_CORROBORATION_PATH}",
+        f"GET {_PREVIEW_PATH}",
     ),
 )
 
@@ -534,7 +548,7 @@ def register(request: Request, body: RegisterRunRequest, record: _RegisterDoor) 
         if body.ask_policy.seed is not None:
             ask_policy["seed"] = body.ask_policy.seed
     try:
-        stem = seam.register(body.items, operator, body.quorum, ask_policy)
+        stem = seam.register(body.items, operator, body.quorum, ask_policy, body.judge_classes)
     except StoreRefusedError as refusal:
         return JSONResponse(status_code=404, content=render_refusal(refusal))
     except VotesRefusedError as refusal:
@@ -682,6 +696,35 @@ PAIR_COUNTS: Final[str] = "pair_counts"
 TIE_CARRIED: Final[str] = "tie_carried"
 
 
+@app.get(_PREVIEW_PATH)
+def preview(request: Request, run_id: str, record: _PREVIEW_DOOR) -> JSONResponse:
+    """Preview the run's ranked-so-far over the seam — 200 the provisional whole, the gate bypassed.
+
+    Purpose: the provisional read lane (the fifth ruling): delegate to the
+    seam's preview, return 200 with asdict(preview) — PreviewResult's frozen
+    whole, the field names tally.py's own (ranked_groups, the three per-item
+    maps, provisional, wanted_classes, pairs_waiting, algorithm_version);
+    a VALUE at every coverage prefix, never certified; the PASS-COMPLETE
+    PAGE's own data source (the web's done render reads it).
+    Refuses when: never by this hand — the seam's refusals ride through BY
+    TYPE: StoreRefusedError => 404, VotesRefusedError => 422 — NEVER
+    TallyRefusedError (the gate bypassed, 409 impossible at this lane).
+    Re-run: deterministic given the store state — pure between casts.
+    Touches: only the run file through the seam (a read).
+    Provenance: cycle-1-correction-2 §4 (the preview route over the tally
+    door), the fifth ruling (the provisional preview), the tally route (the
+    catch-table precedent minus the 409), G-SERVICE-FACE.
+    """
+    seam = cast("Serialize", request.app.state.seam)
+    try:
+        result = seam.preview(run_id)
+    except StoreRefusedError as refusal:
+        return JSONResponse(status_code=404, content=render_refusal(refusal))
+    except VotesRefusedError as refusal:
+        return JSONResponse(status_code=422, content=render_refusal(refusal))
+    return JSONResponse(status_code=200, content=asdict(result))
+
+
 @app.get(_TALLY_PATH)
 def rank(request: Request, run_id: str, record: _TallyDoor) -> JSONResponse:
     """Rank the run over the seam — 200 the frozen whole, 409 the SAFE HALT.
@@ -728,12 +771,14 @@ def describe(request: Request, run_id: str, record: _ManifestDoor) -> JSONRespon
 
     Purpose: the manifest route 1:1 — THE SIXTH QUERY (the ux design's
     blocker-2 amendment; NOT one of the five ops — the store-tier read):
-    delegate to the seam's manifest verb, return 200 with the five-key body
+    delegate to the seam's manifest verb, return 200 with the six-key body
     — the STEM echoed from the path param (the wire's id law: the in-file
     handle never crosses), the stated question, the declared verdict set as
     a sorted array, the quorum as data, the items the [id, label] rows —
     the description the third element ONLY WHEN NON-EMPTY (the two-element
-    wire byte-identical) — payload order preserved; the operator id and
+    wire byte-identical) — payload order preserved, and the declared judge
+    classes as a sorted array (always concrete — the additive wire:
+    standing consumers ignore it, the web reads it); the operator id and
     the registration stamp ELIDED (the census's discipline — the query
     returns what the front end renders; the register ack holds the
     operator id from its own posted body).
@@ -760,26 +805,38 @@ def describe(request: Request, run_id: str, record: _ManifestDoor) -> JSONRespon
         VERDICTS: sorted(manifest.operator.verdicts),
         QUORUM: manifest.quorum,
         ITEMS: [[row.id, row.label] + ([row.description] if row.description else []) for row in manifest.items],
+        JUDGE_CLASSES: list(manifest.judge_classes),
     }
     return JSONResponse(status_code=200, content=_body)
 
 
 @app.get(_CORROBORATION_PATH)
-def corroboration_state(request: Request, run_id: str, record: _StateDoor) -> JSONResponse:
+def corroboration_state(
+    request: Request,
+    run_id: str,
+    record: _StateDoor,
+    comparator_id: str = "",
+    comparator_class: str = "human",
+) -> JSONResponse:
     """corroboration_state — the honest state read over the seam — 200 the counted rollup, judged/total.
 
     Purpose: the corroboration route 1:1 over the seam's state read — THE
     HONEST STATE LANE (cycle-1 §3c, the census lane's shape mirrored): delegate
-    to the seam's corroboration_state, return 200 with the three-key body —
+    to the seam's corroboration_state, return 200 with the four-key body —
     pair_class_counts the per-pair per-class COUNTED rollup over the FULL
     scheduled queue in the "a|b" string-keyed canonical form (every vocabulary
     class present, 0 included — a superseded vote's class never corroborating),
     judged the pairs at quorum AND corroborated (the walk's own open-pair law
-    complemented), total the full queue's length; the wire the DATA source, the
-    voter-facing renders checks (the no-anchoring boundary at the consumer).
+    complemented), total the full queue's length, and my_judged the judge
+    axis's own count (the query params comparator_id + comparator_class —
+    the web's remembered name + the session's class; the anonymous
+    defaults read 0, the empty id matching no record — the drawer's
+    my-pass line, never the current pair's count); the wire the DATA
+    source, the voter-facing renders checks (the no-anchoring boundary at
+    the consumer).
     THE STATE DOOR REUSED (the census read's own class — NO new scope minted:
     the web's existing state key reads it, AUTH=off passes bare; six doors,
-    seven routes).
+    eight routes).
     Refuses when: never by this hand — the seam's refusals ride through BY TYPE:
     StoreRefusedError => 404, VotesRefusedError => 422 — never on coverage (the
     zero-vote run reads back every class 0, judged 0 of the full total — a
@@ -788,12 +845,13 @@ def corroboration_state(request: Request, run_id: str, record: _StateDoor) -> JS
     prices the file's whole integrity, the fresh per-call consult).
     Touches: only the run file through the seam (a read).
     Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane, the state
-    door reused, the census route's catch table), Q-service-routes,
-    G-SERVICE-FACE.
+    door reused, the census route's catch table), the fifth ruling (the
+    judge axis — the drawer's my-pass line), cycle-1-correction-2 §5
+    (the my_judged spec), Q-service-routes, G-SERVICE-FACE.
     """
     seam = cast("Serialize", request.app.state.seam)
     try:
-        corroboration = seam.corroboration_state(run_id)
+        corroboration = seam.corroboration_state(run_id, comparator_id, comparator_class)
     except StoreRefusedError as refusal:
         return JSONResponse(status_code=404, content=render_refusal(refusal))
     except VotesRefusedError as refusal:
@@ -802,6 +860,7 @@ def corroboration_state(request: Request, run_id: str, record: _StateDoor) -> JS
         PAIR_CLASS_COUNTS: {key: dict(classes) for key, classes in corroboration.pair_class_counts.items()},
         JUDGED: corroboration.judged,
         TOTAL: corroboration.total,
+        MY_JUDGED: corroboration.my_judged,
     }
     return JSONResponse(status_code=200, content=_body)
 

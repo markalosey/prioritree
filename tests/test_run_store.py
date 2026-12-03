@@ -188,7 +188,7 @@ def test_crash_tail_truncated_refused_clean_minus_tail_loads(tmp_path: Path) -> 
     reloaded = Persist.load(clean_home, clean.run_id)
     census = reloaded.census()
     assert len(census.vote_log) == 4  # the census reflects the FILE — the loss invisible, bounded at one cast
-    assert reloaded.serve() == ("b", "c", 0)  # .serve re-serves the same pair as before the removal
+    assert reloaded.serve() == ("a", "b", 2)  # .serve re-serves the same pair as before the removal
 
 
 def test_supersede_replay_correction_rides_the_trip(tmp_path: Path) -> None:
@@ -294,7 +294,7 @@ def test_legacy_lines_load_clean_canonical_default(tmp_path: Path) -> None:
     reloaded = Persist.load(store_home, store.run_id)
     log = reloaded.census().vote_log
     assert log[0].presentation_order == "canonical"
-    assert reloaded.serve() == ("a", "c", 0)  # the pre-field corpus loads whole
+    assert reloaded.serve() == ("a", "b", 2)  # the pre-field corpus loads whole
 
 
 def test_swapped_line_without_the_field_refuses(tmp_path: Path) -> None:
@@ -386,8 +386,8 @@ def test_backcompat_six_key_legacy(tmp_path: Path) -> None:
     assert after.per_item_counts == before.per_item_counts
     for pre, post in zip(before.vote_log, after.vote_log, strict=True):
         assert _clock_free(post) == _clock_free(pre)
-    # The legacy behavior — the full C(3,2) enumeration's next open pair served.
-    assert reloaded.serve() == ("a", "c", 0)
+    # The legacy behavior — the full C(3,2) enumeration's first pair served to the anonymous judge.
+    assert reloaded.serve() == ("a", "b", 2)
 
 
 def test_three_element_manifest_loads_descriptions_carried(tmp_path: Path) -> None:
@@ -438,3 +438,58 @@ def test_manifest_items_third_element_only_when_present(tmp_path: Path) -> None:
     bare_file = bare_home / f"{bare.run_id}.jsonl"
     bare_entries = [json.loads(line) for line in bare_file.read_text().splitlines()]
     assert bare_entries[0]["items"] == [["a", "one"], ["b", "two"], ["c", "three"]]
+
+
+def test_judge_classes_round_trip(tmp_path: Path) -> None:
+    """The declared set rides the line and loads back — the sorted array written, the tuple reconstructed."""
+    store_home = tmp_path / "runs"
+    store = Persist.register(store_home, ITEMS, operator=_declaration(), judge_classes=["human"])
+    # THE LINE — the key written ONLY when declared: the sorted array on the manifest line.
+    run_file = store_home / f"{store.run_id}.jsonl"
+    entries = [json.loads(line) for line in run_file.read_text().splitlines()]
+    assert entries[0]["judge_classes"] == ["human"]
+    # The round trip — the load's reconstruction lands the frozen tuple at the door.
+    reloaded = Persist.load(store_home, store.run_id)
+    assert reloaded.manifest().judge_classes == ("human",)
+    assert reloaded.serve() == ("a", "b", 0)
+
+
+def test_legacy_manifest_defaults_judge_classes(tmp_path: Path) -> None:
+    """A hand-written line WITHOUT the key loads with the default — the loader's both-forms law."""
+    store_home = tmp_path / "runs"
+    store = Persist.register(store_home, ITEMS, operator=_declaration(), judge_classes=["human"])
+    run_file = store_home / f"{store.run_id}.jsonl"
+    entries = [json.loads(line) for line in run_file.read_text().splitlines()]
+    # The hand-written pre-key form — the key stripped: the legacy corpus's own line.
+    assert "judge_classes" in entries[0]
+    del entries[0]["judge_classes"]
+    run_file.write_text("".join(json.dumps(entry, sort_keys=True) + "\n" for entry in entries))
+    reloaded = Persist.load(store_home, store.run_id)
+    # The ABSENT key — the registry's default at the reconstruction, never a refusal.
+    assert reloaded.manifest().judge_classes == ("human", "llm")
+    assert reloaded.serve() == ("a", "b", 0)
+
+
+def test_judge_classes_malformed_refused(tmp_path: Path) -> None:
+    """A malformed judge_classes on the manifest line refuses at load — the grammar named, the line named."""
+    store_home = tmp_path / "runs"
+    store = Persist.register(store_home, ITEMS, operator=_declaration())
+    run_file = store_home / f"{store.run_id}.jsonl"
+    # The malformed declared sets — hand-written onto the manifest line (the register never wrote them).
+    malformed: list[tuple[str | list[str], str]] = [
+        ("human", "line 1: 'human'"),  # not a list
+        (["human", "robot"], "line 1: ['human', 'robot']"),  # a class outside the vocabulary
+        (["human", "human"], "line 1: ['human', 'human']"),  # a repeated member
+        ([], "line 1: []"),  # the empty set
+    ]
+    for value, found in malformed:
+        entries = [json.loads(line) for line in run_file.read_text().splitlines()]
+        entries[0]["judge_classes"] = value
+        run_file.write_text("".join(json.dumps(entry, sort_keys=True) + "\n" for entry in entries))
+        with pytest.raises(StoreRefusedError) as info:
+            Persist.load(store_home, store.run_id)
+        assert info.value.expected == (
+            "the 'judge_classes' field a non-empty JSON array of distinct classes from ['human', 'llm']"
+        )
+        assert info.value.found == found
+        assert "next:" in str(info.value)

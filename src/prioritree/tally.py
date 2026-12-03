@@ -12,6 +12,11 @@ coverage-gate refusal naming the isolated items/components and the closing
 pairs; never a partial ranking; re-runs byte-identical). The Parnas fold: the
 win-rate family the ONE algorithm behind this module seam, replaceable
 without touching any other unit — no score field crosses the vote interface.
+The preview op (preview_votes) shares the fold — the
+provisional ranked-so-far over the SAME passes, the gate bypassed by
+construction (the preview never certifies; the provisional stamp the
+honesty) — the computation's ONE home, its publics cited by the session
+layer, never re-implemented there.
 The fence (the must-not-know, held by construction): no scheduling strategy
 (the expected pair SET cited as data), no comparator identity (R5's stamps
 never read into scoring; the CLASS stamp read at the coverage GATE alone --
@@ -502,6 +507,7 @@ def _next_action_sections(
     shortfalls: Sequence[tuple[Pair, int]],
     missing_class_pairs: Sequence[tuple[Pair, tuple[str, ...]]],
     quorum: int,
+    judge_classes: Sequence[str],
 ) -> str:
     """Render the SAFE HALT's next_action — the two gap kinds named distinctly, '; '-joined.
 
@@ -535,7 +541,7 @@ def _next_action_sections(
             f"({pair.item_a}, {pair.item_b}) needs {', '.join(classes)}" for pair, classes in missing_class_pairs
         )
         floor_head = f"cast the corroborating votes: {rendered}"
-        sections.append(f"{floor_head} — corroboration needs votes from BOTH CLASSES on existing pairs")
+        sections.append(f"{floor_head} — corroboration needs its {', '.join(judge_classes)} votes on existing pairs")
     return "; ".join(sections)
 
 
@@ -708,15 +714,15 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
         (pair, state.pair_counts[pair]) for pair in expected_pairs if state.pair_counts[pair] < manifest.quorum
     ]
     missing_class_pairs = [
-        (pair, tuple(sorted(missing_classes(state.pair_class_counts[pair]))))
+        (pair, tuple(sorted(missing_classes(state.pair_class_counts[pair], manifest.judge_classes))))
         for pair in expected_pairs
-        if missing_classes(state.pair_class_counts[pair])
+        if missing_classes(state.pair_class_counts[pair], manifest.judge_classes)
     ]
     if zero_coverage or len(components) > 1 or shortfalls or missing_class_pairs:
         expected = (
             f"the coverage gate met: no zero-coverage item, the comparison graph connected, "
             f"every pair at quorum k={manifest.quorum} AND corroborated "
-            f"(>=1 human AND >=1 llm per pair)"
+            f"(>=1 {' AND >=1 '.join(manifest.judge_classes)} per pair)"
         )
         raise TallyRefusedError(
             expected=expected,
@@ -732,6 +738,7 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
                 shortfalls,
                 missing_class_pairs,
                 manifest.quorum,
+                manifest.judge_classes,
             ),
         )
 
@@ -762,4 +769,130 @@ def tally_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> TallyR
         algorithm_version=TALLY_ALGORITHM,
         coverage_form=coverage_form,
         tie_carried=tie_carried,
+    )
+
+
+@dataclass(frozen=True)
+class PreviewResult:
+    """PreviewResult — the provisional emission, whole and honestly stamped.
+
+    Purpose: hold the ranked-so-far — the score-descending tie groups over the
+    votes that exist (the zero-comparison ids one trailing group, id-sorted —
+    the division-safe form the gate's absence demands), the three parallel
+    per-item integer maps over EVERY manifest id (0 included), the
+    provisional flag, the run's wants (the waiting pairs' count, the sorted
+    union of the missing classes over them), and the version stamp
+    (TALLY_ALGORITHM CITED — the method identical, no new stamp minted); a
+    DISTINCT type by construction, never conflated with TallyResult (the
+    preview never certifies; never a partial ranking dressed as whole — the
+    provisional stamp the honesty).
+    Refuses when: never at construction — a frozen value type.
+    Re-run: idempotent — a value type; byte-identical under re-runs.
+    Touches: nothing — a pure value; built by preview_votes, read by the
+    wrappers' preview lane (the pass-complete page's render).
+    Provenance: the fifth ruling (Q-ux-loop, the provisional preview ruled),
+    cycle-1-correction-2 §4 (the emission's fields), TallyResult (the
+    parallel-map precedent), PIECE 5a REWORK (the computation home at
+    tally.py — the emission's one home with its builder).
+    """
+
+    ranked_groups: tuple[tuple[str, ...], ...]
+    per_item_wins: Mapping[str, int]
+    per_item_losses: Mapping[str, int]
+    per_item_ties: Mapping[str, int]
+    provisional: bool
+    wanted_classes: tuple[str, ...]
+    pairs_waiting: int
+    algorithm_version: str
+
+
+def preview_votes(manifest: RunManifest, vote_log: Sequence[VoteRecord]) -> PreviewResult:
+    """Preview the ranked-so-far — the pure projection, the gate bypassed, honestly stamped.
+
+    Purpose: the SAME universe derivation as tally_votes (the ask_policy
+    branch mirrored — the derived counted set at policy runs; the legacy
+    full queue), the weighting + counting passes SHARED (_counted_records,
+    _count_votes — the module's own internals, no citation needed at home),
+    the ranking over the ids (_rank_groups over the compared ids — the
+    exact-rational groups; the zero-comparison ids one trailing group,
+    id-sorted: division-safe, the gate's absence demands it), NO GATE (the
+    coverage gate AND the policy-keyed validator bypassed by construction —
+    the preview never certifies), the waiting computation over the expected
+    universe (the pairs with count < manifest.quorum OR missing_classes
+    over the declared set — pairs_waiting their count, wanted_classes the
+    sorted union of the missing over them, provisional bool(pairs_waiting)),
+    and algorithm_version = TALLY_ALGORITHM (the module's own constant —
+    the method identical, no new stamp minted); the tie_carried marking
+    NEVER rides (the gated emission's own datum).
+    Refuses when: never — a VALUE at EVERY coverage prefix (the gate's
+    absence the op's own law; never a partial ranking dressed as whole —
+    the provisional stamp the honesty).
+    Re-run: pure — same (manifest, vote_log) ⇒ byte-identical emission.
+    Touches: nothing — pure over its arguments.
+    Provenance: the fifth ruling (Q-ux-loop, the provisional preview ruled),
+    cycle-1-correction-2 §4 (the preview's spec), tally_votes (the universe
+    derivation mirrored, the passes shared), PIECE 5a REWORK (the computation
+    home at tally.py — the private citation cured by the move, the Parnas
+    form), the naming law.
+    """
+    ids = tuple(row.id for row in manifest.items)
+    ask_policy = manifest.ask_policy
+    if ask_policy is None:
+        expected_pairs = schedule_pairs(ids)
+    else:
+        policy = AskPolicy(
+            kind=cast("str", ask_policy["kind"]),
+            s=cast("int", ask_policy["s"]),
+            seed=cast("int", ask_policy["seed"]),
+            manifest_order=ids,
+        )
+        derived = derive(
+            frozenset(ids),
+            cast("int", ask_policy["seed"]),
+            policy,
+            [
+                {
+                    "vote_id": record.vote_id,
+                    "run_id": record.run_id,
+                    "pair": (record.pair.item_a, record.pair.item_b),
+                    "winner": record.winner,
+                    "comparator_id": record.comparator_id,
+                    "comparator_class": record.comparator_class,
+                    "supersedes": record.supersedes,
+                }
+                for record in vote_log
+            ],
+        )
+        licensed = {
+            pair for pair, license_kind in derived.license_classes.items() if license_kind == "closure-licensed"
+        }
+        expected_pairs = tuple(
+            pair for pair in schedule_pairs(ids) if (pair.item_a, pair.item_b) not in licensed
+        )
+    counted = _counted_records(manifest, vote_log)
+    state = _count_votes(ids, expected_pairs, counted)
+    comparisons = {
+        item_id: state.wins[item_id] + state.losses[item_id] + state.ties[item_id] for item_id in ids
+    }
+    compared_ids = [item_id for item_id in ids if comparisons[item_id] >= 1]
+    ranked_groups = list(_rank_groups(compared_ids, state.wins, state.losses, state.ties))
+    un_compared = tuple(sorted(item_id for item_id in ids if comparisons[item_id] == 0))
+    if un_compared:
+        ranked_groups.append(un_compared)
+    waiting = 0
+    wanted: set[str] = set()
+    for pair in expected_pairs:
+        missing = missing_classes(state.pair_class_counts[pair], manifest.judge_classes)
+        if state.pair_counts[pair] < manifest.quorum or missing:
+            waiting += 1
+            wanted.update(missing)
+    return PreviewResult(
+        ranked_groups=tuple(ranked_groups),
+        per_item_wins=state.wins,
+        per_item_losses=state.losses,
+        per_item_ties=state.ties,
+        provisional=bool(waiting),
+        wanted_classes=tuple(sorted(wanted)),
+        pairs_waiting=waiting,
+        algorithm_version=TALLY_ALGORITHM,
     )

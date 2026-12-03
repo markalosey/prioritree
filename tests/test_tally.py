@@ -18,7 +18,15 @@ import pytest
 from prioritree.derivation import AskPolicy, derive, served_subset_declared
 from prioritree.registry import ItemRow, OperatorDeclaration, RunManifest
 from prioritree.scheduler import Pair, schedule_pairs
-from prioritree.tally import PREFER_A, PREFER_B, TALLY_ALGORITHM, TIE, TallyRefusedError, tally_votes
+from prioritree.tally import (
+    PREFER_A,
+    PREFER_B,
+    TALLY_ALGORITHM,
+    TIE,
+    TallyRefusedError,
+    preview_votes,
+    tally_votes,
+)
 from prioritree.votes import VoteRecord
 
 _RUN_ID = "RUN-0001"
@@ -357,7 +365,7 @@ def test_weighted_vs_census_seam() -> None:
         tally_votes(_manifest(["a", "b"]), votes)
     assert corroboration.value.found == "uncorroborated pairs: (a, b) missing llm"
     assert corroboration.value.next_action == (
-        "cast the corroborating votes: (a, b) needs llm — corroboration needs votes from BOTH CLASSES on existing pairs"
+        "cast the corroborating votes: (a, b) needs llm — corroboration needs its human, llm votes on existing pairs"
     )
 
 
@@ -388,7 +396,7 @@ def test_floor_human_only_halt_names_missing_llm() -> None:
     assert exc_info.value.found == "uncorroborated pairs: (a, b) missing llm"
     assert "under-quorum" not in exc_info.value.found
     assert exc_info.value.next_action == (
-        "cast the corroborating votes: (a, b) needs llm — corroboration needs votes from BOTH CLASSES on existing pairs"
+        "cast the corroborating votes: (a, b) needs llm — corroboration needs its human, llm votes on existing pairs"
     )
 
 
@@ -521,7 +529,7 @@ def test_halt_next_action_two_cures_distinct() -> None:
     with pytest.raises(TallyRefusedError) as exc_info:
         tally_votes(manifest, votes)
     assert "quorum needs MORE VOTES on existing pairs" in exc_info.value.next_action
-    assert "corroboration needs votes from BOTH CLASSES on existing pairs" in exc_info.value.next_action
+    assert "corroboration needs its human, llm votes on existing pairs" in exc_info.value.next_action
     assert exc_info.value.next_action.startswith("cast the bridging pairs")
 
 
@@ -536,7 +544,7 @@ def test_refusal_three_fields_same_type() -> None:
         "uncorroborated pairs: (a, b) missing llm",
         (
             "cast the corroborating votes: (a, b) needs llm"
-            " — corroboration needs votes from BOTH CLASSES on existing pairs"
+            " — corroboration needs its human, llm votes on existing pairs"
         ),
     )
     assert refusal.expected.startswith("the coverage gate met")
@@ -1053,3 +1061,65 @@ def test_reduced_tally_emits_at_tie_structure() -> None:
     assert result.per_item_ties == {"a": 0, "b": 0, "c": 0, "d": 0, "e": 0}
     assert result.ranked_groups == (("a",), ("c",), ("b",), ("e",), ("d",))
     assert result.coverage.cycle == ()
+
+
+def test_solo_run_gate_green_at_one_vote() -> None:
+    """A ["human"] run at quorum 1: one vote per pair — tally DONE, the datum + stamps byte-shaped."""
+    manifest = dataclasses.replace(_manifest(["a", "b", "c"]), judge_classes=("human",))
+    votes = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _AC_PAIR, PREFER_A),
+        _vote("VOTE-0003", _BC_PAIR, TIE),
+    )
+    result = tally_votes(manifest, votes)
+    # The gate GREEN at one vote per pair — the declared set ("human",) satisfied alone.
+    assert result.coverage.done is True
+    assert result.coverage.pair_counts == {_AB_PAIR: 1, _AC_PAIR: 1, _BC_PAIR: 1}
+    # The datum — the vocabulary-keyed rollup, the llm 0 never affecting the declared difference.
+    assert result.coverage.pair_class_counts == {
+        "a|b": {"human": 1, "llm": 0},
+        "a|c": {"human": 1, "llm": 0},
+        "b|c": {"human": 1, "llm": 0},
+    }
+    # The stamps — TALLY_ALGORITHM cited, the legacy lane's coverage_form.
+    assert result.algorithm_version == TALLY_ALGORITHM
+    assert result.coverage_form == "full-v1"
+    assert result.ranked_groups == (("a",), ("b", "c"))
+    assert result.per_item_wins == {"a": 2, "b": 0, "c": 0}
+    assert result.per_item_losses == {"a": 0, "b": 1, "c": 1}
+    assert result.per_item_ties == {"a": 0, "b": 1, "c": 1}
+
+
+def test_preview_votes_the_gate_bypassed() -> None:
+    """The incomplete run previews with the provisional stamp; tally_votes still refuses — the gate whole."""
+    manifest = _manifest(["a", "b", "c"])
+    incomplete = (
+        _vote("VOTE-0001", _AB_PAIR, PREFER_A),
+        _vote("VOTE-0002", _AC_PAIR, PREFER_A),
+        _vote("VOTE-0003", _BC_PAIR, TIE),
+    )
+    preview = preview_votes(manifest, incomplete)
+    # The ranked-so-far over the votes that exist + the run's wants, honestly stamped.
+    assert preview.ranked_groups == (("a",), ("b", "c"))
+    assert preview.provisional is True
+    assert preview.wanted_classes == ("llm",)
+    assert preview.pairs_waiting == 3
+    assert preview.algorithm_version == TALLY_ALGORITHM
+    # The complete run — the wants cleared, the same ranking, provisional False.
+    complete = (
+        *incomplete,
+        _vote("VOTE-0004", _AB_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0005", _AC_PAIR, PREFER_A, comparator_class="llm"),
+        _vote("VOTE-0006", _BC_PAIR, TIE, comparator_class="llm"),
+    )
+    done = preview_votes(manifest, complete)
+    assert done.provisional is False
+    assert done.pairs_waiting == 0
+    assert done.wanted_classes == ()
+    assert done.ranked_groups == (("a",), ("b", "c"))
+    # THE FINAL LANE NEVER BYPASSED — tally_votes still refuses the incomplete run.
+    with pytest.raises(TallyRefusedError) as exc_info:
+        tally_votes(manifest, incomplete)
+    assert exc_info.value.found == (
+        "uncorroborated pairs: (a, b) missing llm, (a, c) missing llm, (b, c) missing llm"
+    )
