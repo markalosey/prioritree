@@ -40,6 +40,7 @@ if TYPE_CHECKING:
 
     from prioritree.registry import ItemRow, OperatorDeclaration, RunManifest
     from prioritree.scheduler import Pair
+    from prioritree.session import CorroborationState
     from prioritree.tally import TallyResult
     from prioritree.votes import VoteCensus, VoteRecord
 
@@ -255,3 +256,31 @@ class Serialize:
         """
         with Lock(self._store_home), self._lock:
             return Persist.load(self._store_home, run_id).manifest()
+
+    def corroboration_state(self, run_id: str) -> CorroborationState:
+        """corroboration_state — the run's honest state read under the file lock outermost.
+
+        Purpose: serialize the corroboration-state act — load the run file
+        INSIDE the lock, delegate to the container's corroboration_state,
+        return the frozen state WHOLE VERBATIM (the per-pair per-class
+        counted rollup over the full scheduled queue, the judged/total
+        counts — the honest state lane's one read). The read locks too: a
+        corroboration read concurrent with a cast would catch the
+        mid-append tail and fire the crash-tail refusal spuriously on a
+        healthy run — inside the lock the read never sees a half-state.
+        The load is the FULL pre-pass (every public verb rides it — the
+        state read prices the file's WHOLE integrity: a corrupt vote line
+        refuses it as StoreRefusedError).
+        Refuses when: never its own refusal — the store's own
+        (StoreRefusedError) and the door's (VotesRefusedError) ride
+        through verbatim BY TYPE; never on coverage (the manifest-only
+        file loads to the all-zero state — a value).
+        Re-run: deterministic given the store state (pure between casts;
+        the door's re-run semantics ride through unchanged).
+        Touches: only the run file (a read) — through Persist only.
+        Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
+        the census verb's shape verbatim), service-store-brief §2-§3,
+        Q-service-concurrency (the read-locks-too law), G-SERVICE-STORE.
+        """
+        with Lock(self._store_home), self._lock:
+            return Persist.load(self._store_home, run_id).corroboration_state()

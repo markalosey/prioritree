@@ -324,3 +324,43 @@ def test_serve_walk_spine_order() -> None:
     # empty at the tie probes, no verify-sample drawn), the pair served and
     # corroborated at its two tie votes.
     assert session.read_vote_state(run_id).per_pair_counts[Pair(item_a="a", item_b="d")] == 2
+
+
+def test_corroboration_state_counted_set_only() -> None:
+    """A superseded vote's class never corroborates; judged only at quorum AND corroborated."""
+    session = _session()
+    run_id = _registered(session, [("a", "one"), ("b", "two")])
+    session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="human")
+    session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="x", comparator_class="llm")
+    session.cast_vote(
+        run_id,
+        ("a", "b"),
+        "prefer-b",
+        comparator_id="x",
+        comparator_class="human",
+        supersedes="VOTE-0002",
+    )
+    state = session.corroboration_state(run_id)
+    # The counted set is human+human — the superseded llm's class never corroborates.
+    assert state.pair_class_counts == {"a|b": {"human": 2, "llm": 0}}
+    assert state.judged == 0  # at quorum on the census, uncorroborated on the counted set
+    assert state.total == 1
+    session.cast_vote(run_id, ("a", "b"), "prefer-a", comparator_id="y", comparator_class="llm")
+    done = session.corroboration_state(run_id)
+    assert done.pair_class_counts == {"a|b": {"human": 2, "llm": 1}}
+    assert done.judged == 1
+    assert done.total == 1
+
+
+def test_corroboration_state_empty_run_zero_of_total() -> None:
+    """The fresh run: judged 0, total C(3,2)=3, every class 0."""
+    session = _session()
+    run_id = _registered(session, [("a", "one"), ("b", "two"), ("c", "three")])
+    state = session.corroboration_state(run_id)
+    assert state.pair_class_counts == {
+        "a|b": {"human": 0, "llm": 0},
+        "a|c": {"human": 0, "llm": 0},
+        "b|c": {"human": 0, "llm": 0},
+    }
+    assert state.judged == 0
+    assert state.total == 3

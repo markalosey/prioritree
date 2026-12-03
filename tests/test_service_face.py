@@ -34,6 +34,8 @@ if TYPE_CHECKING:
 
 from fastapi.testclient import TestClient
 
+from prioritree.key_store import KeyStore
+from prioritree.key_verify import AUTH_HEADER_DEFAULT
 from prioritree.service import app
 from prioritree.service_store import Serialize
 
@@ -430,3 +432,47 @@ def test_vote_presentation_refusals(client: TestClient) -> None:
     )
     assert contradiction.status_code == 422
     assert "must agree" in contradiction.json()["next_action"]
+
+
+def test_corroboration_route_body_state_scope(client: TestClient, tmp_path: Path) -> None:
+    """GET corroboration after register + one vote => 200, the three-key body; the state door's own scope."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    client.post(
+        f"/runs/{_RUN_ID}/votes",
+        json={
+            "pair": ["a", "b"],
+            "winner": "prefer-a",
+            "comparator_id": "x",
+            "comparator_class": "human",
+        },
+    )
+    response = client.get(f"/runs/{_RUN_ID}/corroboration")
+    assert response.status_code == 200
+    assert response.json() == {
+        "pair_class_counts": {
+            "a|b": {"human": 1, "llm": 0},
+            "a|c": {"human": 0, "llm": 0},
+            "b|c": {"human": 0, "llm": 0},
+        },
+        "judged": 0,
+        "total": 3,
+    }
+    # THE STATE SCOPE — the census read's own door reused, no new scope minted:
+    # a state-only key passes; a next-only key is denied (the default deny).
+    app.state.auth = "on"
+    app.state.keys = KeyStore(tmp_path / "keys.jsonl")
+    state_key, _digest = app.state.keys.mint("web-tier", "human", ("state",), "service")
+    passed = client.get(f"/runs/{_RUN_ID}/corroboration", headers={AUTH_HEADER_DEFAULT: state_key})
+    assert passed.status_code == 200
+    next_key, _digest = app.state.keys.mint("holder", "human", ("next",), "service")
+    denied = client.get(f"/runs/{_RUN_ID}/corroboration", headers={AUTH_HEADER_DEFAULT: next_key})
+    assert denied.status_code == 403
+
+
+def test_corroboration_route_unknown_run_404(client: TestClient) -> None:
+    """GET corroboration on an unregistered run => 404, the three fields, the run id in found."""
+    response = client.get("/runs/RUN-9999/corroboration")
+    assert response.status_code == 404
+    body = response.json()
+    assert set(body) == _REFUSAL_KEYS
+    assert "RUN-9999" in body["found"]

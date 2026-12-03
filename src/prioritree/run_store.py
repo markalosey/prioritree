@@ -52,6 +52,7 @@ if TYPE_CHECKING:
 
     from prioritree.registry import ItemRow, RunManifest
     from prioritree.scheduler import Pair
+    from prioritree.session import CorroborationState
     from prioritree.tally import TallyResult
     from prioritree.votes import VoteCensus, VoteRecord
 
@@ -74,6 +75,7 @@ _RUN_FILE_SUFFIX: Final[str] = ".jsonl"
 _KIND_MANIFEST: Final[str] = "manifest"
 _KIND_VOTE: Final[str] = "vote"
 _PAIR_LENGTH: Final[int] = 2
+_ROW_TRIPLE_LENGTH: Final[int] = 3
 
 
 class StoreRefusedError(Exception):
@@ -379,17 +381,19 @@ def _read_ask_policy_field(
     return {"kind": kind_value, "s": s_value, "seed": seed_value}
 
 
-def _require_items_field(line: Mapping[str, object], position: int, run_file: Path) -> list[tuple[str, str]]:
-    """Return the manifest's items as (id, label) pairs, payload order preserved.
+def _require_items_field(line: Mapping[str, object], position: int, run_file: Path) -> list[tuple[str, str, str]]:
+    """Return the manifest's items as (id, label, description) triples, payload order preserved.
 
-    Purpose: enforce the items' wire form — a JSON array of [id, label]
-    arrays, the payload order the round-trip's equality surface asserts.
+    Purpose: enforce the items' wire form — a JSON array of [id, label] or
+    [id, label, description] arrays, the payload order the round-trip's
+    equality surface asserts; the 2-length rows carry description "" (the
+    back-compat law — every pre-cycle run file loads clean).
     Refuses when: the field is missing, not an array, or a member is not a
-    2-length array of strings (triggers 3-4).
+    2- or 3-length array of strings (triggers 3-4).
     Re-run: deterministic.
     Touches: nothing.
     Provenance: run-store-brief §2 (items [[id, label], ...] — payload order
-    preserved), §4 triggers 3-4.
+    preserved), §4 triggers 3-4; cycle-1 §5 (FR-UX-0007, the description lane).
     """
     if "items" not in line:
         _expected = "an 'items' field on the manifest line"
@@ -400,29 +404,29 @@ def _require_items_field(line: Mapping[str, object], position: int, run_file: Pa
         )
     value = line["items"]
     if not isinstance(value, list):
-        _expected = "the 'items' field a JSON array of [id, label] arrays"
+        _expected = "the 'items' field a JSON array of [id, label[, description]] arrays"
         raise StoreRefusedError(
             expected=_expected,
             found=f"line {position}: {value!r}",
             next_action=_repair_path(run_file),
         )
-    rows: list[tuple[str, str]] = []
+    rows: list[tuple[str, str, str]] = []
     raw_rows = cast("list[object]", value)
     for slot, row in enumerate(raw_rows):
         if (
             not isinstance(row, list)
-            or len(cast("list[object]", row)) != _PAIR_LENGTH
-            or not isinstance(cast("list[object]", row)[0], str)
-            or not isinstance(cast("list[object]", row)[1], str)
+            or len(cast("list[object]", row)) not in (_PAIR_LENGTH, _ROW_TRIPLE_LENGTH)
+            or any(not isinstance(member, str) for member in cast("list[object]", row))
         ):
-            _expected = f"items[{slot}] a 2-length JSON array of strings"
+            _expected = f"items[{slot}] a 2- or 3-length JSON array of strings (the third the optional description)"
             raise StoreRefusedError(
                 expected=_expected,
                 found=f"line {position}: {row!r}",
                 next_action=_repair_path(run_file),
             )
         members = cast("list[str]", row)
-        rows.append((members[0], members[1]))
+        description = members[2] if len(members) == _ROW_TRIPLE_LENGTH else ""
+        rows.append((members[0], members[1], description))
     return rows
 
 
@@ -673,7 +677,7 @@ class Persist:
         manifest_line: dict[str, object] = {
             "kind": _KIND_MANIFEST,
             "run_id": manifest.run_id,
-            "items": [[row.id, row.label] for row in manifest.items],
+            "items": [[row.id, row.label] + ([row.description] if row.description else []) for row in manifest.items],
             "operator": {
                 "id": manifest.operator.id,
                 "question": manifest.operator.question,
@@ -784,7 +788,7 @@ class Persist:
         quorum_value = _require_int_field(manifest_line, "quorum", manifest_position, run_file)
         _registered_at = _require_str_field(manifest_line, "registered_at", manifest_position, run_file)
         declared_verdicts_set = frozenset(declared_verdicts)
-        item_id_set = {item_id for item_id, _label in manifest_items}
+        item_id_set = {item_id for item_id, _label, _description in manifest_items}
         votes: list[tuple[tuple[str, str], str, str, str, str | None, str | None, str]] = []
         earlier_pairs: dict[str, tuple[str, str]] = {}
         ground = (manifest_run_id, declared_verdicts_set, item_id_set, earlier_pairs)
@@ -1042,6 +1046,28 @@ class Persist:
         run's frozen ground" — the act's first word), G-RUN-STORE.
         """
         return self._manifest
+
+    def corroboration_state(self) -> CorroborationState:
+        """corroboration_state — the run's honest state read, delegated whole.
+
+        Purpose: delegate to the door's corroboration_state verbatim — the
+        fresh frozen CorroborationState (the per-pair per-class counted
+        rollup over the full scheduled queue in the "a|b" keyed form, the
+        judged/total counts — the drawer's, the meter's, and the ack's
+        teaching datum, one read); the census verb's own delegation shape
+        (the reads delegate through the door — no store-tier state of its
+        own, the fence held by construction).
+        Refuses when: the door refuses (VotesRefusedError, BY TYPE) — never
+        on coverage: the zero-vote run reads back every class 0, judged 0
+        of the full total — a VALUE (the session op's own law mirrored).
+        Re-run: pure — re-reading is stable between casts; a later cast
+        re-reads new (the session op's fresh per-call consult).
+        Touches: nothing — a read through the door.
+        Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
+        the census verb's shape), run-store-brief §1 (the verb tail),
+        G-RUN-STORE condition 2.
+        """
+        return self._session.corroboration_state(self._handle)
 
     @property
     def run_id(self) -> str:

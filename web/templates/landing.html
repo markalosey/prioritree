@@ -9,20 +9,38 @@
 <section class="card">
   <h2>Register a run</h2>
   <form hx-post="/ui/register" hx-target="#register-result" hx-swap="innerHTML">
-    <label>Your name for yourself on this run. <input name="operator_id" required minlength="1"{% if remembered_name %} value="{{ remembered_name }}"{% endif %}></label>
-    <label>The question to answer. <input name="question" required minlength="1"></label>
-    <label>How many judgments each pair needs — 1 means just you, more means other judges must agree. <input type="number" name="quorum" value="1" min="1"></label>
+    <sl-input name="operator_id" label="Your name for yourself on this run." required minlength="1"{% if remembered_name %} value="{{ remembered_name }}"{% endif %}></sl-input>
+    <sl-input name="question" label="The question to answer." required minlength="1"></sl-input>
+    <sl-input name="quorum" label="How many judgments each pair needs — 1 means just you, more means other judges must agree." type="number" value="1" min="1"></sl-input>
     <fieldset>
-      <legend>The items — an id and a label for each. The first two rows are required; the list is locked once registered.</legend>
-      <div class="item-row"><input name="item-id" required minlength="1" placeholder="id"> <input name="item-label" required minlength="1" placeholder="label"></div>
-      <div class="item-row"><input name="item-id" required minlength="1" placeholder="id"> <input name="item-label" required minlength="1" placeholder="label"></div>
-      <div class="item-row"><input name="item-id" placeholder="id"> <input name="item-label" placeholder="label"></div>
-      <div class="item-row"><input name="item-id" placeholder="id"> <input name="item-label" placeholder="label"></div>
-      <div class="item-row"><input name="item-id" placeholder="id"> <input name="item-label" placeholder="label"></div>
-      <div class="item-row"><input name="item-id" placeholder="id"> <input name="item-label" placeholder="label"></div>
+      <legend>The items — a label for each; the id is minted from it. The first two rows are required; the list is locked once registered.</legend>
+      <div class="item-row">
+        <sl-input name="item-label" label="Item" required minlength="1" help-text="the id is minted from the label"></sl-input>
+        <sl-textarea name="item-description" label="Supporting information (optional)" rows="2" resize="vertical"></sl-textarea>
+      </div>
+      <div class="item-row">
+        <sl-input name="item-label" label="Item" required minlength="1" help-text="the id is minted from the label"></sl-input>
+        <sl-textarea name="item-description" label="Supporting information (optional)" rows="2" resize="vertical"></sl-textarea>
+      </div>
+      <div class="item-row">
+        <sl-input name="item-label" label="Item" help-text="the id is minted from the label"></sl-input>
+        <sl-textarea name="item-description" label="Supporting information (optional)" rows="2" resize="vertical"></sl-textarea>
+      </div>
+      <div class="item-row">
+        <sl-input name="item-label" label="Item" help-text="the id is minted from the label"></sl-input>
+        <sl-textarea name="item-description" label="Supporting information (optional)" rows="2" resize="vertical"></sl-textarea>
+      </div>
+      <div class="item-row">
+        <sl-input name="item-label" label="Item" help-text="the id is minted from the label"></sl-input>
+        <sl-textarea name="item-description" label="Supporting information (optional)" rows="2" resize="vertical"></sl-textarea>
+      </div>
+      <div class="item-row">
+        <sl-input name="item-label" label="Item" help-text="the id is minted from the label"></sl-input>
+        <sl-textarea name="item-description" label="Supporting information (optional)" rows="2" resize="vertical"></sl-textarea>
+      </div>
     </fieldset>
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <button type="submit">Register the run</button>
+    <sl-button type="submit" variant="primary">Register the run</sl-button>
   </form>
   <div id="register-result"></div>
 </section>

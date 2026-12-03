@@ -108,6 +108,8 @@ EXPECTED: Final[str] = "expected"
 FOUND: Final[str] = "found"
 NEXT_ACTION: Final[str] = "next_action"
 PRESENTATION_ORDER: Final[str] = "presentation_order"
+PAIR_CLASS_COUNTS: Final[str] = "pair_class_counts"
+JUDGED: Final[str] = "judged"
 
 _UNAUTHORIZED: Final[int] = 401
 _FORBIDDEN: Final[int] = 403
@@ -132,6 +134,7 @@ _NEXT_PATH: Final[str] = "/runs/{run_id}/next"
 _VOTES_PATH: Final[str] = "/runs/{run_id}/votes"
 _STATE_PATH: Final[str] = "/runs/{run_id}/state"
 _MANIFEST_PATH: Final[str] = "/runs/{run_id}/manifest"
+_CORROBORATION_PATH: Final[str] = "/runs/{run_id}/corroboration"
 
 
 # THE TWO-ROLE SEAM'S WEB-LANE MARKER (the voter-session spec §2g): the
@@ -179,9 +182,10 @@ class RegisterRunRequest(BaseModel):
     """RegisterRunRequest — the register wire body: the items, the operator, the question, the quorum.
 
     Purpose: carry the register route's request body as the validated door into the
-    seam's register — items (the [id, label] pairs, payload order preserved: the
-    pairs pass through to the door byte-exact, no token parsing invented at the
-    route — the token form is argv's grammar, never the wire's), operator_id and
+    seam's register — items (the [id, label] pairs or [id, label, description]
+    triples, payload order preserved: the rows pass through to the door byte-exact,
+    no token parsing invented at the route — the token form is argv's grammar,
+    never the wire's), operator_id and
     question (the OperatorDeclaration built from the two at the route — the verdicts
     field the dataclass default's triple, the CLI's own construction re-carried),
     and quorum (default 1, the door's own default).
@@ -194,10 +198,11 @@ class RegisterRunRequest(BaseModel):
     Touches: nothing — a request model (Pydantic's own validation, the module's only
     in-flight state).
     Provenance: service-face-brief §2 (the request models — open question 2 ruled:
-    pairs, never tokens), §3 (the 400's source), Q-service-routes, G-SERVICE-FACE.
+    pairs, never tokens), §3 (the 400's source), Q-service-routes, G-SERVICE-FACE;
+    cycle-1 §5 (FR-UX-0007, the description lane).
     """
 
-    items: list[tuple[str, str]]
+    items: list[tuple[str, str] | tuple[str, str, str]]
     operator_id: str
     question: str
     quorum: int = 1
@@ -370,7 +375,7 @@ def rebadge(request: Request, exc: RequestValidationError) -> JSONResponse:
     """
     _violation = "; ".join(f"{'.'.join(str(part) for part in error['loc'])}: {error['msg']}" for error in exc.errors())
     if request.url.path == _RUNS_PATH:
-        _fields = "items a list of [id, label] two-string arrays (payload order preserved)"
+        _fields = "items a list of [id, label[, description]] string arrays (payload order preserved)"
         _expected = f"a register body: {_fields}; operator_id, question strings; quorum an integer"
         _cure = "correct the named field(s) and re-send the register request"
     elif request.url.path.endswith("/next"):
@@ -498,6 +503,7 @@ _ROUTE_TABLE: Final[str] = "address a legal route — " + ", ".join(
         f"GET {_STATE_PATH}",
         f"GET {_TALLY_PATH}",
         f"GET {_MANIFEST_PATH}",
+        f"GET {_CORROBORATION_PATH}",
     ),
 )
 
@@ -725,11 +731,12 @@ def describe(request: Request, run_id: str, record: _ManifestDoor) -> JSONRespon
     delegate to the seam's manifest verb, return 200 with the five-key body
     — the STEM echoed from the path param (the wire's id law: the in-file
     handle never crosses), the stated question, the declared verdict set as
-    a sorted array, the quorum as data, the items the [id, label] pairs
-    payload order preserved; the operator id and the registration stamp
-    ELIDED (the census's discipline — the query returns what the front end
-    renders; the register ack holds the operator id from its own posted
-    body).
+    a sorted array, the quorum as data, the items the [id, label] rows —
+    the description the third element ONLY WHEN NON-EMPTY (the two-element
+    wire byte-identical) — payload order preserved; the operator id and
+    the registration stamp ELIDED (the census's discipline — the query
+    returns what the front end renders; the register ack holds the
+    operator id from its own posted body).
     Refuses when: never by this hand — the seam's refusals ride through BY
     TYPE: StoreRefusedError => 404 (both families — the honest label); no
     value refusal exists at this read (422 never — the manifest line already
@@ -740,7 +747,7 @@ def describe(request: Request, run_id: str, record: _ManifestDoor) -> JSONRespon
     Touches: only the run file through the seam (a read).
     Provenance: the service unit brief §2 (the sixth query's exact spec),
     the ux design §2 (BLOCKER 2's amendment), Q-ux-surface R2 (the query
-    lane), G-SERVICE-FACE.
+    lane), G-SERVICE-FACE; cycle-1 §5 (FR-UX-0007, the description lane).
     """
     seam = cast("Serialize", request.app.state.seam)
     try:
@@ -752,13 +759,55 @@ def describe(request: Request, run_id: str, record: _ManifestDoor) -> JSONRespon
         QUESTION: manifest.operator.question,
         VERDICTS: sorted(manifest.operator.verdicts),
         QUORUM: manifest.quorum,
-        ITEMS: [[row.id, row.label] for row in manifest.items],
+        ITEMS: [[row.id, row.label] + ([row.description] if row.description else []) for row in manifest.items],
+    }
+    return JSONResponse(status_code=200, content=_body)
+
+
+@app.get(_CORROBORATION_PATH)
+def corroboration_state(request: Request, run_id: str, record: _StateDoor) -> JSONResponse:
+    """corroboration_state — the honest state read over the seam — 200 the counted rollup, judged/total.
+
+    Purpose: the corroboration route 1:1 over the seam's state read — THE
+    HONEST STATE LANE (cycle-1 §3c, the census lane's shape mirrored): delegate
+    to the seam's corroboration_state, return 200 with the three-key body —
+    pair_class_counts the per-pair per-class COUNTED rollup over the FULL
+    scheduled queue in the "a|b" string-keyed canonical form (every vocabulary
+    class present, 0 included — a superseded vote's class never corroborating),
+    judged the pairs at quorum AND corroborated (the walk's own open-pair law
+    complemented), total the full queue's length; the wire the DATA source, the
+    voter-facing renders checks (the no-anchoring boundary at the consumer).
+    THE STATE DOOR REUSED (the census read's own class — NO new scope minted:
+    the web's existing state key reads it, AUTH=off passes bare; six doors,
+    seven routes).
+    Refuses when: never by this hand — the seam's refusals ride through BY TYPE:
+    StoreRefusedError => 404, VotesRefusedError => 422 — never on coverage (the
+    zero-vote run reads back every class 0, judged 0 of the full total — a
+    VALUE, never a refusal; the session op's own law mirrored).
+    Re-run: deterministic given the store state — pure between casts (the load
+    prices the file's whole integrity, the fresh per-call consult).
+    Touches: only the run file through the seam (a read).
+    Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane, the state
+    door reused, the census route's catch table), Q-service-routes,
+    G-SERVICE-FACE.
+    """
+    seam = cast("Serialize", request.app.state.seam)
+    try:
+        corroboration = seam.corroboration_state(run_id)
+    except StoreRefusedError as refusal:
+        return JSONResponse(status_code=404, content=render_refusal(refusal))
+    except VotesRefusedError as refusal:
+        return JSONResponse(status_code=422, content=render_refusal(refusal))
+    _body = {
+        PAIR_CLASS_COUNTS: {key: dict(classes) for key, classes in corroboration.pair_class_counts.items()},
+        JUDGED: corroboration.judged,
+        TOTAL: corroboration.total,
     }
     return JSONResponse(status_code=200, content=_body)
 
 
 # The web tier's tail mount (web-brief §3c): the child app mounted at the
-# root — the six JSON routes above match FIRST (the router serves the first
+# root — the seven JSON routes above match FIRST (the router serves the first
 # FULL match, the Mount catching the rest); the web module imports THIS app
 # at its own top, bound above before the tail import fires (the import
 # cycle's only legal form — a top-of-file import would fire before the app

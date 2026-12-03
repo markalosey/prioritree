@@ -78,7 +78,6 @@ _REGISTER_FORM = {
     "operator_id": "op-1",
     "question": "Which matters more?",
     "quorum": "1",
-    "item-id": ["a", "b"],
     "item-label": ["one", "two"],
 }
 _ALL_SCOPES = ("register", "next", "cast", "state", "tally", "manifest")
@@ -365,7 +364,6 @@ def test_register_fragment_ack(client: TestClient) -> None:
             "operator_id": "op-1",
             "question": "Which matters more?",
             "quorum": "1",
-            "item-id": ["a", "b"],
             "item-label": ["one", "two"],
             "csrf_token": token,
         },
@@ -387,7 +385,6 @@ def test_register_fragment_share_at_quorum_2(client: TestClient) -> None:
             "operator_id": "op-1",
             "question": "Which matters more?",
             "quorum": "2",
-            "item-id": ["a", "b"],
             "item-label": ["one", "two"],
             "csrf_token": token,
         },
@@ -406,7 +403,6 @@ def test_register_refusal_inline_at_200(client: TestClient) -> None:
             "operator_id": "op-1",
             "question": "Which matters more?",
             "quorum": "1",
-            "item-id": ["a"],
             "item-label": ["one"],
             "csrf_token": token,
         },
@@ -426,7 +422,6 @@ def test_register_refusal_bad_quorum(client: TestClient) -> None:
             "operator_id": "op-1",
             "question": "Which matters more?",
             "quorum": "two",
-            "item-id": ["a", "b"],
             "item-label": ["one", "two"],
             "csrf_token": token,
         },
@@ -682,8 +677,11 @@ def test_csrf_valid_token_passes_register_and_vote(client: TestClient) -> None:
     assert registered.status_code == 200
     assert _RUN_ID in registered.text
     assert "BEGIN THE SITTING" in registered.text
-    vote_token = _scrape_csrf(client.get(f"/runs/{_RUN_ID}").text)
-    voted = client.post(f"/ui/runs/{_RUN_ID}/vote", data={**_FORM_VOTE, "csrf_token": vote_token})
+    vote_token = _scrape_csrf(client.get(f"/ui/runs/{_RUN_ID}/pair").text)
+    voted = client.post(
+        f"/ui/runs/{_RUN_ID}/vote",
+        data={**_FORM_VOTE, "item_a": "one", "item_b": "two", "csrf_token": vote_token},  # the minted ids
+    )
     assert voted.status_code == 200
     assert "You preferred one (A) over two (B)." in voted.text
 
@@ -998,6 +996,7 @@ def test_two_verdict_run_renders_no_subordinate_control() -> None:
         supersedes="",
         deliberate="",
         chain="",
+        pair_classes={"human": 0, "llm": 0},  # pair.html's state-home include reads it — the probe's zero state
     )
     assert 'id="cast-a"' in rendered
     assert 'id="cast-b"' in rendered
@@ -1473,7 +1472,7 @@ def test_change_verb_reidentifies_new_name_lands(client: TestClient, tmp_path: P
 def test_landing_prefills_operator_when_remembered(client: TestClient) -> None:
     """The identified landing's operator field carries the visible editable prefill — the claim still the body's own."""
     _identified(client)
-    match = re.search(r'<input name="operator_id"[^>]*>', client.get("/").text)
+    match = re.search(r'<sl-input name="operator_id"[^>]*>', client.get("/").text)
     assert match is not None
     assert 'value="mark"' in match.group(0)  # the visible editable value — a prefill, never a substitute
     assert "readonly" not in match.group(0)  # the input stays editable — the claim rides what the operator types
@@ -1481,7 +1480,7 @@ def test_landing_prefills_operator_when_remembered(client: TestClient) -> None:
 
 def test_anonymous_landing_no_prefill(client: TestClient) -> None:
     """The anonymous landing's operator field carries no value attribute — no prefill to silently substitute."""
-    match = re.search(r'<input name="operator_id"[^>]*>', client.get("/").text)
+    match = re.search(r'<sl-input name="operator_id"[^>]*>', client.get("/").text)
     assert match is not None
     assert "value=" not in match.group(0)
 
@@ -1499,7 +1498,197 @@ def test_cookie_roundtrip_within_priced_bound(client: TestClient) -> None:
     assert jarred is not None
     # keisan's priced form re-derived at the landed session (the spec's 70-94 was the name-only
     # research-stage price; the session carries the 43-char epoch per §2b): the payload
-    # {"name": "Mark Losey", "epoch": <43>} = 78 B -> b64encode 104 chars (sessions.py:70's
-    # standard form, padding kept) + the TimestampSigner's "." + 6-char timestamp + "." +
-    # 27-char sha1 signature (signer.py:220 + timed.py:48) = 139, the 2-B unpadding variance.
-    assert 137 <= len(jarred) <= 141
+    # {"name": "Mark Losey", "epoch": <43>, "class": "human"} = 96 B — the class field the
+    # ruled additive (the last-class remember, web.py:1420's session write — the bound moves
+    # with the ruled field, the session shape never trimmed) -> b64encode 128 chars
+    # (sessions.py:70's standard form, padding kept) + the TimestampSigner's "." + 6-char
+    # timestamp + "." + 27-char sha1 signature (signer.py:220 + timed.py:48) = 163, the 2-B
+    # unpadding variance carried.
+    assert 161 <= len(jarred) <= 165
+
+
+def test_mint_slug_law(client: TestClient) -> None:
+    """The mint's slug law at the posted pairs: trimmed, lowercased, non-alphanumerics to dashes, dash-trimmed."""
+    # Re-composed through the public route's observable behavior (13a's
+    # style-class cure — web._slug never touched, no ignore authored): the
+    # posted pairs carry the mint's law; the empty-slug edge rides the
+    # inline-refusal arc below (a VALUE the register route gates).
+    token = _scrape_csrf(client.get("/").text)
+    registered = client.post(
+        "/ui/register",
+        data={
+            "operator_id": "op-1",
+            "question": "Which matters more?",
+            "quorum": "1",
+            "item-label": ["Coffee break!", "  Craft  ", "no-mints-here-!!"],
+            "csrf_token": token,
+        },
+    )
+    assert registered.status_code == 200
+    manifest = client.get(f"/runs/{_RUN_ID}/manifest")
+    assert manifest.status_code == 200
+    assert [row[0] for row in manifest.json()["items"]] == ["coffee-break", "craft", "no-mints-here"]
+
+
+def test_mint_dedupe_suffixes(client: TestClient) -> None:
+    """The mint's suffixer: the first slug free, collisions suffixed -2, -3 upward."""
+    # The same public-route lane — the suffixer observed at the posted pairs.
+    token = _scrape_csrf(client.get("/").text)
+    registered = client.post(
+        "/ui/register",
+        data={
+            "operator_id": "op-1",
+            "question": "Which matters more?",
+            "quorum": "1",
+            "item-label": ["Craft", "Craft", "Craft", "coffee", "Coffee!"],
+            "csrf_token": token,
+        },
+    )
+    assert registered.status_code == 200
+    manifest = client.get(f"/runs/{_RUN_ID}/manifest")
+    assert manifest.status_code == 200
+    assert [row[0] for row in manifest.json()["items"]] == ["craft", "craft-2", "craft-3", "coffee", "coffee-2"]
+
+
+def test_register_refuses_the_empty_slug_inline(client: TestClient) -> None:
+    """The empty-slug label refuses inline at 200 in the family grammar — the service never called."""
+    token = _scrape_csrf(client.get("/").text)
+    response = client.post(
+        "/ui/register",
+        data={
+            "operator_id": "op-1",
+            "question": "Which matters more?",
+            "quorum": "1",
+            "item-label": ["one", "!!!"],
+            "item-description": ["", ""],
+            "csrf_token": token,
+        },
+    )
+    assert response.status_code == 200
+    assert "Expected" in response.text
+    assert "mints an empty id" in response.text
+    assert client.get(f"/runs/{_RUN_ID}").status_code == 404  # the write never landed
+
+
+def test_register_mints_ids_posts_label_pairs(client: TestClient) -> None:
+    """The form's labels mint the ids; the wire's [id, label] pairs asserted — the contract unchanged."""
+    token = _scrape_csrf(client.get("/").text)
+    response = client.post(
+        "/ui/register",
+        data={
+            "operator_id": "op-1",
+            "question": "Which matters more?",
+            "quorum": "1",
+            "item-label": ["Coffee break!", "  Craft  "],
+            "item-description": ["", ""],
+            "csrf_token": token,
+        },
+    )
+    assert response.status_code == 200
+    assert _RUN_ID in response.text
+    manifest = client.get(f"/runs/{_RUN_ID}/manifest")
+    assert manifest.status_code == 200
+    assert manifest.json()["items"] == [["coffee-break", "Coffee break!"], ["craft", "  Craft  "]]
+
+
+def test_register_writes_the_remember_cookie(client: TestClient) -> None:
+    """The register's 201 arm identifies the browser — the remember cookie in the jar."""
+    token = _scrape_csrf(client.get("/").text)
+    response = client.post("/ui/register", data={**_REGISTER_FORM, "csrf_token": token})
+    assert response.status_code == 200
+    assert _RUN_ID in response.text
+    assert client.cookies.get(_REMEMBER_COOKIE) is not None
+
+
+def test_register_carried_identity_no_second_ask(client: TestClient) -> None:
+    """After a register the sitting renders the carried identity — the comparator ask never served."""
+    token = _scrape_csrf(client.get("/").text)
+    client.post("/ui/register", data={**_REGISTER_FORM, "csrf_token": token})
+    sitting = client.get(f"/runs/{_RUN_ID}")
+    assert sitting.status_code == 200
+    assert 'name="comparator_id"' not in sitting.text
+    assert "voting as: op-1" in sitting.text
+
+
+def test_pair_carries_the_class_toggle_human_default(client: TestClient) -> None:
+    """The fresh session's pair carries the toggle, the hidden class field human — the ruled default."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    sitting = client.get(f"/runs/{_RUN_ID}")
+    assert sitting.status_code == 200
+    assert 'id="class-toggle"' in sitting.text
+    assert '<sl-icon slot="icon" name="person"></sl-icon>' in sitting.text
+    assert ">judging as: human</span>" in sitting.text
+    assert 'name="comparator_class" id="comparator-class" value="human"' in sitting.text
+    fragment = client.get(f"/ui/runs/{_RUN_ID}/pair")
+    assert fragment.status_code == 200
+    assert 'name="comparator_class" id="comparator-class" value="human"' in fragment.text
+
+
+def test_vote_remembers_the_last_class(client: TestClient) -> None:
+    """The llm cast persists the class — the next serve's toggle pre-stamped llm."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    token = _scrape_csrf(client.get(f"/runs/{_RUN_ID}").text)
+    response = client.post(
+        f"/ui/runs/{_RUN_ID}/vote",
+        data={**_FORM_VOTE, "comparator_class": "llm", "csrf_token": token},
+    )
+    assert response.status_code == 200
+    assert "Recorded as llm" in response.text
+    fragment = client.get(f"/ui/runs/{_RUN_ID}/pair")
+    assert fragment.status_code == 200
+    assert 'name="comparator_class" id="comparator-class" value="llm"' in fragment.text
+    assert '<sl-icon slot="icon" name="cpu"></sl-icon>' in fragment.text
+    assert ">judging as: llm</span>" in fragment.text
+
+
+def test_llm_cast_corroborates_and_advances(client: TestClient) -> None:
+    """THE CURE END-TO-END: the human cast re-serves the same pair; the flip + the llm cast advances."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    token = _scrape_csrf(client.get(f"/runs/{_RUN_ID}").text)
+    human = client.post(f"/ui/runs/{_RUN_ID}/vote", data={**_FORM_VOTE, "csrf_token": token})
+    assert human.status_code == 200
+    assert "Recorded as human" in human.text
+    assert "the pair wants its llm judgment too: flip the toggle and judge again" in human.text
+    llm_token = _scrape_csrf(client.get(f"/ui/runs/{_RUN_ID}/pair").text)
+    llm = client.post(
+        f"/ui/runs/{_RUN_ID}/vote",
+        data={**_FORM_VOTE, "comparator_class": "llm", "csrf_token": llm_token},
+    )
+    assert llm.status_code == 200
+    assert "Recorded as llm" in llm.text
+    assert "the pair wants its" not in llm.text
+    served = client.get(f"/runs/{_RUN_ID}")
+    assert served.status_code == 200
+    assert "The sitting is complete." not in served.text
+    assert 'name="item_a" value="a"' in served.text  # the NEXT pair (a, c) served — the advance
+    assert 'name="item_b" value="c"' in served.text
+    assert "three" in served.text
+
+
+def test_drawer_state_home_renders(client: TestClient) -> None:
+    """The drawer's state home: the checks, the judged-of-total, the quorum, the run id, the share URL."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    sitting = client.get(f"/runs/{_RUN_ID}")
+    assert sitting.status_code == 200
+    assert 'id="journey-meter"' in sitting.text
+    assert "0 of 3 pairs judged" in sitting.text
+    assert 'class="state-drawer"' in sitting.text
+    assert '<sl-icon name="circle"></sl-icon> human: waiting' in sitting.text
+    assert '<sl-icon name="circle"></sl-icon> llm: waiting' in sitting.text
+    assert "quorum 1 per pair, corroboration from both classes" in sitting.text
+    assert f"<strong>{_RUN_ID}</strong>" in sitting.text
+    assert f"<code>http://testserver/runs/{_RUN_ID}</code>" in sitting.text
+
+
+def test_ack_teaches_the_missing_class(client: TestClient) -> None:
+    """The ack's alert teaches the missing class + the OOB state-home + the OOB meter carried."""
+    client.post(_RUNS, json={"items": _ITEMS, **_OPERATOR})
+    token = _scrape_csrf(client.get(f"/runs/{_RUN_ID}").text)
+    response = client.post(f"/ui/runs/{_RUN_ID}/vote", data={**_FORM_VOTE, "csrf_token": token})
+    assert response.status_code == 200
+    assert '<sl-alert variant="success" open>' in response.text
+    assert "Recorded as human" in response.text
+    assert "the pair wants its llm judgment too: flip the toggle and judge again" in response.text
+    assert 'id="state-home" hx-swap-oob="true"' in response.text
+    assert 'id="journey-meter" hx-swap-oob="true" value="0"' in response.text
+    assert "0 of 3 pairs judged" in response.text

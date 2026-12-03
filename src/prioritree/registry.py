@@ -24,6 +24,7 @@ WEAK_ORDER_TRIPLE: frozenset[str] = frozenset({"prefer-a", "prefer-b", "tie"})
 # Structural constants (named, per the zero-magic-value-in-src discipline).
 _MIN_ITEM_ROWS = 2
 _PAIR_LENGTH = 2
+_ROW_TRIPLE_LENGTH = 3
 _RUN_PREFIX = "RUN-"
 
 
@@ -31,12 +32,12 @@ _RUN_PREFIX = "RUN-"
 class ItemRow:
     """ItemRow — one opaque row of the list under comparison.
 
-    Purpose: carry one item's addressable identity (id) and its content (label)
-    as the frozen row every vote cites.
+    Purpose: carry one item's addressable identity (id), its content (label),
+    and its optional description as the frozen row every vote cites.
     Refuses when: never at construction — validation happens at register_run;
     ids are non-empty stripped strings there; labels are any string, verbatim.
-    Re-run: idempotent — a value type; constructing the same (id, label) twice
-    yields equal rows.
+    Re-run: idempotent — a value type; constructing the same (id, label,
+    description) twice yields equal rows.
     Touches: nothing — a pure value; read by RunManifest and every downstream unit.
     Provenance: R2 (the opaque (id, label) rows the core never interprets),
     scope-synthesis PART 3 §3.2 op 1, registry-brief §2.
@@ -44,6 +45,7 @@ class ItemRow:
 
     id: str
     label: str
+    description: str = ""
 
 
 @dataclass(frozen=True)
@@ -150,56 +152,65 @@ def _mint_run_id(count: int) -> str:
     return f"{_RUN_PREFIX}{count + 1:04d}"
 
 
-def _coerce_rows(items: object) -> tuple[tuple[str, str], ...]:
-    """Shape-check the payload into (id, label) string pairs.
+def _coerce_rows(items: object) -> tuple[tuple[str, str, str], ...]:
+    """Shape-check the payload into (id, label[, description]) string triples.
 
-    Purpose: validate each item as an ItemRow or a 2-length sequence; ids via
-    _require_text, labels any string; return the validated pairs.
-    Refuses when: an item is neither ItemRow nor 2-length sequence, an id is not
-    a non-empty string, or a label is not a string.
+    Purpose: validate each item as an ItemRow or a 2- or 3-length sequence; ids
+    via _require_text, labels and descriptions any string; return the validated
+    triples (2-length rows carry description "").
+    Refuses when: an item is neither ItemRow nor 2- or 3-length sequence, an id
+    is not a non-empty string or a label or a description is not a string.
     Re-run: deterministic.
     Touches: nothing (raises before any store write).
-    Provenance: registry-brief §3 validation step 1 (shape), the _req_text precedent.
+    Provenance: registry-brief §3 validation step 1 (shape), the _req_text
+    precedent; cycle-1 §5 (FR-UX-0007, the description lane).
     """
     if not isinstance(items, Sequence) or isinstance(items, str):
         raise RegistryRefusedError(
-            expected="rows of (string id, string label)",
+            expected="rows of (string id, string label[, string description])",
             found=f"items got {items!r}",
             next_action="the schema is the module's public types (ItemRow)",
         )
     raw = cast("Sequence[object]", items)
-    rows: list[tuple[str, str]] = []
+    rows: list[tuple[str, str, str]] = []
     for position, item in enumerate(raw):
         if isinstance(item, ItemRow):
             item_id = _require_text(item.id, f"items[{position}].id")
-            rows.append((item_id, item.label))
+            rows.append((item_id, item.label, item.description))
         elif not isinstance(item, str) and isinstance(item, Sequence):
-            pair_view = cast("Sequence[object]", item)
-            if len(pair_view) != _PAIR_LENGTH:
+            row_view = cast("Sequence[object]", item)
+            if len(row_view) not in (_PAIR_LENGTH, _ROW_TRIPLE_LENGTH):
                 raise RegistryRefusedError(
-                    expected="rows of (string id, string label)",
+                    expected="rows of (string id, string label[, string description])",
                     found=f"items[{position}] got {item!r}",
                     next_action="the schema is the module's public types (ItemRow)",
                 )
-            pair = tuple(pair_view)
-            item_id = _require_text(pair[0], f"items[{position}].id")
-            if not isinstance(pair[1], str):
+            row = tuple(row_view)
+            item_id = _require_text(row[0], f"items[{position}].id")
+            if not isinstance(row[1], str):
                 raise RegistryRefusedError(
-                    expected="rows of (string id, string label)",
-                    found=f"items[{position}].label got {pair[1]!r}",
+                    expected="rows of (string id, string label[, string description])",
+                    found=f"items[{position}].label got {row[1]!r}",
                     next_action="the schema is the module's public types (ItemRow)",
                 )
-            rows.append((item_id, pair[1]))
+            description: object = "" if len(row) == _PAIR_LENGTH else row[2]
+            if not isinstance(description, str):
+                raise RegistryRefusedError(
+                    expected="rows of (string id, string label[, string description])",
+                    found=f"items[{position}].description got {description!r}",
+                    next_action="the schema is the module's public types (ItemRow)",
+                )
+            rows.append((item_id, row[1], description))
         else:
             raise RegistryRefusedError(
-                expected="rows of (string id, string label)",
+                expected="rows of (string id, string label[, string description])",
                 found=f"items[{position}] got {item!r}",
                 next_action="the schema is the module's public types (ItemRow)",
             )
     return tuple(rows)
 
 
-def _check_cardinality(rows: tuple[tuple[str, str], ...]) -> None:
+def _check_cardinality(rows: tuple[tuple[str, str, str], ...]) -> None:
     """Refuse fewer than two rows — the empty list AND the single item are named refusals.
 
     Purpose: enforce the comparison-needs-a-pair floor (R2).
@@ -217,7 +228,7 @@ def _check_cardinality(rows: tuple[tuple[str, str], ...]) -> None:
         )
 
 
-def _check_duplicates(rows: tuple[tuple[str, str], ...]) -> None:
+def _check_duplicates(rows: tuple[tuple[str, str, str], ...]) -> None:
     """Refuse duplicate ids within the payload (exact string equality).
 
     Purpose: enforce intra-payload uniqueness — the registry's payload-internal
@@ -229,7 +240,7 @@ def _check_duplicates(rows: tuple[tuple[str, str], ...]) -> None:
     untrusted bytes"), registry-brief §3 validation step 3.
     """
     seen: dict[str, int] = {}
-    for position, (item_id, _label) in enumerate(rows):
+    for position, (item_id, _label, _description) in enumerate(rows):
         first = seen.get(item_id)
         if first is not None:
             raise RegistryRefusedError(
@@ -332,11 +343,12 @@ class Registry:
         cardinality → duplicate ids → declaration form → quorum, mint the handle
         per-store max+1, deep-copy the validated rows into a frozen manifest, and
         return (run_id, manifest, count) — the built-in read-back.
-        Refuses when: fewer than two rows; a row is not a 2-tuple or ItemRow; a
-        row's id is not a non-empty string or a label is not a string; duplicate
-        ids within the payload; the operator's id/question not non-empty strings;
-        the verdict set not the weak-order triple; quorum not an integer >= 1 —
-        every refusal raises RegistryRefusedError before any byte is stored.
+        Refuses when: fewer than two rows; a row is not a 2- or 3-length sequence
+        or ItemRow; a row's id is not a non-empty string or a label or a
+        description is not a string; duplicate ids within the payload; the
+        operator's id/question not non-empty strings; the verdict set not the
+        weak-order triple; quorum not an integer >= 1 — every refusal raises
+        RegistryRefusedError before any byte is stored.
         Re-run: deterministic given the same store state; an identical
         re-registration mints a NEW run (no dedup at the library tier — request
         idempotency is a service-tier concern).
@@ -353,7 +365,9 @@ class Registry:
         quorum_value = _require_quorum(quorum)
         # The mint + the copy-in freeze, in one synchronous act.
         run_id = _mint_run_id(len(self._manifests))
-        frozen_rows = tuple(ItemRow(id=item_id, label=label) for item_id, label in rows)
+        frozen_rows = tuple(
+            ItemRow(id=item_id, label=label, description=description) for item_id, label, description in rows
+        )
         manifest = RunManifest(
             run_id=run_id,
             items=frozen_rows,

@@ -32,7 +32,7 @@ start:     ## Start the server in the background (run from the repo root; pid ->
 	fi
 	@mkdir -p .prioritree
 	@nohup env -u WEB_CONCURRENCY AUTH=$(AUTH) PRIORITYTREE_WEB_KEY=$(PRIORITYTREE_WEB_KEY) .venv/bin/uvicorn prioritree.service:app --host $(HOST) --port $(PORT) > .prioritree/server.log 2>&1 & echo $$! > .prioritree/server.pid
-	@sleep 1; curl -s -o /dev/null -w 'read-back: HTTP %{http_code} on http://127.0.0.1:$(PORT)/ ($(if $(filter on,$(AUTH)),401 = answering-and-armed (AUTH=on); 404 = answering but the gate is not armed,404 = answering); 000 = still booting: make status)\n' http://127.0.0.1:$(PORT)/runs/RUN-9999/next || true
+	@sleep 1; curl -s -o /dev/null -w 'read-back: HTTP %{http_code} on http://127.0.0.1:$(PORT)/ ($(if $(filter on,$(AUTH)),401 = answering-and-armed (AUTH=on); 404 = answering but the gate is not armed,404 = answering); 000 = still booting: make status; AUTH=off -> make start AUTH=off)\n' http://127.0.0.1:$(PORT)/runs/RUN-9999/next || true
 
 stop:      ## Stop the server: SIGTERM + the bounded drain (pid read from .prioritree/server.pid; run from the repo root)
 	@if [ ! -f .prioritree/server.pid ]; then echo "stop: no pidfile; nothing managed (already down)"; exit 0; fi

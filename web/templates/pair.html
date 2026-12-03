@@ -1,5 +1,6 @@
 <!-- pair — the shared pair region: the sitting includes it, the fragment route serves it (web-brief §4 routes 2+7; the journey design 1.1-1.5; the cardspec); the page's conditional carries: the chain (the ack-carry's remaining list) + the deliberate (the lane's own datum — the done-detour cure) + the supersedes (the undo's re-serve — the correction's carry) -->
 <div id="pair-region">
+  <sl-animation name="fadeIn" duration="300" iterations="1" play>
   <form hx-post="/ui/runs/{{ stem }}/vote" hx-target="#ack-region" hx-swap="innerHTML" hx-sync="this:drop">
     {% if not remembered_name %}
     <label for="comparator-id">Your name for yourself as a judge — it stamps your votes. Asked once; remembered for every judgment from this device.</label>
@@ -12,14 +13,28 @@
     {% if chain %}<input type="hidden" name="chain" value="{{ chain }}">{% endif %}
     {% if deliberate %}<input type="hidden" name="deliberate" value="{{ deliberate }}">{% endif %}
     {% if supersedes %}<input type="hidden" name="supersedes" value="{{ supersedes }}">{% endif %}
+    <button type="button" class="class-toggle" id="class-toggle" aria-label="judging as {{ comparator_class }} — click to flip">
+      <sl-avatar class="toggle-face" label="judging as {{ comparator_class }} — click to flip" style="--size: 2rem;">
+        <sl-icon slot="icon" name="{{ 'cpu' if comparator_class == 'llm' else 'person' }}"></sl-icon>
+      </sl-avatar>
+      <span class="toggle-word">judging as: {{ comparator_class }}</span>
+    </button>
+    <input type="hidden" name="comparator_class" id="comparator-class" value="{{ comparator_class }}">
     <fieldset class="pair-fieldset">
       <legend>{{ question }}</legend>
       <div class="cards">
-        {% for verdict in verdicts %}{% if verdict == 'prefer-a' %}<button type="submit" class="cast-card" id="cast-a" name="winner" value="{{ verdict }}"><sl-badge>A</sl-badge> <span class="card-label">{{ label_a }}</span></button>{% elif verdict == 'prefer-b' %}<span class="operator">vs</span><button type="submit" class="cast-card" id="cast-b" name="winner" value="{{ verdict }}"><sl-badge>B</sl-badge> <span class="card-label">{{ label_b }}</span></button>{% endif %}{% endfor %}
+        {% for verdict in verdicts %}{% if verdict == 'prefer-a' %}<button type="submit" class="cast-card" id="cast-a" name="winner" value="{{ verdict }}"><sl-badge>A</sl-badge> <span class="card-label">{{ label_a }}</span></button>{% if description_a %}
+        <sl-details summary="more about {{ label_a }}">{{ description_a }}</sl-details>{% endif %}{% elif verdict == 'prefer-b' %}<span class="operator">vs</span><button type="submit" class="cast-card" id="cast-b" name="winner" value="{{ verdict }}"><sl-badge>B</sl-badge> <span class="card-label">{{ label_b }}</span></button>{% if description_b %}
+        <sl-details summary="more about {{ label_b }}">{{ description_b }}</sl-details>{% endif %}{% endif %}{% endfor %}
       </div>
       <div class="verdicts">
         {% for verdict in verdicts %}{% if verdict != 'prefer-a' and verdict != 'prefer-b' %}<button type="submit" class="verdict" id="cast-{{ verdict }}" name="winner" value="{{ verdict }}">{% if verdict == 'tie' %}Tie — both stand equal{% else %}{{ verdict }}{% endif %}</button>{% endif %}{% endfor %}
       </div>
     </fieldset>
   </form>
+  </sl-animation>
 </div>
+{% if supersedes is defined %}
+<div id="state-home" hx-swap-oob="true">{% include "state-home.html" %}</div>
+{% if not degrade %}<sl-progress-bar id="journey-meter" hx-swap-oob="true" value="{{ meter_value }}" label="pairs judged">{{ judged }} of {{ total }} pairs judged</sl-progress-bar>{% endif %}
+{% endif %}

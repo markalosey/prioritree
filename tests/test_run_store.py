@@ -388,3 +388,53 @@ def test_backcompat_six_key_legacy(tmp_path: Path) -> None:
         assert _clock_free(post) == _clock_free(pre)
     # The legacy behavior — the full C(3,2) enumeration's next open pair served.
     assert reloaded.serve() == ("a", "c", 0)
+
+
+def test_three_element_manifest_loads_descriptions_carried(tmp_path: Path) -> None:
+    """A three-element manifest line (2- and 3-length rows mixed) loads — the descriptions carried."""
+    store_home = tmp_path / "runs"
+    store = _register(store_home)
+    # THE BOTH-FORMS LINE — hand-written (the loader's own arc, the file's idiom): a 2-length
+    # row beside 3-length rows, the pre-cycle form beside the lane's, one line carrying both laws.
+    run_file = store_home / f"{store.run_id}.jsonl"
+    entries = [json.loads(line) for line in run_file.read_text().splitlines()]
+    entries[0]["items"] = [
+        ["a", "one"],
+        ["b", "two", "the second item's description"],
+        ["c", "three", "the third item's description"],
+    ]
+    run_file.write_text("".join(json.dumps(entry, sort_keys=True) + "\n" for entry in entries))
+    reloaded = Persist.load(store_home, store.run_id)
+    # THE DOOR'S MANIFEST CARRYING THE DESCRIPTIONS — the 2-length row's "" the honest default.
+    assert [(row.id, row.label, row.description) for row in reloaded.manifest().items] == [
+        ("a", "one", ""),
+        ("b", "two", "the second item's description"),
+        ("c", "three", "the third item's description"),
+    ]
+    # The load is a load — the universe intact, the first scheduled pair served.
+    assert reloaded.serve() == ("a", "b", 0)
+
+
+def test_manifest_items_third_element_only_when_present(tmp_path: Path) -> None:
+    """The write's conditional form — the third element only when non-empty, the bare rows two-element."""
+    described_home = tmp_path / "runs-described"
+    described = Persist.register(
+        described_home,
+        (("a", "one"), ("b", "two", "the second item's description"), ("c", "three", "")),
+        operator=_declaration(),
+    )
+    described_file = described_home / f"{described.run_id}.jsonl"
+    described_entries = [json.loads(line) for line in described_file.read_text().splitlines()]
+    # THE CONDITIONAL THIRD — the non-empty description rides as the third element; the empty
+    # one omits it (present-but-empty is not non-empty); the bare pair two-element bytes.
+    assert described_entries[0]["items"] == [
+        ["a", "one"],
+        ["b", "two", "the second item's description"],
+        ["c", "three"],
+    ]
+    # THE DESCRIPTIONLESS RUN — the pre-cycle line's form whole, every row two-element.
+    bare_home = tmp_path / "runs-bare"
+    bare = Persist.register(bare_home, ITEMS, operator=_declaration())
+    bare_file = bare_home / f"{bare.run_id}.jsonl"
+    bare_entries = [json.loads(line) for line in bare_file.read_text().splitlines()]
+    assert bare_entries[0]["items"] == [["a", "one"], ["b", "two"], ["c", "three"]]

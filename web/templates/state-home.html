@@ -1,0 +1,14 @@
+<!-- state-home — the sitting's state home: the pair's live corroboration checks + the journey meter + the run's own coordinates (cycle-1 §3f/§3d, FR-UX-0005+0006 — included at the sitting's drawer, swapped OOB at every ack); a non-200 consult renders the service's own three fields, never a silent empty state -->
+{% if degrade %}
+<p><strong>The sitting's state could not be read — the service's own three fields:</strong></p>
+<dl class="three-part">
+  <dt>Expected</dt><dd>{{ degrade.expected }}</dd>
+  <dt>Found</dt><dd>{{ degrade.found }}</dd>
+  <dt>Next action</dt><dd>{{ degrade.next_action }}</dd>
+</dl>
+{% else %}
+<p><sl-icon name="{{ 'check2-circle' if pair_classes.get('human', 0) >= 1 else 'circle' }}"></sl-icon> human: {{ 'judged' if pair_classes.get('human', 0) >= 1 else 'waiting' }}</p>
+<p><sl-icon name="{{ 'check2-circle' if pair_classes.get('llm', 0) >= 1 else 'circle' }}"></sl-icon> llm: {{ 'judged' if pair_classes.get('llm', 0) >= 1 else 'waiting' }}</p>
+<p>{{ judged }} of {{ total }} pairs judged — quorum {{ quorum }} per pair, corroboration from both classes.</p>
+<p class="quiet">The run id: <strong>{{ run_id }}</strong> — the shareable sitting URL: <code>{{ sitting_url }}</code></p>
+{% endif %}

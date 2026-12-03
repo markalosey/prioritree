@@ -5,11 +5,16 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #fafafa; color
 .card { background: white; border-radius: 0.5rem; padding: var(--pt-gap); margin-bottom: var(--pt-gap); }
 label { display: block; margin: 0.5rem 0; }
 input { display: block; width: 100%; box-sizing: border-box; padding: 0.4rem; margin-top: 0.2rem; }
-.item-row input { display: inline-block; width: calc(50% - 0.25rem); }
+/* the Shoelace form controls (cycle-1 §6 — the register form whole): the fields stack, the rows' label + description full-width per row */
+sl-input, sl-textarea { display: block; margin: 0.5rem 0; }
+/* the docs' data-user-invalid discipline (the pinned form-controls extraction :162-166 — the attribute applied after the user's interaction, the tier paints the border) */
+[data-user-invalid]::part(base) { border-color: var(--sl-color-danger-600); }
 .cards { display: flex; gap: var(--pt-gap); margin: var(--pt-gap) 0; }
 .card-label { font-size: 1.1rem; }
 .verdicts { display: flex; gap: var(--pt-gap); flex-wrap: wrap; }
 button.verdict { padding: 0.6rem 1.2rem; min-height: 24px; }
+/* the class toggle (cycle-1 §3a — small and visible, never decoration): a bare inline-flex row, no chrome */
+.class-toggle { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
 /* the card-as-button forms (the cardspec; the journey design 1.1/1.5 — the submit-styled-as-card, the 24px floor, the operator display-only, the focus ring) */
 fieldset.pair-fieldset { border: none; margin: 0; padding: 0; }
 fieldset.pair-fieldset legend { padding: 0; }

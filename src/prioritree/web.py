@@ -56,10 +56,11 @@ from __future__ import annotations
 import hmac
 import logging
 import os
+import re
 import secrets
 from importlib.resources import files
 from pathlib import Path
-from typing import Any, Final
+from typing import TYPE_CHECKING, Any, Final
 
 import httpx2
 from fastapi import Depends, FastAPI, Request
@@ -70,11 +71,15 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from prioritree.key_verify import AUTH_HEADER_DEFAULT
+from prioritree.policy import missing_classes
 from prioritree.refusal_record import record_refusal
 from prioritree.scheduler import schedule_pairs
 from prioritree.service import ESCALATION
 from prioritree.service import app as service_app
 from prioritree.votes import PRESENTATION_CANONICAL, PRESENTATION_SWAPPED
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 __all__ = ["resolve", "web_app"]
 
@@ -116,6 +121,67 @@ _FRAGMENT_LANE: Final[str] = "/ui/"
 
 _UNAUTHORIZED: Final[int] = 401
 _FORBIDDEN: Final[int] = 403
+
+# The register lane's id mint (cycle-1 §1, FR-UX-0001 — the ids asked raw
+# NEVER: the form carries labels alone, this tier mints the ids): the slug
+# root + the collision-free suffixer, the two pure primitives the register
+# route rides — the service's [id, label] pairs stand (the additive law),
+# the door's duplicate-id refusal unreachable at the web tier by construction.
+_SLUG_DASHES: Final[re.Pattern[str]] = re.compile(r"[^a-z0-9]+")
+
+# The description lane's row shape (cycle-1 §5, FR-UX-0007 — the manifest's
+# additive third element): the length a manifest row reaches when it bears
+# its description — the registry + the store's own _ROW_TRIPLE_LENGTH
+# mirrored at the web, the _descriptions helper's gate (the two-element
+# rows simply absent, never keyed "").
+_ROW_TRIPLE_LENGTH: Final[int] = 3
+
+
+def _slug(label: str) -> str:
+    """Slug the label — the mint's root: trimmed, lowercased, non-alphanumerics to dashes, dash-trimmed.
+
+    Purpose: the ONE text law every minted id grows from — the register
+    route's mint and the form's live preview ride the same form (the server
+    the authority); a label carrying no ASCII letter or number slugs to ""
+    (the empty-slug edge the register route refuses inline, never here).
+    Refuses when: never — a pure transformation ("" a VALUE, the caller gates).
+    Re-run: deterministic.
+    Touches: nothing — a pure function over its argument.
+    Provenance: cycle-1 §1 (FR-UX-0001 — the ids minted from labels, the
+    brief's mint law).
+    """
+    return _SLUG_DASHES.sub("-", label.strip().lower()).strip("-")
+
+
+def _mint_ids(labels: Sequence[str]) -> list[str]:
+    """Mint the ids from the labels — the first slug free, collisions suffixed -2, -3 upward (first free).
+
+    Purpose: the register lane's id minter — the form stops asking for ids
+    (the minted id taught live at the label's help-text, the service's
+    [id, label] pairs still posted — the additive law); the first slug stands
+    bare, every later collision suffixed -2, -3 upward, and a literal
+    collision (a posted "craft-2" after a minted "craft-2") scanning onward —
+    deterministic, collision-free by construction.
+    Refuses when: never — a pure derivation (an empty slug a VALUE, refused
+    inline at the register route, never here).
+    Re-run: deterministic given the same labels in the same order.
+    Touches: nothing — a pure function over its argument.
+    Provenance: cycle-1 §1 (FR-UX-0001 — the ids minted from labels, the
+    brief's mint law).
+    """
+    minted: set[str] = set()
+    ids: list[str] = []
+    for label in labels:
+        base = _slug(label)
+        candidate = base
+        suffix = 1
+        while candidate in minted:
+            suffix += 1
+            candidate = f"{base}-{suffix}"
+        minted.add(candidate)
+        ids.append(candidate)
+    return ids
+
 
 # The signing secrets' env-or-boot-mint school (the CSRF region's own form,
 # extended): each knob reads its env ONCE at import — unset => a boot-minted
@@ -168,6 +234,7 @@ _CSRF_FIELD: Final[str] = "csrf_token"
 # hold the same epoch, the same token, both POSTs pass).
 _SESSION_NAME: Final[str] = "name"
 _SESSION_EPOCH: Final[str] = "epoch"
+_SESSION_CLASS: Final[str] = "class"
 _REMEMBER_COOKIE: Final[str] = "remember"
 _REMEMBER_MAX_AGE: Final[int] = 14 * 24 * 60 * 60  # 14 days — keisan's pricing: the 780-s card covered 1550x
 
@@ -450,6 +517,57 @@ def _scheduled_pairs(manifest: dict[str, Any]) -> list[tuple[str, str]]:
     return [(pair.item_a, pair.item_b) for pair in schedule_pairs(ids)]
 
 
+async def _corroboration_context(
+    request: Request, stem: str, item_a: str, item_b: str, quorum: int,
+) -> dict[str, Any]:
+    """Consult the corroboration route once — the honest state lane's render context.
+
+    Purpose: read the corroboration route's three-key body once and compose the
+    voter-facing context — pair_classes (the current pair's counted rollup at
+    the canonical "a|b" key), wanted_classes (sorted missing_classes over the
+    pair's rollup — the ack's teaching), judged, total, meter_value
+    (round(100 * judged / total); total >= 1 by the >= 2-items floor), quorum,
+    run_id, sitting_url; a non-200 consult degrades to the _fields three-field
+    form (the family grammar at the region — never a silent empty state).
+    Refuses when: never — the consult's any-status response IS the datum.
+    Re-run: deterministic given the store state (pure between casts).
+    Touches: nothing — the in-process service read alone.
+    Provenance: cycle-1 §3d (FR-UX-0005+0006 — the web's consults + contexts),
+    policy.missing_classes (the ONE home, the MCP's own import precedent).
+    """
+    consult = await _service("GET", f"/runs/{stem}/corroboration")
+    if consult.status_code != _OK:
+        return {"degrade": _fields(consult.json())}
+    body = consult.json()
+    counts = {str(key): dict[str, int](classes) for key, classes in body["pair_class_counts"].items()}
+    pair_classes = counts.get("|".join(sorted((item_a, item_b))), {})
+    judged = int(body["judged"])
+    total = int(body["total"])
+    return {
+        "pair_classes": pair_classes,
+        "wanted_classes": sorted(missing_classes(pair_classes)),
+        "judged": judged,
+        "total": total,
+        "meter_value": round(100 * judged / total),
+        "quorum": quorum,
+        "run_id": stem,
+        "sitting_url": f"{request.base_url}runs/{stem}",
+    }
+
+
+def _descriptions(manifest: dict[str, Any]) -> dict[str, str]:
+    """Map the manifest's items to descriptions — the third element only when present.
+
+    Purpose: build {id: description} from the manifest body's rows' third
+    element — the two-element rows simply absent, never keyed ""; the judge
+    card's details expander renders from it at every pair-bearing serve.
+    Refuses when: never — a pure projection over the manifest's own rows.
+    Re-run: deterministic.
+    Touches: nothing.
+    Provenance: cycle-1 §5 (FR-UX-0007 — the description lane at the web).
+    """
+    return {str(row[0]): str(row[2]) for row in manifest["items"] if len(row) >= _ROW_TRIPLE_LENGTH}
+
 def _fields(body: dict[str, Any]) -> dict[str, str]:
     """Read a ThreePart body's three fields as data — the one read point.
 
@@ -703,6 +821,11 @@ async def sitting(request: Request, stem: str, *, swap: bool = False) -> Respons
         )
     manifest_body = manifest.json()
     labels = _labels(manifest_body)
+    descriptions = _descriptions(manifest_body)
+    quorum = int(manifest_body["quorum"])
+    corroborated = await _corroboration_context(
+        request, stem, str(body["item_a"]), str(body["item_b"]), quorum,
+    )
     return templates.TemplateResponse(
         request,
         "sitting.html",
@@ -713,14 +836,18 @@ async def sitting(request: Request, stem: str, *, swap: bool = False) -> Respons
             "unremember_token": _mint_bound(f"/ui/runs/{stem}/unremember", request),
             "question": str(manifest_body["question"]),
             "verdicts": list(manifest_body["verdicts"]),
-            "quorum": int(manifest_body["quorum"]),
+            "quorum": quorum,
+            "comparator_class": str(request.session.get(_SESSION_CLASS, "human")),
             "item_a": str(body["item_a"]),
             "item_b": str(body["item_b"]),
             "label_a": labels.get(str(body["item_a"]), str(body["item_a"])),
             "label_b": labels.get(str(body["item_b"]), str(body["item_b"])),
+            "description_a": descriptions.get(str(body["item_a"]), ""),
+            "description_b": descriptions.get(str(body["item_b"]), ""),
             "presentation_order": str(body["presentation_order"]),
             "labels": labels,
             "pairs": _scheduled_pairs(manifest_body),
+            **corroborated,
         },
     )
 
@@ -848,14 +975,22 @@ async def judge(
     sitting context at EVERY judge-page render (the bare form + the
     chain form alike) — pair.html's conditional carry holds the
     field page to page.
+    THE CORROBORATION CONTEXT (cycle-1 §3d's fourth render point — missed
+    at 7c, cured at 13a): the consult + context at EVERY judge-page
+    render, the §3d form whole (sitting.html's state home + journey
+    meter need pair_classes/judged/total/meter_value — the sitting
+    route's context shape carried 1:1; the deliberate card the same
+    surface).
     Refuses when: never by this hand — the page renders the pair AS CITED
     (the wire the sole validator: a mangled citation renders honestly, the
     vote's legality the door's own act).
     Re-run: deterministic given the store state.
-    Touches: nothing — a query.
+    Touches: nothing — queries only.
     Provenance: amendment 22 (the deliberate-pair lane — the existing card
     + the door unchanged), web-brief §4 route 2's surface re-used, the
     flow-fix folds (the ack-carry — the chain param's pass-through),
+    cycle-1 §3d (FR-UX-0005+0006 — the corroboration consult + context,
+    7c's missed fourth render point cured at 13a),
     G-WEBSPEC-BRIEF.
     """
     manifest = await _service("GET", f"/runs/{stem}/manifest")
@@ -874,8 +1009,13 @@ async def judge(
         )
     manifest_body = manifest.json()
     labels = _labels(manifest_body)
+    descriptions = _descriptions(manifest_body)
+    quorum = int(manifest_body["quorum"])
     chain = request.query_params.get("chain", "").strip()
     presented_a, presented_b = (item_b, item_a) if swap else (item_a, item_b)
+    corroborated = await _corroboration_context(
+        request, stem, presented_a, presented_b, quorum,
+    )
     return templates.TemplateResponse(
         request,
         "sitting.html",
@@ -886,16 +1026,20 @@ async def judge(
             "unremember_token": _mint_bound(f"/ui/runs/{stem}/unremember", request),
             "question": str(manifest_body["question"]),
             "verdicts": list(manifest_body["verdicts"]),
-            "quorum": int(manifest_body["quorum"]),
+            "quorum": quorum,
+            "comparator_class": str(request.session.get(_SESSION_CLASS, "human")),
             "item_a": presented_a,
             "item_b": presented_b,
             "label_a": labels.get(presented_a, presented_a),
             "label_b": labels.get(presented_b, presented_b),
+            "description_a": descriptions.get(presented_a, ""),
+            "description_b": descriptions.get(presented_b, ""),
             "presentation_order": PRESENTATION_SWAPPED if swap else PRESENTATION_CANONICAL,
             "labels": labels,
             "pairs": _scheduled_pairs(manifest_body),
             "chain": chain,
             "deliberate": "true",
+            **corroborated,
         },
     )
 
@@ -1034,9 +1178,14 @@ async def register(request: Request) -> Response:
     """Register the run through the form — the ack panel, or the inline refusal at 200.
 
     Purpose: parse the form MANUALLY (await request.form() — no typed fields:
-    the wire is the sole validator), pair the item rows, cast the quorum (a
-    non-numeric quorum renders the family grammar inline — constructed at
-    the controller, the only web-authored refusal), POST /runs. 201 => the
+    the wire is the sole validator), keep the label rows (the blank-row
+    skip), mint the ids from the kept labels (cycle-1 §1 — the form stops
+    asking for ids: this tier's _mint_ids the minter, the service's rows
+    still posted as [minted_id, verbatim_label] pairs, the description the
+    third element only when non-empty), refuse the label whose slug mints
+    empty inline at 200 in the family grammar BEFORE the service, cast the
+    quorum (a non-numeric quorum renders the same inline grammar — the two
+    web-authored refusals, both constructed at the controller), POST /runs. 201 => the
     register-ack: the BEGIN THE SITTING link, the run_id with the
     click-to-copy affordance (the pt-copy Web Component — app.js), the
     shareable sitting URL rendered from the REQUEST's own base URL + the
@@ -1044,20 +1193,51 @@ async def register(request: Request) -> Response:
     lifecycle targets, never in src), shown always, emphasized when
     quorum>1 (the quorum from the form's OWN posted body — the 201 body is
     {"run_id"} alone, no extra call), the frozen-run warning in plain
-    words. 422/400 => the ONE refusal renderer inline at 200, at the form;
-    a 500 folds (the crash envelope's wording).
+    words — AND the identity carried (cycle-1 §2): _remember at this arm
+    ALONE (the operator's name stripped from the form's own posted body,
+    the epoch minted at the register act — the second ask gone, the
+    concurrent-tab cure intact). 422/400 => the ONE refusal renderer
+    inline at 200, at the form; a 500 folds (the crash envelope's wording).
     Refuses when: never by this hand — the branches render honestly.
     Re-run: deterministic given the store state.
-    Touches: the run file through the service (the command).
-    Provenance: web-brief §4 route 6, the design §7b, G-WEBSPEC-BRIEF.
+    Touches: the run file through the service (the command) + the session
+    at the 201 arm alone (the identity's one write — never a per-render
+    write, the concurrent-tab cure by construction).
+    Provenance: web-brief §4 route 6, the design §7b, G-WEBSPEC-BRIEF;
+    cycle-1 §1/§2 (FR-UX-0001 the mint, FR-UX-0004 the identity carried).
     """
     form = await request.form()
-    form_ids = [str(value) for value in form.getlist("item-id")]
     form_labels = [str(value) for value in form.getlist("item-label")]
+    form_descriptions = [str(value) for value in form.getlist("item-description")]
+    # The optional field's absence never drops a row (the robustness cure,
+    # synthesize/cycle-1 13a): the descriptions padded to the labels' own
+    # length with "" — a client that posts NO item-description fields keeps
+    # every label (the bare zip truncates at the empty list, dropping every
+    # row); a longer list still truncates at the labels (the labels the
+    # driver, the optional field never the gate).
+    form_descriptions += [""] * (len(form_labels) - len(form_descriptions))
+    kept = [
+        (label, description)
+        for label, description in zip(form_labels, form_descriptions, strict=False)
+        if label.strip()
+    ]
+    for label, _description in kept:
+        if not _slug(label):
+            return _refuse_fragment(
+                request,
+                {
+                    "expected": (
+                        "each item's label to mint an id — at least one letter or number "
+                        "(e.g. 'Coffee break' mints 'coffee-break')"
+                    ),
+                    "found": f"the label {label!r} mints an empty id",
+                    "next_action": "give the item a label with a letter or a number in it, then re-send",
+                },
+            )
+    minted_ids = _mint_ids([label for label, _description in kept])
     rows = [
-        [item_id, label]
-        for item_id, label in zip(form_ids, form_labels, strict=False)
-        if item_id.strip() and label.strip()
+        [minted_id, label] + ([description] if description else [])
+        for minted_id, (label, description) in zip(minted_ids, kept, strict=False)
     ]
     try:
         quorum = int(str(form.get("quorum", "1")))
@@ -1078,6 +1258,8 @@ async def register(request: Request) -> Response:
     }
     outcome = await _service("POST", "/runs", json=payload)
     if outcome.status_code == _CREATED:
+        operator_name = str(form.get("operator_id", "")).strip()
+        _remember(request, operator_name)
         run_id = str(outcome.json()["run_id"])
         return templates.TemplateResponse(
             request,
@@ -1138,12 +1320,16 @@ async def pair(request: Request, stem: str, item_a: str = "", item_b: str = "", 
         return _refuse_fragment(request, _fields(manifest.json()), fold=manifest.status_code == _CRASH)
     manifest_body = manifest.json()
     labels = _labels(manifest_body)
+    descriptions = _descriptions(manifest_body)
     if cited:
         presented_a, presented_b = item_a.strip(), item_b.strip()
         presentation = PRESENTATION_SWAPPED if presented_a > presented_b else PRESENTATION_CANONICAL
     else:
         presented_a, presented_b = str(served["item_a"]), str(served["item_b"])
         presentation = str(served["presentation_order"])
+    corroborated = await _corroboration_context(
+        request, stem, presented_a, presented_b, int(manifest_body["quorum"]),
+    )
     return templates.TemplateResponse(
         request,
         "pair.html",
@@ -1152,15 +1338,19 @@ async def pair(request: Request, stem: str, item_a: str = "", item_b: str = "", 
             "csrf_token": _mint_bound(f"/ui/runs/{stem}/vote", request),
             "remembered_name": _remembered(request),
             "question": str(manifest_body["question"]),
+            "comparator_class": str(request.session.get(_SESSION_CLASS, "human")),
             "item_a": presented_a,
             "item_b": presented_b,
             "label_a": labels.get(presented_a, presented_a),
             "label_b": labels.get(presented_b, presented_b),
+            "description_a": descriptions.get(presented_a, ""),
+            "description_b": descriptions.get(presented_b, ""),
             "presentation_order": presentation,
             "verdicts": list(manifest_body["verdicts"]),
             "supersedes": supersedes,
             "deliberate": deliberate,
             "chain": chain,
+            **corroborated,
         },
     )
 
@@ -1247,10 +1437,15 @@ async def vote(request: Request, stem: str) -> Response:
     outcome = await _service("POST", f"/runs/{stem}/votes", json=payload)
     if outcome.status_code != _OK:
         return _refuse_fragment(request, _fields(outcome.json()), fold=outcome.status_code == _CRASH)
+    request.session[_SESSION_CLASS] = str(payload["comparator_class"])
     manifest = await _service("GET", f"/runs/{stem}/manifest")
     if manifest.status_code != _OK:
         return _refuse_fragment(request, _fields(manifest.json()), fold=manifest.status_code == _CRASH)
-    labels = _labels(manifest.json())
+    manifest_body = manifest.json()
+    labels = _labels(manifest_body)
+    corroborated = await _corroboration_context(
+        request, stem, payload["pair"][0], payload["pair"][1], int(manifest_body["quorum"]),
+    )
     chain = str(form.get("chain", "")).strip()
     deliberate = str(form.get("deliberate", "")).strip()
     next_url = ""
@@ -1288,6 +1483,8 @@ async def vote(request: Request, stem: str) -> Response:
             "next_url": next_url,
             "done_url": done_url,
             "deliberate": deliberate,
+            "comparator_class": str(payload["comparator_class"]),
+            **corroborated,
         },
     )
 

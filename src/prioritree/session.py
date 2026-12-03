@@ -27,10 +27,11 @@ time.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
 from prioritree.derivation import AskPolicy, derive
 from prioritree.policy import missing_classes
@@ -44,6 +45,7 @@ from prioritree.registry import (
 from prioritree.scheduler import Pair, derive_seed, schedule_pairs
 from prioritree.tally import TallyRefusedError, TallyResult, tally_votes
 from prioritree.votes import (
+    COMPARATOR_CLASSES,
     PRESENTATION_CANONICAL,
     VoteCensus,
     VoteLedger,
@@ -52,6 +54,7 @@ from prioritree.votes import (
 )
 
 __all__ = [
+    "CorroborationState",
     "ExhaustedQueue",
     "Session",
     "TallyRefusedError",
@@ -100,6 +103,38 @@ class ExhaustedQueue(Exception):
         self.found = found
         self.next_action = next_action
         super().__init__(f"exhausted — expected: {expected} | found: {found} | next: {next_action}")
+
+
+@dataclass(frozen=True)
+class CorroborationState:
+    """CorroborationState — the corroboration read-back: the honest state lane's one datum.
+
+    Purpose: carry the run's corroboration facts as data — the per-pair
+    per-class COUNTED rollup over the FULL scheduled queue in the "a|b"
+    string-keyed canonical form (every vocabulary class present, 0
+    included — tally.py's CoverageDatum precedent; a superseded vote's
+    class never corroborating, the counted set the one datum), the judged
+    count (the pairs at quorum on the census's AS-IS counts AND
+    corroborated on the counted rollup — the walk's own open-pair law
+    complemented, the same conjunction next_pair walks), and the total
+    (the full scheduled queue's length — the same universe the legacy
+    walk walks and the picker lists).
+    Refuses when: never at construction — a frozen value type; the
+    unknown run is the op's one refusal (the wrap), never the value's.
+    Re-run: pure — a fresh frozen value per call; the same store state
+    yields the byte-identical state (a later cast re-reads new).
+    Touches: nothing — a pure value; built by the op's one pass, read by
+    the wrappers' state lane (the drawer, the meter, the ack's teaching).
+    Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
+    the census lane's shape mirrored), tally.py's CoverageDatum (the
+    "a|b" string-keyed form, every vocabulary class 0-included), the
+    walk's standing law (next_pair — the quorum AND corroboration
+    conjunction; the serve walk untouched, this the read beside it).
+    """
+
+    pair_class_counts: Mapping[str, Mapping[str, int]]
+    judged: int
+    total: int
 
 
 def _counted_class_counts(run_id: str, vote_log: Sequence[VoteRecord]) -> dict[Pair, dict[str, int]]:
@@ -434,3 +469,55 @@ class Session:
         manifest = self._read_manifest(run_id)
         census = self._ledger.read_vote_state(run_id)
         return tally_votes(manifest, census.vote_log)
+
+    def corroboration_state(self, run_id: str) -> CorroborationState:
+        """corroboration_state — the honest state read: the counted rollup, judged/total over the full queue.
+
+        Purpose: compose the run's corroboration facts as one frozen read —
+        (1) the manifest (the miss wrapped); (2) the census (the fresh
+        per-call consult, the counts AS-IS); (3) the counted rollup
+        (_counted_class_counts — a superseded vote's class NEVER
+        corroborates, the standing law); (4) the universe — schedule_pairs
+        over the manifest's ids at derive_seed(run_id), THE FULL SCHEDULED
+        QUEUE (the same universe the legacy walk walks and the picker
+        lists); (5) the state — every pair's class map the "a|b" key,
+        every vocabulary class 0-included with the counted counts riding,
+        judged the pairs at quorum AND corroborated (the walk's own
+        open-pair law complemented), total the queue's length. The
+        residual named: policy-keyed runs (CLI/MCP-registered; the web
+        form carries no policy knob) meter over the full queue — the
+        licensed skips never close it; the policy runs' web meter is the
+        named residual, the fix an earned act when that flow arrives.
+        Refuses when: the run is unknown (the wrap) — never on coverage
+        (the zero-vote run reads back every class 0, judged 0 of the
+        full total: a VALUE, never a refusal — the census's own law
+        mirrored).
+        Re-run: pure — a fresh read per call; the same store state yields
+        the byte-identical state; a later cast re-reads new.
+        Touches: nothing — the reads ride the registry and the ledger; no
+        state of its own; the serve walk untouched (the read beside it,
+        never an edit to it).
+        Provenance: cycle-1 §3c (FR-UX-0005+0006 — the honest state lane,
+        the census lane's shape mirrored), the walk's standing law
+        (next_pair's quorum-AND-corroboration conjunction, mirrored at
+        the read), tally.py's CoverageDatum (the "a|b" string-keyed
+        form), votes.py's COMPARATOR_CLASSES + policy.py's
+        missing_classes (the one homes, cited).
+        """
+        manifest = self._read_manifest(run_id)
+        census = self._ledger.read_vote_state(run_id)
+        rollups = _counted_class_counts(manifest.run_id, census.vote_log)
+        universe = schedule_pairs([row.id for row in manifest.items], seed=derive_seed(run_id))
+        pair_class_counts: dict[str, dict[str, int]] = {}
+        judged = 0
+        for pair in universe:
+            classes = dict.fromkeys(sorted(COMPARATOR_CLASSES), 0)
+            classes.update(rollups.get(pair, {}))
+            pair_class_counts[f"{pair.item_a}|{pair.item_b}"] = classes
+            if census.per_pair_counts[pair] >= manifest.quorum and not missing_classes(rollups.get(pair, {})):
+                judged += 1
+        return CorroborationState(
+            pair_class_counts=pair_class_counts,
+            judged=judged,
+            total=len(universe),
+        )

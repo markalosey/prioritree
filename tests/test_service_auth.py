@@ -83,7 +83,7 @@ _MANIFEST_BODY = {
 _ALL = ("register", "next", "cast", "state", "tally", "manifest")
 _REFUSAL_KEYS = frozenset({"expected", "found", "next_action"})
 _KEYS_FILE = "keys.jsonl"
-_SIX_PATHS = frozenset(
+_GATED_PATHS = frozenset(
     {
         "/runs",
         "/runs/{run_id}/next",
@@ -91,6 +91,7 @@ _SIX_PATHS = frozenset(
         "/runs/{run_id}/state",
         "/runs/{run_id}/tally",
         "/runs/{run_id}/manifest",
+        "/runs/{run_id}/corroboration",
     },
 )
 
@@ -159,6 +160,7 @@ def _assert_same_401(body: dict[str, str]) -> None:
         ("get", f"/runs/{_RUN_ID}/state", None),
         ("get", f"/runs/{_RUN_ID}/tally", None),
         ("get", f"/runs/{_RUN_ID}/manifest", None),
+        ("get", f"/runs/{_RUN_ID}/corroboration", None),
     ],
 )
 def test_no_key_refused_401_at_every_route(
@@ -167,7 +169,7 @@ def test_no_key_refused_401_at_every_route(
     path: str,
     body: dict[str, object] | None,
 ) -> None:
-    """No key at the door => 401 at all six routes, the SAME ThreePart bytes (the oracle never fed)."""
+    """No key at the door => 401 at all seven routes, the SAME ThreePart bytes (the oracle never fed)."""
     response = client.post(path, json=body) if method == "post" else client.get(path)
     assert response.status_code == 401
     _assert_same_401(response.json())
@@ -420,24 +422,25 @@ def test_fence_route_table_walk_every_service_route_gated() -> None:
     never touches it (any mount beneath it — static included — lives in the
     child's own table); the docs trio is stripped at construction
     (docs_url=None, redoc_url=None, openapi_url=None — absent from the table
-    whole, its 404s arc 16's own); no seventh APIRoute exists — the walk pins
-    the six gated and ONLY the six.
+    whole, its 404s arc 16's own); no eighth APIRoute exists — the walk pins
+    the seven gated and ONLY the seven (the corroboration route reusing the
+    state door — six doors, seven routes, cycle-1 §8c).
     """
     gated: set[str] = set()
     for route in app.routes:
         if not isinstance(route, APIRoute):
             continue
-        assert route.path in _SIX_PATHS
+        assert route.path in _GATED_PATHS
         markers = [
             dependency.call.__qualname__ for dependency in route.dependant.dependencies if dependency.call is not None
         ]
         assert any(marker.startswith("require_key") for marker in markers)  # the factory marker
         gated.add(route.path)
-    assert gated == _SIX_PATHS
+    assert gated == _GATED_PATHS
 
 
 def test_fence_source_scan_six_door_tokens() -> None:
-    """The fence's kin — service.py's bytes carry the door token six times (the six aliases, one per route)."""
+    """The fence's kin — six door tokens, one per door (the corroboration route reuses the state door)."""
     module_path = Path(__file__).resolve().parents[1] / "src" / "prioritree" / "service.py"
     source = module_path.read_text(encoding="utf-8")
     assert source.count("Depends(require_key(") == 6

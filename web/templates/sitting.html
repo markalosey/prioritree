@@ -4,7 +4,7 @@
 <section class="card">
   <h1>{{ question }}</h1>
   {% if remembered_name %}
-  <p class="quiet">voting as: {{ remembered_name }}</p>
+  <p class="quiet"><sl-avatar initials="{{ remembered_name[:2].upper() }}" label="the avatar of {{ remembered_name }}" style="--size: 1.5rem;"></sl-avatar> voting as: {{ remembered_name }}</p>
   <form hx-post="/ui/runs/{{ stem }}/unremember" hx-swap="none" class="quiet">
     <input type="hidden" name="csrf_token" value="{{ unremember_token }}">
     <button type="submit">not you? change your name or un-remember this device</button>
@@ -12,7 +12,12 @@
   {% else %}
   <p class="quiet">Your name is asked once — the site remembers your entry for every judgment you cast from this device.</p>
   {% endif %}
+  <sl-button class="state-open" size="small">the sitting's state</sl-button>
+  <sl-drawer label="The sitting's state" class="state-drawer">
+    <div id="state-home">{% include "state-home.html" %}</div>
+  </sl-drawer>
   {% if quorum > 1 %}<p class="quiet">Each pair needs {{ quorum }} judgments AND corroboration — one human AND one llm behind it; you may see pairs you already judged until every pair has both.</p>{% endif %}
+  <sl-progress-bar id="journey-meter" value="{{ meter_value }}" label="pairs judged">{{ judged }} of {{ total }} pairs judged</sl-progress-bar>
   {% include "pair.html" %}
   <div id="ack-region" aria-live="polite"></div>
 </section>

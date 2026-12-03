@@ -183,3 +183,22 @@ def test_opacity() -> None:
     _run_id, manifest, _count = registry.register_run(payload, operator=_declaration(question="¿Cuál importa?"))
     assert [row.label for row in manifest.items] == ["", "héllo — 日本語 🌍, tabs\tand\nnewlines", long_label]
     assert manifest.operator.question == "¿Cuál importa?"
+
+
+def test_pairs_and_triples_both_coerce() -> None:
+    """Pairs and triples both coerce at the door; ItemRow's description defaults empty."""
+    registry = Registry()
+    payload = [
+        ("a", "one"),
+        ("b", "two", "the second item's description"),
+        ItemRow(id="c", label="three", description="the third item's description"),
+    ]
+    _run_id, manifest, _count = registry.register_run(payload, operator=_declaration())
+    # The frozen rows — the pair's description "", the triple's and the row object's carried.
+    assert [(row.id, row.label, row.description) for row in manifest.items] == [
+        ("a", "one", ""),
+        ("b", "two", "the second item's description"),
+        ("c", "three", "the third item's description"),
+    ]
+    # ItemRow's additive default — every standing two-field construction back-compat.
+    assert ItemRow(id="d", label="four").description == ""
